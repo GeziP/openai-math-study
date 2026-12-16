@@ -7,7 +7,7 @@
 <a class="chip" href="#stars">★ 是什么意思</a>
 <a class="chip" href="#ladder">学习阶梯</a>
 <a class="chip" href="#interests">按兴趣选学科</a>
-<a class="chip" href="#starters">20 个入门问题</a>
+<a class="chip" href="#starters">{{starters}} 个入门问题</a>
 <a class="chip" href="#howto">怎么读一页</a>
 <a class="chip" href="#stuck">卡住了怎么办</a>
 </div>
@@ -15,7 +15,7 @@
 <section class="blk" id="ways"><h2><span class="ic">🚪</span>三种进来的方式</h2>
 <div class="howto">
 <div class="card"><h3>🎮 想先玩一玩</h3><p>去<a href="labs/index.html">互动实验室</a>：{{nl}} 个小实验，不用任何基础，拖拖滑块、点点按钮，就能亲眼看到问题里的现象。</p></div>
-<div class="card"><h3>🌱 想先弄懂一个问题</h3><p>从下面的<a href="#starters">20 个入门问题</a>里挑一个，读它的"一句话"和"打个比方"，再去玩它的互动实验。</p></div>
+<div class="card"><h3>🌱 想先弄懂一个问题</h3><p>从下面的<a href="#starters">{{starters}} 个入门问题</a>里挑一个，读它的"一句话"和"打个比方"，再去玩它的互动实验。</p></div>
 <div class="card"><h3>🪜 想系统地补课</h3><p>照着下面的<a href="#ladder">学习阶梯</a>，先找出你现在站的台阶，再看下一阶要补什么。</p></div>
 </div>
 </section>
@@ -71,8 +71,8 @@
 <p><a href="subjects.html">→ 看全部 {{ns}} 个学科（每个学科页都有"它在研究什么"和"怎么入门"）</a></p>
 </section>
 
-<section class="blk" id="starters"><h2><span class="ic">🌱</span>20 个入门问题（★1–★2）</h2>
-<p>这是我挑出来的"最容易开始"的一批：门槛低，而且大多有能动手的实验（标有 🧪 的，共 18 个；158 和 187 没有实验，但问题本身很直观）。前 8 个是 ★1，后 12 个是 ★2。</p>
+<section class="blk" id="starters"><h2><span class="ic">🌱</span>{{starters}} 个入门问题（★1–★2）</h2>
+<p>这是我挑出来的"最容易开始"的一批：门槛低，而且大多有能动手的实验（标有 🧪 的，共 {{starters_lab}} 个；{{starters_nolab}} 没有实验，但问题本身很直观）。前 {{starters_lv1}} 个是 ★1，后 {{starters_lv2}} 个是 ★2。</p>
 <div class="related">
 <a href="p/025.html"><span class="no">025</span>埃及分数要多短&nbsp;🧪</a>
 <a href="p/128.html"><span class="no">128</span>把单词拼成最短的串&nbsp;🧪</a>
@@ -94,6 +94,7 @@
 <a href="p/179.html"><span class="no">179</span>循环 Hadamard 猜想&nbsp;🧪</a>
 <a href="p/238.html"><span class="no">238</span>Thorp 洗牌：洗几次才匀&nbsp;🧪</a>
 <a href="p/239.html"><span class="no">239</span>随机 ±1 矩阵什么时候奇异&nbsp;🧪</a>
+<a href="p/385.html"><span class="no">385</span>Beal 猜想：费马大定理的推广</a>
 </div>
 <p style="margin-top:12px;color:var(--ink2)">读完一个，点问题页底部的"标记为已学"按钮；进度只记在你这台电脑的浏览器里，首页会显示你已经学了多少。</p>
 </section>

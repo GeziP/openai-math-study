@@ -1093,13 +1093,43 @@ def page_lab(lab, frag, used_by, items_by_id):
     return layout("%s · 互动实验" % t, body, "../", "labs", extra_head=LAB_HEAD, desc=d, path="labs/%s.html" % lab)
 
 
+def starter_numbers(html, items):
+    """路线页“入门问题”清单里的数字：从清单本身数出来，并把手写的部分（编号、🧪 记号、先 ★1 后 ★2 的顺序）和数据核对。"""
+    sec = re.search(r'<section[^>]*id="starters".*?</section>', html, re.S)
+    picks = re.findall(r'<a href="p/(\d{3})\.html">(.*?)</a>', sec.group(0), re.S) if sec else []
+    by_id = {x["id"]: x for x in items}
+    ids = [i for i, _ in picks]
+    for i in sorted(set(ids) - set(by_id)):
+        warn("路线页的入门清单里有不存在的问题 %s" % i)
+    for i in sorted({i for i in ids if ids.count(i) > 1}):
+        warn("路线页的入门清单里 %s 出现了不止一次" % i)
+    got = [(i, by_id[i], "🧪" in txt) for i, txt in picks if i in by_id]
+    for i, it, mark in got:
+        if it["lv"] > 2:
+            warn("路线页的入门清单只收 ★1–★2，但 %s 是 ★%d" % (i, it["lv"]))
+        if mark and not it["lab"]:
+            warn("路线页的入门清单里 %s 标了 🧪，但它没有互动实验" % i)
+        if it["lab"] and not mark:
+            warn("路线页的入门清单里 %s 有互动实验，但没标 🧪" % i)
+    levels = [it["lv"] for _, it, _ in got]
+    if levels != sorted(levels):
+        warn("路线页的入门清单应该先列 ★1、再列 ★2（页面文字就是这么写的）")
+    nolab = [i for i, it, _ in got if not it["lab"]]
+    return {"starters": len(got), "starters_lv1": levels.count(1), "starters_lv2": levels.count(2),
+            "starters_lab": len(got) - len(nolab),
+            "starters_nolab": "、".join(nolab[:-1]) + " 和 " + nolab[-1] if len(nolab) > 1 else "".join(nolab)}
+
+
 def roadmap_numbers(html, items, subjects, stats):
     """路线页里的数字（问题总数、各档星级的数量、每个学科的问题数……）都从数据里现算，不手写，
     上游增删问题后就不会过期。占位符写成 {{名字}}，和学科有关的写成 {{名字:学科id}}：
       全局：n 问题总数 / ns 学科数 / nl 实验数 / lv1..lv5 各档星级的数量 / lv12 ★1–★2 的数量
             nlow 有 ★1–★2 的学科数 / nhigh 没有的学科数
       学科：count 问题数 / low ★1–★2 的个数 / min 最低星级 / lv5 ★5 的个数
-    写错占位符、或者把学科放进了和数据不符的那一组，都会警告（--strict 下构建失败）。"""
+      入门清单（#starters 那一节）：starters 条数 / starters_lv1、starters_lv2 各有几个 ★1、★2 /
+            starters_lab 带实验的个数 / starters_nolab 没有实验的编号，如“158、187 和 385”
+    写错占位符、把学科放进了和数据不符的那一组、入门清单和数据对不上（编号不存在、重复、超过 ★2、
+    🧪 记号和有没有实验不符、没有先列 ★1 再列 ★2），都会警告（--strict 下构建失败）。"""
     lv = {k: sum(1 for x in items if x["lv"] == k) for k in range(1, 6)}
     per = {}
     for s in subjects:
@@ -1109,6 +1139,7 @@ def roadmap_numbers(html, items, subjects, stats):
     nlow = sum(1 for p in per.values() if p["low"])
     glob_vars = {"n": len(items), "ns": len(subjects), "nl": stats["nl"], "lv12": lv[1] + lv[2], "nlow": nlow, "nhigh": len(per) - nlow}
     glob_vars.update({"lv%d" % k: v for k, v in lv.items()})
+    glob_vars.update(starter_numbers(html, items))
     listed = set()
 
     def sub(m):
