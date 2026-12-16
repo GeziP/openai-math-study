@@ -27,18 +27,27 @@
     return e;
   };
 
+  var ctrlSeq = 0;
   function wrap(host, label, cls) {
     var w = Lab.el('div', { 'class': 'ctrl' + (cls ? ' ' + cls : '') });
-    if (label != null && label !== '') w.appendChild(Lab.el('span', { 'class': 'nm', html: label }));
+    if (label != null && label !== '') {
+      w.nmId = 'lab-nm-' + (++ctrlSeq);
+      w.appendChild(Lab.el('span', { 'class': 'nm', id: w.nmId, html: label }));
+    }
     host.appendChild(w);
     return w;
+  }
+  /* 把控件和旁边的文字标签关联起来：读屏软件才知道“这个滑块/下拉框是调什么的” */
+  function named(input, w) {
+    if (w.nmId) input.setAttribute('aria-labelledby', w.nmId);
+    return input;
   }
 
   /* 滑块：o = {label, min, max, step, value, fmt, onInput} */
   Lab.slider = function (host, o) {
     var w = wrap(host, o.label);
     var val = Lab.el('output', { 'class': 'val' });
-    var inp = Lab.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1 });
+    var inp = named(Lab.el('input', { type: 'range', min: o.min, max: o.max, step: o.step || 1 }), w);
     inp.value = o.value != null ? o.value : o.min;
     w.appendChild(val);
     w.appendChild(inp);
@@ -65,7 +74,7 @@
   /* 下拉框：o = {label, options:[[value,text],...], value, onChange} */
   Lab.select = function (host, o) {
     var w = wrap(host, o.label);
-    var sel = Lab.el('select');
+    var sel = named(Lab.el('select'), w);
     o.options.forEach(function (p) { sel.appendChild(Lab.el('option', { value: p[0], text: p[1] })); });
     sel.value = o.value != null ? o.value : o.options[0][0];
     sel.addEventListener('change', function () { if (o.onChange) o.onChange(sel.value); });
@@ -76,7 +85,7 @@
   /* 文本框：o = {label, value, placeholder, onInput} */
   Lab.text = function (host, o) {
     var w = wrap(host, o.label);
-    var inp = Lab.el('input', { type: 'text', placeholder: o.placeholder || '', spellcheck: 'false', autocomplete: 'off' });
+    var inp = named(Lab.el('input', { type: 'text', placeholder: o.placeholder || '', spellcheck: 'false', autocomplete: 'off' }), w);
     inp.value = o.value != null ? o.value : '';
     inp.addEventListener('input', function () { if (o.onInput) o.onInput(inp.value); });
     w.appendChild(inp);
@@ -86,7 +95,7 @@
   /* 数字框：o = {label, min, max, step, value, onInput} */
   Lab.number = function (host, o) {
     var w = wrap(host, o.label);
-    var inp = Lab.el('input', { type: 'number', min: o.min, max: o.max, step: o.step || 1 });
+    var inp = named(Lab.el('input', { type: 'number', min: o.min, max: o.max, step: o.step || 1 }), w);
     inp.value = o.value != null ? o.value : o.min;
     inp.addEventListener('input', function () { if (o.onInput) o.onInput(+inp.value); });
     w.appendChild(inp);
@@ -112,8 +121,8 @@
     return { el: d, html: function (s) { d.innerHTML = s; }, text: function (s) { d.textContent = s; } };
   };
 
-  /* 小标题 / 提示文字 */
-  Lab.h3 = function (host, s) { var e = Lab.el('h3', { html: s }); host.appendChild(e); return e; };
+  /* 小标题 / 提示文字。小标题在页面里和“怎么玩”等版块同级，所以是 h2；写成 h3 会在 h1 后面跳级，读屏软件的标题导航会错乱 */
+  Lab.heading = function (host, s) { var e = Lab.el('h2', { 'class': 'lab-h', html: s }); host.appendChild(e); return e; };
   Lab.hint = function (host, s) { var e = Lab.el('p', { 'class': 'hint', html: s }); host.appendChild(e); return e; };
 
   /* 图例：items = [[颜色, 文字], ...] */

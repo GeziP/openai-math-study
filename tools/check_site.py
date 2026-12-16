@@ -36,9 +36,12 @@ class Page(html.parser.HTMLParser):
         self.ids = set()
         self.links = []          # (标签, 属性值)
         self.h1 = 0
+        self.mains = 0
         self.h2 = []
         self.no_alt = 0
         self.text = []
+        self.nested = []         # 套在链接/按钮里的交互元素，如 "<a> 套在 <a> 里"
+        self._open = []          # 还没关闭的 <a>/<button>：(标签, 是不是交互元素)
         self._in_title = False
         self._in_h2 = False
         self._skip = 0
@@ -47,6 +50,15 @@ class Page(html.parser.HTMLParser):
         a = {k: (v if v is not None else "") for k, v in attrs}
         if a.get("id"):
             self.ids.add(a["id"])
+        # 交互元素里不能再放交互元素。浏览器遇到这种写法会悄悄改写 DOM（把外层链接截断），页面就错位，
+        # 而改写之后的页面脚本和 axe 都看不出来，只有读原始 HTML 才发现得了。
+        if tag in ("a", "button", "select", "textarea", "input"):
+            live = (tag != "a" or "href" in a) and not (tag == "input" and a.get("type") == "hidden")
+            outer = [t for t, on in self._open if on]
+            if live and outer:
+                self.nested.append("<%s> 套在 <%s> 里" % (tag, outer[-1]))
+            if tag in ("a", "button"):
+                self._open.append((tag, live))
         if tag == "a" and a.get("name"):
             self.ids.add(a["name"])
         if tag == "html":
@@ -74,6 +86,8 @@ class Page(html.parser.HTMLParser):
                 self.no_alt += 1
         elif tag == "h1":
             self.h1 += 1
+        elif tag == "main":
+            self.mains += 1
         elif tag == "h2":
             self._in_h2 = True
             self.h2.append("")
@@ -81,6 +95,11 @@ class Page(html.parser.HTMLParser):
             self._skip += 1
 
     def handle_endtag(self, tag):
+        if tag in ("a", "button"):
+            for i in range(len(self._open) - 1, -1, -1):
+                if self._open[i][0] == tag:
+                    del self._open[i:]
+                    break
         if tag == "title":
             self._in_title = False
         elif tag == "h2":
@@ -239,8 +258,12 @@ def main():
             err(rel, "缺少 viewport")
         if page.h1 != 1:
             err(rel, "应该恰好有 1 个 <h1>，实际 %d 个" % page.h1)
+        if page.mains != 1:
+            err(rel, "应该恰好有 1 个 <main>（读屏软件和“跳到正文”都靠它），实际 %d 个" % page.mains)
         if page.no_alt:
             err(rel, "%d 张图片没有 alt 属性" % page.no_alt)
+        for what in sorted(set(page.nested)):
+            err(rel, "交互元素嵌套：%s（共 %d 处）。浏览器会把外层链接截断，卡片/版面会裂开" % (what, page.nested.count(what)))
         text = "".join(page.text)
         if "\ufffd" in text or "???" in text:
             err(rel, "可见文字里有乱码（U+FFFD 或连续的 ???）")

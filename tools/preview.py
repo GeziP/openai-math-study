@@ -18,6 +18,31 @@ import sys
 import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+MARK = ".sg-build"                      # build.py 写在输出目录里的标记文件，修改时间 = 最近一次构建的时间
+INPUTS = ("src", "labs_src", "assets", "data", "tools/build.py", "tools/art.py")      # 构建读取的源文件
+
+
+def stale_inputs(site_dir, root=ROOT):
+    """比最近一次构建还新的源文件，新的在前。空列表 = 站点是新的（或者它不是 build.py 生成的，无从比较）。
+
+    改完 src/ 却忘了重新构建，预览出来的还是旧页面，很容易以为“改动没生效”。"""
+    mark = os.path.join(site_dir, MARK)
+    if not os.path.isfile(mark):
+        return []
+    built = os.path.getmtime(mark)
+    newer = []
+    for rel in INPUTS:
+        top = os.path.join(root, rel)
+        files = [os.path.join(d, f) for d, _dirs, fs in os.walk(top) for f in fs] if os.path.isdir(top) else [top]
+        for p in files:
+            try:
+                m = os.path.getmtime(p)
+            except OSError:
+                continue
+            if m > built + 1:           # 留 1 秒余量：同一次操作里先后写出的文件不算“更新”
+                newer.append((m, os.path.relpath(p, root).replace("\\", "/")))
+    return [rel for _m, rel in sorted(newer, reverse=True)]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -93,6 +118,10 @@ def main():
     if not os.path.isfile(os.path.join(d, "index.html")):
         sys.exit("找不到 %s/index.html，请先运行 python tools/build.py" % d)
     prefix = "/" + a.prefix.strip("/") + "/" if a.prefix.strip("/") else "/"
+    newer = stale_inputs(d)
+    if newer:
+        print("注意：站点可能是旧的，%s%s 比上一次构建还新。先运行 python tools/build.py 再预览，否则你看到的不含这些改动。"
+              % ("、".join(newer[:3]), " 等 %d 个源文件" % len(newer) if len(newer) > 3 else ""), file=sys.stderr, flush=True)
     srv = Server(("127.0.0.1", a.port), functools.partial(Handler, directory=d, prefix=prefix))
     srv.quiet = a.quiet
     print("预览 %s → http://127.0.0.1:%d%s   （Ctrl+C 停止）" % (d, a.port, prefix), flush=True)

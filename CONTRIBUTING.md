@@ -61,9 +61,10 @@ warn: （可选）这一页顶部要显示的醒目提醒，用于上游撤回/�
 
 ```bash
 python tools/build.py --strict          # 生成 _site/；有任何警告都会失败
-python tools/preview.py                 # 在 http://127.0.0.1:8770/openai-math-study/ 预览（模拟 GitHub Pages 的子路径）
-python tools/check_site.py _site        # 检查链接、锚点、页面结构
+python tools/preview.py                 # 在 http://127.0.0.1:8770/openai-math-study/ 预览（模拟 GitHub Pages 的子路径；改了源文件却没重新构建，它会提醒）
+python tools/check_site.py _site        # 检查链接、锚点、页面结构（含“链接/按钮里不能再套链接”）
 node tools/check_math.js _site          # 把所有公式用 KaTeX 渲染一遍
+python -m unittest discover -s tools -p "test_*.py"    # 单元测试
 python tools/shots.py                   # 重拍 README 截图（上游更新后才需要；要本机有 Chrome 或 Edge）
 ```
 
@@ -85,6 +86,7 @@ python tools/shots.py                   # 重拍 README 截图（上游更新后
 2. 在 `tools/build.py` 的 `LAB_META` 里登记 `id: (标题, 图标, 一句话)`。
 3. 在相关问题的指导块里加 `lab: <id>`。
 4. 实验只演示很小规模的情形，帮助建立直觉，**不能代替证明**；页面上已经有统一的免责提示。
+5. 照顾读屏软件和低视力的读者：控件用 `Lab.slider / select / number / text`（会自动把文字标签和控件关联起来），小标题用 `Lab.heading`；用作文字的颜色取 `--good-ink`、`--bad-ink`、`--muted` 这些主题变量，不要在浅色底上直接用 `--good`、`--bad`（对比度不够 4.5:1）。
 
 ## 许可
 

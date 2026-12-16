@@ -573,6 +573,10 @@ def layout(title, body, base="", active="", extra_head="", subj_hue=None, desc="
     style = ' style="--sc:hsl(%d 62%% 48%%)"' % subj_hue if subj_hue is not None else ""
     d = esc(plain(desc or SITE_DESC, 140))
     title = plain(title)            # 标签页标题 / 分享标题里不放 LaTeX 源码，转成近似的 Unicode 写法
+    body = body.replace("<main", '<main id="main" tabindex="-1"', 1)        # “跳到正文”的落点；每个页面模板恰好有一个 <main>，check_site 会核对 #main 存在
+    # 键盘用户每次翻页都要先 Tab 过顶栏的 9 个链接/按钮；这个链接平时藏着，Tab 一下才出现。
+    # 404 页带 <base href>，页内的 #main 会被解析到首页去，所以那里不放。
+    skip = "" if base_href else '<a class="skip" href="#main">跳到正文</a>\n'
     head = []
     if base_href:
         head.append('<base href="%s">' % esc(base_href))
@@ -601,7 +605,7 @@ def layout(title, body, base="", active="", extra_head="", subj_hue=None, desc="
 %(extra)s<script defer src="%(base)sassets/app.js"></script>
 </head>
 <body%(style)s>
-<header class="topbar"><div class="wrap">
+%(skip)s<header class="topbar"><div class="wrap">
 <a class="brand" href="%(base)sindex.html"><span class="logo">∑</span>数学小白导览</a>
 <nav class="nav">%(nav)s</nav>
 <a class="gh" href="%(repo)s" target="_blank" rel="noopener" title="在 GitHub 上看源码、提问题、点 Star">⭐<span> GitHub</span></a>
@@ -612,7 +616,7 @@ def layout(title, body, base="", active="", extra_head="", subj_hue=None, desc="
 </body>
 </html>
 """ % {"title": esc(title), "head": "\n".join(head), "base": base, "nav": nav, "body": body, "extra": extra_head,
-       "style": style, "repo": REPO_URL, "footer": footer_html(base)}
+       "style": style, "skip": skip, "repo": REPO_URL, "footer": footer_html(base)}
 
 
 def stars(n):
@@ -926,7 +930,7 @@ def page_index(items, subjects, stats, guides):
 <div class="lp-cta" style="justify-content:center"><a class="btn-primary" href="#start">找一个起点 →</a><a class="btn-ghost" href="%s" target="_blank" rel="noopener">⭐ Star 支持一下</a></div>
 </div></section>""" % REPO_URL
 
-    body = hero + marquee + featured + steps + finder + subj_sec + labs_sec + ladder + honest + faq + band
+    body = "<main>" + hero + marquee + featured + steps + finder + subj_sec + labs_sec + ladder + honest + faq + band + "</main>"   # 读屏软件靠 <main> 跳到正文
     return layout("数学小白导览：%d 个数学前沿问题的学习指导" % n, body, "", "home", path="", desc=SITE_DESC,
                   extra_head='<link rel="stylesheet" href="assets/home.css">\n<script defer src="assets/data.js"></script>\n<script defer src="assets/home.js"></script>\n')
 
@@ -940,9 +944,10 @@ def page_problems(items, subjects, stats):
 <button type="button" class="btn" id="exp" title="把“已学”记录下载成文件">⬇ 导出进度</button>
 <label class="btn" title="导入之前导出的文件（与当前进度合并）">⬆ 导入进度<input type="file" id="imp" accept="application/json,.json" hidden></label></div>
 <div class="small-note" style="margin:6px 0 0">进度只保存在你这台设备的浏览器里，不上传。</div>
+<h2 class="sr-only">筛选与问题列表</h2>
 <div class="filters">
 <div class="search-row">
-<input id="q" type="search" placeholder="搜索：编号、中文/英文标题、关键词，如 素数、椭圆曲线、Ramsey……" autocomplete="off">
+<input id="q" type="search" placeholder="搜索编号、标题、关键词，如 素数" aria-label="搜索问题：编号、中文或英文标题、关键词，如 素数、椭圆曲线、Ramsey" autocomplete="off">
 <select id="sort" aria-label="排序"><option value="id">按编号</option><option value="lv">按门槛（易→难）</option><option value="lvd">按门槛（难→易）</option><option value="subj">按学科</option></select>
 </div>
 <div class="chips" id="f-subj"></div>
@@ -1046,7 +1051,7 @@ def page_glossary(gloss, used, guides):
             k, rich(f["zh"]), rich(f["short"]), rich(f["long"]), lab,
             ('<div class="used">用到它的问题：%s%s</div>' % (us, more)) if us else ""))
     body = ('<main class="page"><div class="narrow"><h1 class="title">词汇表</h1><p style="color:var(--ink2)">问题页里的"先备积木"点开后会链到这里。共 %d 个条目，下面可以搜索。</p>'
-            '<div class="search-row" style="margin:12px 0 16px"><input id="gq" type="search" placeholder="搜索词条……" autocomplete="off"></div><div class="gl-list" id="gl-list">%s</div></div></main>') % (len(gloss), "".join(items))
+            '<div class="search-row" style="margin:12px 0 16px"><input id="gq" type="search" placeholder="搜索词条……" autocomplete="off"></div><h2 class="sr-only">全部词条</h2><div class="gl-list" id="gl-list">%s</div></div></main>') % (len(gloss), "".join(items))
     return layout("词汇表 · 数学小白导览", body, "", "glossary", path="glossary.html",
                   desc="%d 个数学词条：用大白话解释，点问题页里的“先备积木”会跳到这里。" % len(gloss))
 
@@ -1057,8 +1062,13 @@ def page_labs(used_by):
         ok = lab_exists(lab)
         ids = sorted(set(used_by.get(lab, [])))
         links = " ".join('<a href="../p/%s.html">%s</a>' % (i, i) for i in ids[:16])
-        cards.append('<%s class="subj-card" style="--sc:hsl(150 55%%45%%)" %s><div class="ic">%s</div><b>%s</b><p>%s</p><p style="font-size:13px;color:var(--muted)">相关问题：%s</p></%s>' % (
-            "a" if ok else "div", ('href="%s.html"' % lab) if ok else 'style="opacity:.5"', ic, esc(t), esc(d), links or "—", "a" if ok else "div"))
+        # 卡片整体是 div；主链接（图标、标题、说明）和“相关问题”的链接并列放在里面。
+        # 不能把后者包进主链接：<a> 里不能再套 <a>，浏览器会把外层链接截断，卡片就裂成两半（实验室首页曾经这样坏过）。
+        # 整张卡片仍然可点：CSS 用主链接的 ::after 铺满整张卡片。
+        main = '<%s class="card-main"%s><div class="ic">%s</div><b>%s</b><p>%s</p></%s>' % (
+            "a" if ok else "div", (' href="%s.html"' % lab) if ok else "", ic, esc(t), esc(d), "a" if ok else "div")
+        cards.append('<div class="subj-card lab-card" style="--sc:hsl(150 55%%45%%)%s">%s<p class="rel">相关问题：%s</p></div>' % (
+            "" if ok else ";opacity:.5", main, links or "—"))
     body = '<main class="page"><div class="wrap"><h1 class="title">互动实验室</h1><p style="color:var(--ink2)">能动手的地方不要只看。每个实验都是单个网页，不用联网，直接在浏览器里玩。</p><div class="subj-grid">%s</div></div></main>' % "".join(cards)
     return layout("互动实验室 · 数学小白导览", body, "../", "labs", path="labs/",
                   desc="%d 个能在浏览器里直接玩的数学小实验：素数、分形、渗流、伊辛模型、混沌……" % sum(1 for k in LAB_META if lab_exists(k)))
@@ -1175,30 +1185,30 @@ def check_shots(numbers):
 def page_about(stats, built, warned):
     wl = "、".join('<a href="p/%s.html">%s</a>' % (i, i) for i in warned) or "（目前没有）"
     body = """<main class="page"><div class="narrow"><h1 class="title">关于这套指导</h1>
-<div class="card"><h3 style="margin-top:0">它是什么</h3>
+<div class="card"><h2 class="sub" style="margin-top:0">它是什么</h2>
 <p>OpenAI 在 GitHub 上公开了一个数学仓库 <a href="%(up_url)s" target="_blank" rel="noopener">openai/math</a>：里面是 OpenAI 内部模型产出的研究论文，整理成了 <b>%(n)d 个“结果家族”</b>（共 %(np)d 篇论文）。这些摘要面向专业数学家。本站为每个家族补上了面向零基础读者的学习指导。<b>论文本身仍在上游仓库，不在本站。</b></p>
-<h3>每个问题页包含什么</h3>
+<h2 class="sub">每个问题页包含什么</h2>
 <ul><li><b>一句话看懂</b>：不含术语的最短版本</li><li><b>这个问题到底在问什么</b>：大白话 + 小例子</li><li><b>打个比方</b>：类比（不严格，只为建立直觉）</li><li><b>先备积木</b>：看懂陈述所需的概念；点开有解释，常用的收在<a href="glossary.html">词汇表</a></li><li><b>结果是什么、为什么重要</b></li><li><b>从零开始的学习路径</b>：从初中到前沿的阶梯，附可搜索的关键词</li><li><b>原始摘要与论文链接</b>：随时对照原文（链接指向上游 GitHub）</li></ul>
-<h3>怎么读“门槛 ★”</h3>
+<h2 class="sub">怎么读“门槛 ★”</h2>
 <p>%(lv)s</p>
-<h3>需要知道的局限</h3>
+<h2 class="sub">需要知道的局限</h2>
 <ul><li>这里的解释是<b>阅读指导，不是证明的复述</b>。本站没有逐篇审阅 %(np)d 篇论文的证明；类比和“做法的大方向”来自摘要与领域常识。</li>
 <li>指导文字由 <b>AI 辅助撰写</b>，经过自动化检查（链接是否有效、公式能否渲染、页面结构是否完整），<b>没有人工逐篇审校</b>。难免有错或表述不准，欢迎<a href="%(issue)s" target="_blank" rel="noopener">纠错</a>。</li>
 <li>论文由 AI 模型产出。上游 README 自己写明：这些结果处于不同的验证阶段，并非都有 Lean 形式化，<b>没有形式化的部分可能有问题</b>。有 Lean 标记也只表示“有形式化”，具体覆盖范围以上游的 <code>lean/docs/NNN.md</code> 为准。</li>
 <li>“打个比方”是为了建立直觉，必然会丢失精确性；遇到分歧，以原文摘要为准。</li>
 <li><b>时间说明</b>：文里“至今”“目前”“近年”“几十年来”这类说法，指的是撰写这套指导时（大致就是页面底部写的同步日期）的情况，而且大多带着“据我所知”。数学前沿变化很快，如果你读到的时候已经隔了很久，最新进展请自己再查证。</li></ul>
-<h3 id="upstream">数据来源与更新</h3>
+<h2 class="sub" id="upstream">数据来源与更新</h2>
 <ul><li>家族与论文列表取自上游的 <code>overview.tex</code>。当前对应：%(stamp)s。该版本共 %(uf)s 个家族、%(up)s 篇论文，其中 %(ul)s 个家族附有 Lean 说明。</li>
 <li>每天有一个脚本比对上游；上游一有变化，仓库里会自动开一个 Issue（标签 <code>upstream-sync</code>），再据此更新页面。</li>
 <li>上游撤回或更正了结论的页面，会加上醒目的提醒。目前有提醒的页面：%(warned)s。</li>
 <li>论文链接指向上游 GitHub 的原文件；上游若改名或移动文件，链接可能暂时失效，请告诉我们。</li></ul>
-<h3>怎么参与</h3>
+<h2 class="sub">怎么参与</h2>
 <ul><li>最简单：在任何问题页底部点“报告问题”或“在 GitHub 上直接改”。</li>
 <li>源文件在仓库的 <code>src/</code>（纯文本块）和 <code>labs_src/</code>（互动实验）。改完运行 <code>python tools/build.py --strict</code> 重新生成，<code>python tools/preview.py</code> 本地预览。细则见 <a href="%(repo)s/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a>。</li>
 <li>公式用 KaTeX 0.16.11（MIT 许可）渲染，已离线收录在 <code>assets/katex/</code>，不需要联网。</li></ul>
-<h3>离线使用</h3>
+<h2 class="sub">离线使用</h2>
 <p>到 <a href="%(repo)s/releases/latest" target="_blank" rel="noopener">Releases</a> 下载离线包，解压后双击 <code>index.html</code> 即可，公式和互动实验都不联网。</p>
-<h3 id="license">许可与署名</h3>
+<h2 class="sub" id="license">许可与署名</h2>
 <ul><li><b>指导文字</b>（<code>src/</code> 及由它生成的页面）：<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY 4.0</a>。转载、改编、商用都可以，需要署名并注明是否做了修改，例如：“数学小白导览，%(repo_name)s，%(repo)s”。</li>
 <li><b>代码</b>（<code>tools/</code>、<code>assets/</code> 下的脚本与样式、<code>labs_src/</code>）：MIT。</li>
 <li><b>上游数据</b>（<code>data/</code> 里取自 openai/math 的标题与摘要）：来自 OpenAI 发布的上游仓库，保留其 Apache-2.0 许可，署名与修改说明见仓库里的 <code>NOTICE</code>。</li>
@@ -1426,6 +1436,7 @@ def main(argv=None):
 
     write_seo()
     write(MARK, "built %s by tools/build.py\n" % built)
+    os.utime(os.path.join(OUT, MARK))       # 标记文件的修改时间 = 最近一次构建的时间（内容没变时 write 不会重写它）；tools/preview.py 靠它判断站点是不是旧的
     gone = prune()
 
     print("构建完成 → %s" % OUT)

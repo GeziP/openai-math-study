@@ -68,7 +68,7 @@
   }, 'pri');
   Lab.button(row, '4/n 试试', function () { na.set(4, true); nb.set(5 + Math.floor(Math.random() * 90), true); upd(); });
   var out = Lab.out(panel);
-  Lab.h3(panel, '批量扫描');
+  Lab.heading(panel, '批量扫描');
   var sB = Lab.slider(panel, { label: '分母不超过 B', min: 20, max: 300, step: 10, value: 100, onInput: function () { } });
   var rowS = Lab.row(panel);
   Lab.button(rowS, '扫描全部真分数', doScan, 'pri');

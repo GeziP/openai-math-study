@@ -44,7 +44,7 @@
   Lab.button(row, 'Q ← P（算 2P）', function () { Q = { x: P.x, s: P.s }; drawA(); });
   Lab.button(row, '重置两点', function () { place(); drawA(); });
   var out1 = Lab.out(panel);
-  Lab.h3(panel, '数点实验（下图）');
+  Lab.heading(panel, '数点实验（下图）');
   var sX = Lab.slider(panel, { label: '素数范围 p ≤ X', min: 2.5, max: 4.3, step: 0.05, value: 4, fmt: function (v) { return Lab.big(Math.pow(10, v)); }, onInput: function (v) { XSEL = v; drawB(); } });
   var out2 = Lab.out(panel);
   Lab.onTheme(function () { drawA(); drawB(); });
