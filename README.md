@@ -25,7 +25,7 @@
 
 ## 这是什么
 
-OpenAI 在 GitHub 上公开了一个数学仓库 [openai/math](https://github.com/openai/math)：里面是内部模型产出的研究论文，整理成 **372 个“结果家族”**（共 719 篇）。它们的摘要是写给专业数学家的，普通人很难读下去。
+OpenAI 在 GitHub 上公开了一个数学仓库 [openai/math](https://github.com/openai/math)：里面是内部模型产出的研究论文，整理成 **380 个“结果家族”**（共 752 篇）。它们的摘要是写给专业数学家的，普通人很难读下去。
 
 这个项目为**每一个家族**补上面向零基础读者的学习指导，做成可以直接访问的网站：
 
@@ -50,13 +50,13 @@ OpenAI 在 GitHub 上公开了一个数学仓库 [openai/math](https://github.co
 
 ## 内容一览
 
-> 以下数字对应上游提交 [`fd4aeeb`](https://github.com/openai/math/commit/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb)，网站页脚始终标明当前对应的上游版本。
+> 以下数字对应上游提交 [`d8a83e9`](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676)，网站页脚始终标明当前对应的上游版本。
 
 | | |
 |---|---|
-| 问题页 | 372 个，每页都有门槛 ★1～5（读懂**问题陈述**需要的数学水平，不是证明的难度） |
+| 问题页 | 380 个，每页都有门槛 ★1～5（读懂**问题陈述**需要的数学水平，不是证明的难度） |
 | 学科 | 17 个，每个先讲“它在研究什么”，再按从易到难列出问题 |
-| 词汇表 | 271 个词条，问题页里的“先备积木”点开就能查 |
+| 词汇表 | 284 个词条，问题页里的“先备积木”点开就能查 |
 | 互动实验 | 39 个，单个网页，素数、分形、渗流、伊辛模型、混沌……，不用联网 |
 | 学习路线 | 按基础挑起点；还有“已学”进度，只存在你的浏览器里，可导出/导入 |
 
@@ -103,7 +103,7 @@ python tools/preview.py        # 浏览 http://127.0.0.1:8770/openai-math-study/
 
 **Math for Beginners — a plain-language reading guide to OpenAI's open math problems** (site and text in Chinese).
 
-[openai/math](https://github.com/openai/math) publishes research manuscripts produced by an internal OpenAI model, grouped into 372 result families. Their abstracts are written for specialists. This unofficial project adds a beginner-friendly guide for every family: a one-sentence version, an everyday analogy, the prerequisite concepts, a learning ladder from middle school to the research frontier, a glossary, and 39 interactive labs. Papers stay in the upstream repository; every link points there.
+[openai/math](https://github.com/openai/math) publishes research manuscripts produced by an internal OpenAI model, grouped into 380 result families. Their abstracts are written for specialists. This unofficial project adds a beginner-friendly guide for every family: a one-sentence version, an everyday analogy, the prerequisite concepts, a learning ladder from middle school to the research frontier, a glossary, and 39 interactive labs. Papers stay in the upstream repository; every link points there.
 
 - Live site: <https://gezip.github.io/openai-math-study/> · offline zip on the [Releases](https://github.com/GeziP/openai-math-study/releases/latest) page
 - Static site built with a stdlib-only Python generator (`python tools/build.py`); math rendered offline with KaTeX

@@ -84,6 +84,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -112,6 +113,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -140,6 +142,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -162,6 +165,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -178,6 +182,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -200,6 +205,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -216,6 +222,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -232,6 +239,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -260,6 +268,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -288,6 +297,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -316,6 +326,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -332,6 +343,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -348,6 +360,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -406,6 +419,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -434,6 +448,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -468,6 +483,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -484,6 +500,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -506,6 +523,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -528,6 +546,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -544,6 +563,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -560,6 +580,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -576,6 +597,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -592,6 +614,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -608,6 +631,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -624,6 +648,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -640,6 +665,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -656,6 +682,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -672,6 +699,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -694,6 +722,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -710,6 +739,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -726,7 +756,155 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
+  },
+  {
+   "id": "382",
+   "subject": "Number theory",
+   "subject_id": 1,
+   "title": "Arithmetic tensor geometry, periods and transcendence",
+   "desc": "Proves Schanuel's conjecture over $\\mathbb C$ and its $p$-adic analogue for every prime. In particular, $e$ and $\\pi$ are algebraically independent. The complex case also implies the four exponentials conjecture. The first-order theory of the real exponential field is decidable, answering Tarski's question. The numbers $\\pi,\\zeta(3),\\zeta(5),\\ldots$ are algebraically independent, and Zagier's dimension formula holds for multiple zeta values. The Mumford–Tate conjecture holds for abelian varieties and $1$-motives over finitely generated subfields of $\\mathbb C$. The conjectures of Leopoldt and Gross–Kuz'min hold for every number field and every prime.",
+   "papers": [
+    {
+     "title": "Arithmetic tensor geometry",
+     "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+     "path": "preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Adelic comparison for tensors and Hodge filtrations",
+     "url": "https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+     "path": "preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Monodromy and algebraic relations among periods",
+     "url": "https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+     "path": "preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Schanuel's conjecture",
+     "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+     "path": "preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The Mumford–Tate conjecture for abelian varieties",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+     "path": "preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Algebraic independence of odd zeta values",
+     "url": "https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+     "path": "preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The conjectures of Leopoldt and Gross–Kuz'min",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+     "path": "preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The p-adic Schanuel conjecture",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+     "path": "preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
+  },
+  {
+   "id": "383",
+   "subject": "Number theory",
+   "subject_id": 1,
+   "title": "Diophantine problems",
+   "desc": "Proves the $abc$ conjecture over every number field and an effective form of Vojta's truncated height conjecture. For coprime positive integers with $a+b=c$, the least constant $K_\\varepsilon$ in $c\\le K_\\varepsilon\\operatorname{rad}(abc)^{1+\\varepsilon}$ is computable for rational $\\varepsilon>0$. The papers also prove Lang's geometric conjecture and strong Bombieri–Lang over finitely generated fields of characteristic zero. On smooth projective curves of genus at least two, the number of rational points is bounded in terms of the genus and the number field alone. A third paper proves effective Zilber–Pink for complex mixed Shimura varieties.",
+   "papers": [
+    {
+     "title": "The abc conjecture",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+     "path": "preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Vojta's conjecture and strong Bombieri–Lang",
+     "url": "https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+     "path": "preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Effective Zilber–Pink for mixed Shimura varieties",
+     "url": "https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+     "path": "preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
+  },
+  {
+   "id": "384",
+   "subject": "Number theory",
+   "subject_id": 1,
+   "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+   "desc": "Proves the Riemann hypothesis and extends it to every number field. Every zero of a Dedekind zeta function in the strip $0<\\Re s<1$ has real part $1/2$. The same holds for Dirichlet $L$-functions and for finite-order Hecke $L$-functions over any number field.",
+   "papers": [
+    {
+     "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+     "path": "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
+  },
+  {
+   "id": "385",
+   "subject": "Number theory",
+   "subject_id": 1,
+   "title": "Beal's conjecture and powerful progressions",
+   "desc": "Proves Beal's conjecture. If $x^i+y^j=z^k$ in positive integers with $i,j,k\\ge 3$, then the three bases have a common prime divisor. Equal exponents give Fermat's Last Theorem. The papers also solve the positive Nagell–Ljunggren equation and the signed rational Catalan equation. A positive integer is powerful if every prime divisor occurs at least twice. The Erdős–Mollin–Walsh conjecture follows from the stronger result that no three powerful integers form an arithmetic progression of step one or two. The proofs use height inequalities from arithmetic tensor geometry.",
+   "papers": [
+    {
+     "title": "Beal's conjecture and primes of order three",
+     "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+     "path": "preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf",
+     "path": "preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Simultaneous adelic comparison and arithmetic tensor geometry",
+     "url": "https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf",
+     "path": "preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Absolute spectral height inequalities on the projective line",
+     "url": "https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf",
+     "path": "preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [
+    {
+     "title": "Lean proofs of Beal and Fermat",
+     "url": "https://github.com/openai/math/blob/main/lean/docs/385.md",
+     "path": "lean/docs/385.md",
+     "exists": true
+    }
+   ],
+   "lean": true
   },
   {
    "id": "032",
@@ -766,7 +944,8 @@
      "exists": true
     }
    ],
-   "lean": false
+   "lean_docs": [],
+   "lean": true
   },
   {
    "id": "033",
@@ -806,6 +985,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -900,6 +1080,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -922,6 +1103,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -956,6 +1138,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -978,6 +1161,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -994,6 +1178,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1028,6 +1213,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1044,6 +1230,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1066,6 +1253,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1082,6 +1270,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1098,6 +1287,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1114,6 +1304,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1136,6 +1327,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1152,6 +1344,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1168,6 +1361,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1190,6 +1384,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1206,6 +1401,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1222,6 +1418,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1244,6 +1441,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1260,6 +1458,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1276,6 +1475,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1298,6 +1498,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1338,6 +1539,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1366,6 +1568,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1388,6 +1591,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1410,6 +1614,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1426,6 +1631,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1442,6 +1648,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1458,6 +1665,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1474,6 +1682,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1496,6 +1705,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1518,6 +1728,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1534,6 +1745,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1586,6 +1798,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1602,6 +1815,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1624,6 +1838,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1646,6 +1861,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1662,6 +1878,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1684,6 +1901,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1700,6 +1918,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1728,6 +1947,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1750,6 +1970,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1766,15 +1987,22 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
    "id": "079",
    "subject": "Real and complex analysis",
    "subject_id": 10,
-   "title": "Sogge's local smoothing conjecture in dimension three",
-   "desc": "Resolves Sogge's local smoothing conjecture for the Euclidean wave equation in three spatial dimensions. The estimate holds throughout the full strict range $2<p<\\infty$, with Sobolev regularity above $\\max\\{0,1-3/p\\}$. In particular, the critical $L^3$ estimate holds with every positive Sobolev loss.",
+   "title": "Local smoothing for the Euclidean wave equation",
+   "desc": "Proves Sogge's local smoothing conjecture in every spatial dimension $n\\ge2$, with arbitrarily small loss above the sharp Sobolev threshold. The wave estimate yields the Bochner–Riesz conjecture and, for $2\\le p<\\infty$, maximal bounds for these means and sharp bounds for Stein's square function. It also gives Fourier restriction throughout the interior of the conjectured range for the sphere, compact paraboloid, and truncated cone, and local smoothing for the Schrödinger equation. The Kakeya and Nikodym maximal conjectures follow. In particular, every Euclidean Kakeya set has full Hausdorff dimension.",
    "papers": [
+    {
+     "title": "Local smoothing for the Euclidean wave equation",
+     "url": "https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+     "path": "preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
+     "exists": true
+    },
     {
      "title": "Critical local smoothing for the three-dimensional wave equation",
      "url": "https://github.com/openai/math/blob/main/preprints/Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026/paper.pdf",
@@ -1782,7 +2010,8 @@
      "exists": true
     }
    ],
-   "lean": false
+   "lean_docs": [],
+   "lean": true
   },
   {
    "id": "080",
@@ -1804,6 +2033,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1820,6 +2050,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1848,6 +2079,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1864,6 +2096,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1886,6 +2119,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1902,6 +2136,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1918,6 +2153,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -1946,6 +2182,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1968,6 +2205,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -1990,6 +2228,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2024,6 +2263,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2040,6 +2280,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2062,6 +2303,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2078,6 +2320,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -2094,6 +2337,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2122,6 +2366,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2138,6 +2383,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2154,6 +2400,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2170,6 +2417,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2198,6 +2446,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2232,6 +2481,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2248,6 +2498,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -2288,6 +2539,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2304,6 +2556,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2338,6 +2591,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2354,6 +2608,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2370,6 +2625,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2398,6 +2654,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2414,6 +2671,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2430,7 +2688,8 @@
      "exists": true
     }
    ],
-   "lean": false
+   "lean_docs": [],
+   "lean": true
   },
   {
    "id": "110",
@@ -2452,6 +2711,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2468,6 +2728,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2484,6 +2745,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2506,6 +2768,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2528,6 +2791,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2550,6 +2814,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2578,6 +2843,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2600,6 +2866,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2616,6 +2883,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2638,6 +2906,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2654,6 +2923,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -2670,6 +2940,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2698,6 +2969,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2714,6 +2986,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2736,6 +3009,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2752,6 +3026,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2768,6 +3043,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2784,6 +3060,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2806,6 +3083,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2828,6 +3106,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2844,6 +3123,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2860,6 +3140,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2894,6 +3175,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2922,6 +3204,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2938,6 +3221,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2954,6 +3238,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -2970,6 +3255,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -2992,6 +3278,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3008,6 +3295,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3054,6 +3342,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3070,6 +3359,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3086,7 +3376,101 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
+  },
+  {
+   "id": "378",
+   "subject": "Theoretical computer science",
+   "subject_id": 14,
+   "title": "Disproof of the Exponential Time Hypothesis",
+   "desc": "For every fixed $k\\ge2$, a deterministic algorithm counts the satisfying assignments of a $k$-CNF with $n$ variables and $m$ clauses in time $(n+m)^{O_k(1)}2^{n/(\\log n)^{1/2+o(1)}}$. This yields superlinear circuit lower bounds for a language in $\\mathsf{E}^{\\mathsf{NP}}$ on infinitely many input lengths.",
+   "papers": [
+    {
+     "title": "The Exponential Time Hypothesis is False",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+     "path": "preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
+  },
+  {
+   "id": "379",
+   "subject": "Theoretical computer science",
+   "subject_id": 14,
+   "title": "Euclidean tensor geometry and its applications to complexity and combinatorics",
+   "desc": "Euclidean tensor prices yield strict separations of the arithmetic hierarchy, circuit lower bounds for Hamiltonian cycle over every field and for the permanent outside characteristic two, and an exponential bound for sunflower-free families with a fixed number of petals. The square matrix multiplication exponent is $9/4$ over every field. The logarithmic exponent of finite abelian Fourier transforms is $1/2$. Integer multiplication on tapes takes $n(1+\\log n)^{1/2+o(1)}$ time on one fixed machine, and variable-count Weak ETH gives the matching logarithmic exponent.",
+   "papers": [
+    {
+     "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+     "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+     "path": "preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Paths, trees and grids separate Valiant's hierarchy",
+     "url": "https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf",
+     "path": "preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Circuit lower bounds for Hamiltonian cycle and the permanent",
+     "url": "https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf",
+     "path": "preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The logarithmic exponent of finite Fourier transforms",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf",
+     "path": "preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The logarithmic exponent of integer multiplication on tapes",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf",
+     "path": "preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "The matrix multiplication exponent is nine fourths",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+     "path": "preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "An exponential bound for sunflowers",
+     "url": "https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+     "path": "preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
+  },
+  {
+   "id": "380",
+   "subject": "Theoretical computer science",
+   "subject_id": 14,
+   "title": "Strongly polynomial-time linear programming",
+   "desc": "A deterministic algorithm solves linear programs with arbitrary real coefficients in a number of steps polynomial in the numbers of variables and constraints, answering Smale's ninth problem. Bounded simple rational polytopes can have graph diameter superpolynomial in their facet count, refuting the polynomial Hirsch conjecture. For any prescribed subpolynomial bound on face dimension, the examples can be chosen so that even moves across such faces require superpolynomially many steps.",
+   "papers": [
+    {
+     "title": "Strongly polynomial linear programming",
+     "url": "https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf",
+     "path": "preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Superpolynomial graph diameter of simple polytopes",
+     "url": "https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+     "path": "preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
   },
   {
    "id": "143",
@@ -3108,6 +3492,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3124,6 +3509,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3140,6 +3526,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3156,6 +3543,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3178,6 +3566,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3194,6 +3583,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3216,6 +3606,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3238,6 +3629,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3254,6 +3646,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3270,6 +3663,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3286,6 +3680,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3320,6 +3715,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3336,6 +3732,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3352,6 +3749,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3380,6 +3778,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3396,6 +3795,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3412,6 +3812,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3428,6 +3829,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3444,6 +3846,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3466,6 +3869,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3482,6 +3886,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3504,6 +3909,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3520,6 +3926,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3542,6 +3949,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3558,6 +3966,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3574,6 +3983,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3596,6 +4006,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3612,6 +4023,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3628,6 +4040,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3644,6 +4057,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3666,6 +4080,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3694,6 +4109,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3710,6 +4126,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3726,6 +4143,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3742,6 +4160,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -3758,6 +4177,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3774,6 +4194,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3790,6 +4211,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3818,6 +4240,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3834,6 +4257,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3856,6 +4280,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3872,6 +4297,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3894,6 +4320,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3910,6 +4337,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3926,6 +4354,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3942,6 +4371,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3958,6 +4388,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3974,6 +4405,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -3990,6 +4422,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4006,6 +4439,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4022,6 +4456,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4038,6 +4473,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4054,6 +4490,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4088,6 +4525,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4104,6 +4542,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4126,6 +4565,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4148,6 +4588,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4164,6 +4605,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4180,6 +4622,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4202,6 +4645,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4218,6 +4662,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4240,6 +4685,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4262,6 +4708,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4284,6 +4731,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4300,6 +4748,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4322,6 +4771,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4344,6 +4794,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4396,6 +4847,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4418,6 +4870,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4440,6 +4893,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4456,6 +4910,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4496,6 +4951,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4542,6 +4998,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4564,6 +5021,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4610,6 +5068,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4632,6 +5091,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4660,6 +5120,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4676,6 +5137,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4710,6 +5172,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4756,6 +5219,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4784,6 +5248,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4800,6 +5265,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4816,6 +5282,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -4874,6 +5341,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4896,6 +5364,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4924,6 +5393,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4946,6 +5416,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4962,6 +5433,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -4990,6 +5462,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5006,6 +5479,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5022,6 +5496,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5056,6 +5531,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5072,6 +5548,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5160,6 +5637,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5242,6 +5720,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5264,6 +5743,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5286,6 +5766,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5302,6 +5783,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5318,6 +5800,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5340,6 +5823,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5356,6 +5840,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5372,6 +5857,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5388,6 +5874,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5410,6 +5897,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5426,6 +5914,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5442,6 +5931,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5470,6 +5960,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5492,6 +5983,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5508,6 +6000,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5524,6 +6017,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5552,6 +6046,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5568,6 +6063,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5590,6 +6086,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5606,6 +6103,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5628,6 +6126,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5644,6 +6143,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5732,6 +6232,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5754,6 +6255,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5782,6 +6284,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5810,6 +6313,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5838,6 +6342,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5860,6 +6365,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5882,6 +6388,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5922,6 +6429,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5944,6 +6452,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -5966,6 +6475,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -5988,6 +6498,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6022,6 +6533,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6038,6 +6550,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6054,6 +6567,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6076,6 +6590,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6098,6 +6613,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6114,6 +6630,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6130,6 +6647,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6146,6 +6664,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6162,6 +6681,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6178,6 +6698,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6200,6 +6721,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6216,6 +6738,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6232,6 +6755,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6248,6 +6772,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6276,6 +6801,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6298,6 +6824,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6314,6 +6841,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6330,6 +6858,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6358,6 +6887,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6380,6 +6910,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6414,6 +6945,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6430,6 +6962,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6452,6 +6985,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6468,6 +7002,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6484,6 +7019,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6500,6 +7036,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6516,6 +7053,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6532,6 +7070,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6548,6 +7087,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6570,6 +7110,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6586,6 +7127,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6608,6 +7150,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6624,6 +7167,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6640,6 +7184,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6668,6 +7213,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6684,6 +7230,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6706,6 +7253,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6728,6 +7276,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6744,6 +7293,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6760,6 +7310,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6776,6 +7327,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6792,6 +7344,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6808,6 +7361,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6824,6 +7378,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6840,6 +7395,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6856,6 +7412,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6872,6 +7429,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6912,6 +7470,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6928,6 +7487,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6944,6 +7504,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -6960,7 +7521,55 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
+  },
+  {
+   "id": "381",
+   "subject": "Topology",
+   "subject_id": 4,
+   "title": "Exotic four-spheres and the smooth Poincaré conjecture",
+   "desc": "The smooth four-dimensional Poincaré conjecture is false. Khovanov homology detects exotic four-spheres that require both one- and three-handles in every handle decomposition. It also detects a smoothly knotted two-sphere in standard $S^4$ with infinite cyclic knot group. Nonabelian monopole degrees give infinitely many pairwise nondiffeomorphic smoothings of $S^4$ with Yamabe invariant at most $-8\\sqrt{2}\\,\\pi$. One has invariant exactly $-8\\sqrt{2}\\,\\pi$, attained by no conformal class. This sphere generates a free cyclic submonoid of the connected-sum monoid of oriented smooth homotopy four-spheres. The full monoid is not finitely generated. In one infinite family, sums with no index in common are nondiffeomorphic unless both are empty, even when repetitions are allowed and orientations are forgotten.",
+   "papers": [
+    {
+     "title": "Khovanov homology",
+     "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+     "path": "preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Skein width",
+     "url": "https://github.com/openai/math/blob/main/preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf",
+     "path": "preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Knotted two-sphere",
+     "url": "https://github.com/openai/math/blob/main/preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf",
+     "path": "preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Monopole degrees",
+     "url": "https://github.com/openai/math/blob/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf",
+     "path": "preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Exact Yamabe invariant",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf",
+     "path": "preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf",
+     "exists": true
+    },
+    {
+     "title": "Connected sums",
+     "url": "https://github.com/openai/math/blob/main/preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf",
+     "path": "preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf",
+     "exists": true
+    }
+   ],
+   "lean_docs": [],
+   "lean": true
   },
   {
    "id": "322",
@@ -6976,6 +7585,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -6992,6 +7602,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7014,6 +7625,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7036,6 +7648,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7052,6 +7665,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7068,6 +7682,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7084,6 +7699,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7100,6 +7716,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7116,6 +7733,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7168,6 +7786,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7184,6 +7803,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7200,6 +7820,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7216,6 +7837,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7238,6 +7860,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7266,6 +7889,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7288,6 +7912,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7304,6 +7929,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7320,6 +7946,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7336,6 +7963,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7352,6 +7980,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7368,6 +7997,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7384,6 +8014,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7400,6 +8031,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7416,6 +8048,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7438,6 +8071,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7478,6 +8112,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7506,6 +8141,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7522,6 +8158,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7550,6 +8187,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7578,6 +8216,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7594,6 +8233,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7616,6 +8256,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7632,6 +8273,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7648,6 +8290,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7670,6 +8313,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7686,6 +8330,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7702,6 +8347,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7724,6 +8370,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7746,6 +8393,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7768,6 +8416,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7784,6 +8433,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7806,6 +8456,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7828,6 +8479,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7856,6 +8508,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7872,6 +8525,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7888,6 +8542,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7910,6 +8565,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -7926,6 +8582,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7942,6 +8599,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7958,6 +8616,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7974,6 +8633,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -7990,6 +8650,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -8006,6 +8667,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -8022,6 +8684,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   },
   {
@@ -8086,6 +8749,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": true
   },
   {
@@ -8102,6 +8766,7 @@
      "exists": true
     }
    ],
+   "lean_docs": [],
    "lean": false
   }
  ]

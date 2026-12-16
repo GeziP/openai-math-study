@@ -1,12 +1,12 @@
 {
  "repo": "openai/math",
  "ref": "main",
- "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
- "commit_date": "2026-10-07T22:20:00-07:00",
- "commit_subject": "Merge pull request #1 from openai/codex/update-10-7",
- "families": 372,
- "papers": 719,
- "lean_families": 242,
- "history_latest": "October 7, 2026",
- "synced_at": "2026-10-08"
+ "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+ "commit_date": "2026-12-14T23:46:08-08:00",
+ "commit_subject": "Merge pull request #9 from openai/codex/update-12-14",
+ "families": 380,
+ "papers": 752,
+ "lean_families": 253,
+ "history_latest": "December 14, 2026",
+ "synced_at": "2026-12-16"
 }
