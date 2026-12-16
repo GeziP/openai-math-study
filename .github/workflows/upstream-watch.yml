@@ -67,3 +67,17 @@ jobs:
           else
             gh issue create --title "上游 openai/math 有更新（${SHA:0:7}）" --label upstream-sync --body-file issue-body.md
           fi
+
+  # GitHub 会在公开仓库 60 天没有活动后自动停用定时工作流。本仓库在 2026 年 12 月就被这样停用过一次：
+  # 监控停摆期间上游更新了好几次，却没有任何提醒。所以每次运行都调用一次“启用工作流”的接口，
+  # 让 GitHub 重新计时（做法同 liskin/gh-workflow-keepalive，不产生空提交，也不引入第三方 action）。
+  # 单独成一个 job：只拿 actions: write 这一项权限，也不受上面比对成败的影响。
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: 重新启用本工作流（重置 60 天计时）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/upstream-watch.yml/enable"
