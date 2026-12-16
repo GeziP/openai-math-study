@@ -381,10 +381,12 @@ def mesh(hue):
             nn = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
             sh = abs((nx * L[0] + ny * L[1] + nz * L[2]) / nn)
             depth = (p00[1] + p10[1] + p11[1] + p01[1]) / 4
-            quads.append((depth, sh, j, (p00, p10, p11, p01)))
-    quads.sort(key=lambda q: -q[0])
+            quads.append((depth, sh, i, j, (p00, p10, p11, p01)))
+    # 环面左右对称，很多方块的深度在数学上完全相等；只按浮点深度排序的话，先后顺序取决于最后一位的噪声，
+    # 不同平台的数学库会排出不同的顺序。先把深度取整到 1e-9 再用 (i, j) 定顺序，输出就与平台无关了。
+    quads.sort(key=lambda q: (-round(q[0], 9), q[2], q[3]))
     out = []
-    for depth, sh, j, ps in quads:
+    for depth, sh, i, j, ps in quads:
         d = poly([(ox + S * p[0], oy - S * p[2]) for p in ps], True)
         fill = hsl(hue + 40.0 * j / nv, 72, 20 + 48 * sh)
         out.append('<path d="%s" fill="%s" stroke="%s" stroke-width="0.5"/>' % (d, fill, hsl(hue, 50, 10, 0.45)))
