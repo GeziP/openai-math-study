@@ -18,6 +18,7 @@
 | `src/roadmap.html` | 学习路线图（整页 HTML 片段；里面的数字写成 `{{n}}`、`{{count:13}}` 这样的占位符，构建时按数据现算，占位符列表见 `tools/build.py` 的 `roadmap_numbers`） |
 | `labs_src/lab-<id>.html` | 互动实验的中间部分（HTML + 脚本） |
 | `data/` | 上游的家族与论文清单，由 `tools/sync_upstream.py` 生成，**不要手改** |
+| `docs/img/` | README 里的 4 张截图，和记录拍摄时数字的 `shots.json`，由 `tools/shots.py` 生成，**不要手改** |
 | `tools/` | 生成器与检查脚本（只用 Python 标准库；检查公式需要 Node） |
 | `assets/` | 样式、脚本、KaTeX（离线收录） |
 
@@ -63,6 +64,7 @@ python tools/build.py --strict          # 生成 _site/；有任何警告都会�
 python tools/preview.py                 # 在 http://127.0.0.1:8770/openai-math-study/ 预览（模拟 GitHub Pages 的子路径）
 python tools/check_site.py _site        # 检查链接、锚点、页面结构
 node tools/check_math.js _site          # 把所有公式用 KaTeX 渲染一遍
+python tools/shots.py                   # 重拍 README 截图（上游更新后才需要；要本机有 Chrome 或 Edge）
 ```
 
 提交 PR 前请至少跑通 `build.py --strict`。CI 会再把上面的检查全部跑一遍。
@@ -72,9 +74,10 @@ node tools/check_math.js _site          # 把所有公式用 KaTeX 渲染一遍
 上游 [openai/math](https://github.com/openai/math) 更新后，仓库会自动开一个带 `upstream-sync` 标签的 Issue，附上变更报告。处理步骤：
 
 1. `python tools/sync_upstream.py` 更新 `data/`，读一遍报告；
-2. 核对受影响的指导：标题或摘要变了要重新核对；论文被撤回的，在对应块加 `warn:`；新增的家族要写新的指导块（没写会有警告）；
+2. 核对受影响的指导（报告末尾的“需要人工处理的导览（按文件）”已经按 `src/*.txt` 列好了）：标题或摘要变了要重新核对；论文被撤回的，在对应块加 `warn:`；新增的家族要写新的指导块（没写会有警告）；
 3. 把 `README.md` 里手写的数字和上游提交号（“内容一览”那段）改成这次的值——`build.py --strict` 会检查，对不上就失败；
-4. `python tools/build.py --strict`，提交。
+4. README 的截图上也印着这些数字：运行 `python tools/shots.py` 重拍（约半分钟，会顺手更新 `docs/img/shots.json`；构建时拿它判断截图有没有过期，问题总数、学科数或上游提交对不上就失败）；
+5. `python tools/build.py --strict`，提交。
 
 ## 新增一个互动实验
 

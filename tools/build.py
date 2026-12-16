@@ -53,6 +53,9 @@ UP_BLOB = UP_URL + "/blob/main/"       # 上游文件的网页地址前缀
 UP = {}                                # data/upstream.json 的内容，main() 里读入
 BUILD_DATE = datetime.datetime.now().astimezone().strftime("%Y-%m-%d")   # 取自系统时钟，不写死
 SITE_DESC = ""                         # 站点简介（main() 里按实际数量生成）
+SHOTS_JSON = os.path.join(SG, "docs", "img", "shots.json")   # README 截图拍摄时的数字，tools/shots.py 生成
+CHECK_SHOTS = True                     # tools/shots.py 自己调用构建时关掉（它正是要去更新这份记录）
+LAST_NUMBERS = {}                      # 这次构建的 shot_numbers()，main() 里填，tools/shots.py 读取
 
 
 def warn(msg):
@@ -536,7 +539,7 @@ def up_date():
 
 
 def up_stamp(link=True):
-    """「对应上游 openai/math@fd4aeeb（上游提交于 …）· 同步于 …」；没有 upstream.json 时返回空串。"""
+    """「对应上游 openai/math@<提交号前 7 位>（上游提交于 …）· 同步于 …」；没有 upstream.json 时返回空串。"""
     c = UP.get("commit", "")
     if not c:
         return ""
@@ -1145,6 +1148,30 @@ def check_readme(stats):
         warn("README.md 没有写出当前对应的上游提交 %s（“内容一览”那句话里的链接）" % sha[:7])
 
 
+SHOT_KEYS = (("commit", "对应的上游提交"), ("n", "问题总数"), ("ns", "学科数"))   # 对不上就算截图过期（会让 --strict 失败）
+
+
+def shot_numbers(stats):
+    """README 首页截图上印着的数字：问题数、学科数、实验数、词条数，和页脚的上游提交。
+    tools/shots.py 重拍时把它们记进 docs/img/shots.json；构建时拿 SHOT_KEYS 那几项对照，判断截图过没过期。
+    （实验数、词条数不参与判断：加一个术语或实验就要求重拍，对贡献者太重。）"""
+    return {"commit": (UP.get("commit") or "")[:7], "n": stats["n"], "ns": stats["ns"], "nl": stats["nl"], "ng": stats["ng"]}
+
+
+def check_shots(numbers):
+    """README 里的截图（docs/img/）上印着数字，数字变了没重拍，截图就是错的。对不上就警告（CI 的 --strict 会因此失败）。"""
+    if not os.path.isdir(os.path.dirname(SHOTS_JSON)):
+        return
+    if not os.path.exists(SHOTS_JSON):
+        warn("缺少 docs/img/shots.json：运行 python tools/shots.py 重拍 README 截图，并生成它")
+        return
+    with open(SHOTS_JSON, encoding="utf-8") as f:
+        rec = json.load(f)
+    bad = ["%s（截图 %s，现在 %s）" % (zh, rec.get(k), numbers[k]) for k, zh in SHOT_KEYS if rec.get(k) != numbers[k]]
+    if bad:
+        warn("README 截图是按旧数据拍的：%s。运行 python tools/shots.py 重拍（需要本机有 Chrome 或 Edge）" % "；".join(bad))
+
+
 def page_about(stats, built, warned):
     wl = "、".join('<a href="p/%s.html">%s</a>' % (i, i) for i in warned) or "（目前没有）"
     body = """<main class="page"><div class="narrow"><h1 class="title">关于这套指导</h1>
@@ -1347,6 +1374,10 @@ def main(argv=None):
     SITE_DESC = ("把 OpenAI 公开的 %d 个数学前沿问题，讲给数学零基础的读者听：一句话看懂、生活类比、先备积木、从零开始的学习路径，外加 %d 个互动实验。非官方，免费开源。"
                  % (stats["n"], stats["nl"]))
     check_readme(stats)
+    LAST_NUMBERS.clear()
+    LAST_NUMBERS.update(shot_numbers(stats))
+    if CHECK_SHOTS:
+        check_shots(LAST_NUMBERS)
 
     prepare_out()
     n_assets = copy_assets()
