@@ -155,6 +155,14 @@ def rich(s):
     return re.sub("\ue000(\\d+)\ue001", lambda m: maths[int(m.group(1))], s)
 
 
+PARA = "¶"      # 长字段（ask / why / how）里的分段符：源文件的一个字段只能写一行，想分段就在中间写 ¶
+
+
+def paras(s):
+    """把用 ¶ 分段的字段渲染成若干个 <p>…</p>（没有 ¶ 时就是一个段落，和以前的渲染结果完全一样）。"""
+    return "".join("<p>%s</p>" % rich(x.strip()) for x in s.split(PARA) if x.strip())
+
+
 def url_path(p):
     return "/".join(quote(seg) for seg in p.split("/"))
 
@@ -335,6 +343,9 @@ def validate(fams, guides, gloss):
             v = f.get(fld, "")
             if ";;" in v or "｜" in v:
                 warn("%s 的字段 %s 含保留分隔符" % (i, fld))
+        for fld, v in f.items():
+            if PARA in v and fld not in ("ask", "why", "how"):
+                warn("%s 的字段 %s 含分段符 %s（只有 ask / why / how 支持分段）" % (i, fld, PARA))
         if f.get("lab") and f["lab"] not in LAB_META:
             warn("%s 引用了未登记的实验 %s" % (i, f["lab"]))
     for k, g in gloss.items():
@@ -686,12 +697,12 @@ def page_problem(fam, g, subj, prev_f, next_f, gloss, same_subject, guides):
         parts.append('<div class="warnbar"><b>⚠️ 先看这条提醒</b>%s</div>' % rich(f["warn"]))
     parts.append('<div class="tldr"><small>🎯 一句话看懂</small>%s</div>' % rich(f["tl"]))
 
-    parts.append('<section class="blk"><h2><span class="ic">❓</span>这个问题到底在问什么</h2><p>%s</p></section>' % rich(f["ask"]))
+    parts.append('<section class="blk"><h2><span class="ic">❓</span>这个问题到底在问什么</h2>%s</section>' % paras(f["ask"]))
     parts.append('<section class="blk"><h2><span class="ic">🍎</span>打个比方</h2><div class="analogy">%s</div></section>' % rich(f["ana"]))
     parts.append('<section class="blk"><h2><span class="ic">🧱</span>想看懂它，先备哪几块"积木"</h2>%s</section>' % need_cards(f["need"], gloss, base))
-    parts.append('<section class="blk"><h2><span class="ic">🏁</span>结果是什么？为什么重要</h2><p>%s</p></section>' % rich(f["why"]))
+    parts.append('<section class="blk"><h2><span class="ic">🏁</span>结果是什么？为什么重要</h2>%s</section>' % paras(f["why"]))
     if f.get("how"):
-        parts.append('<section class="blk"><h2><span class="ic">🧭</span>做法的大方向</h2><div class="how">%s<small>注：这是领域内的通行思路，不代表对论文证明的逐页解读。</small></div></section>' % rich(f["how"]))
+        parts.append('<section class="blk"><h2><span class="ic">🧭</span>做法的大方向</h2><div class="how">%s<small>注：这里只讲大方向（领域内的通行思路，或论文自述的路线），不是对论文证明的逐页解读，也不代表已核对其正确性。</small></div></section>' % paras(f["how"]))
     if f.get("lab") and lab_exists(f["lab"]):
         t, ic, d = LAB_META[f["lab"]]
         parts.append('<section class="blk"><div class="labcard"><span class="ic">%s</span><div><b>互动实验：%s</b><p>%s</p></div>'
@@ -1069,6 +1080,71 @@ def page_lab(lab, frag, used_by, items_by_id):
     return layout("%s · 互动实验" % t, body, "../", "labs", extra_head=LAB_HEAD, desc=d, path="labs/%s.html" % lab)
 
 
+def roadmap_numbers(html, items, subjects, stats):
+    """路线页里的数字（问题总数、各档星级的数量、每个学科的问题数……）都从数据里现算，不手写，
+    上游增删问题后就不会过期。占位符写成 {{名字}}，和学科有关的写成 {{名字:学科id}}：
+      全局：n 问题总数 / ns 学科数 / nl 实验数 / lv1..lv5 各档星级的数量 / lv12 ★1–★2 的数量
+            nlow 有 ★1–★2 的学科数 / nhigh 没有的学科数
+      学科：count 问题数 / low ★1–★2 的个数 / min 最低星级 / lv5 ★5 的个数
+    写错占位符、或者把学科放进了和数据不符的那一组，都会警告（--strict 下构建失败）。"""
+    lv = {k: sum(1 for x in items if x["lv"] == k) for k in range(1, 6)}
+    per = {}
+    for s in subjects:
+        its = [x for x in items if x["s"] == s["id"]]
+        per[s["id"]] = {"count": len(its), "low": sum(1 for x in its if x["lv"] <= 2),
+                        "min": min((x["lv"] for x in its), default=0), "lv5": sum(1 for x in its if x["lv"] == 5)}
+    nlow = sum(1 for p in per.values() if p["low"])
+    glob_vars = {"n": len(items), "ns": len(subjects), "nl": stats["nl"], "lv12": lv[1] + lv[2], "nlow": nlow, "nhigh": len(per) - nlow}
+    glob_vars.update({"lv%d" % k: v for k, v in lv.items()})
+    listed = set()
+
+    def sub(m):
+        name, sid = m.group(1), m.group(2)
+        if sid is None:
+            if name in glob_vars:
+                return str(glob_vars[name])
+        elif int(sid) in per and name in per[int(sid)]:
+            p, sid = per[int(sid)], int(sid)
+            if name == "count":
+                listed.add(sid)
+            if name == "low" and not p["low"]:
+                warn("路线页把学科 %d 放在了“有 ★1–★2 的问题”一组，但它现在没有这样的问题" % sid)
+            if name == "min" and p["low"]:
+                warn("路线页把学科 %d 放在了“最低 ★3 起”一组，但它现在有 ★1–★2 的问题" % sid)
+            return str(p[name])
+        warn("路线页里有无法识别的占位符 %s" % m.group(0))
+        return m.group(0)
+
+    out = re.sub(r"\{\{(\w+)(?::(\d+))?\}\}", sub, html)
+    for s in subjects:
+        if s["id"] not in listed:
+            warn("路线页没有列出学科 %d（%s）" % (s["id"], s["zh"]))
+    return out
+
+
+def check_readme(stats):
+    """README 里手写的数字和上游提交号，必须和这次构建一致：上游一更新，这里最容易忘改。
+    不一致就警告（CI 的 --strict 会因此失败）。"""
+    p = os.path.join(SG, "README.md")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        txt = f.read()
+    for what, pat, want in (("中文简介里的家族数", r"(\d+) 个“结果家族”", stats["n"]), ("中文简介里的论文数", r"共 (\d+) 篇", stats["np"]),
+                            ("表格里的问题页数", r"问题页 \| (\d+) 个", stats["n"]), ("表格里的学科数", r"学科 \| (\d+) 个", stats["ns"]),
+                            ("表格里的词条数", r"词汇表 \| (\d+) 个词条", stats["ng"]), ("表格里的实验数", r"互动实验 \| (\d+) 个", stats["nl"]),
+                            ("English 简介里的家族数", r"grouped into (\d+) result families", stats["n"]),
+                            ("English 简介里的实验数", r"and (\d+) interactive labs", stats["nl"])):
+        m = re.search(pat, txt)
+        if not m:
+            warn("README.md 里找不到“%s”（数字检查认的写法 %s 变了？）" % (what, pat))
+        elif int(m.group(1)) != want:
+            warn("README.md 里%s写的是 %s，这次构建是 %s" % (what, m.group(1), want))
+    sha = UP.get("commit")
+    if sha and sha not in txt:
+        warn("README.md 没有写出当前对应的上游提交 %s（“内容一览”那句话里的链接）" % sha[:7])
+
+
 def page_about(stats, built, warned):
     wl = "、".join('<a href="p/%s.html">%s</a>' % (i, i) for i in warned) or "（目前没有）"
     body = """<main class="page"><div class="narrow"><h1 class="title">关于这套指导</h1>
@@ -1270,6 +1346,7 @@ def main(argv=None):
     stats = {"n": len(items), "ns": len(subjects), "nl": sum(1 for k in LAB_META if lab_exists(k)), "ng": len(gloss), "np": sum(len(f["papers"]) for f in fams)}
     SITE_DESC = ("把 OpenAI 公开的 %d 个数学前沿问题，讲给数学零基础的读者听：一句话看懂、生活类比、先备积木、从零开始的学习路径，外加 %d 个互动实验。非官方，免费开源。"
                  % (stats["n"], stats["nl"]))
+    check_readme(stats)
 
     prepare_out()
     n_assets = copy_assets()
@@ -1296,7 +1373,9 @@ def main(argv=None):
             write("labs/%s.html" % lab, page_lab(lab, f.read(), used_by_lab, items_by_id))
     rp = os.path.join(SG, "src", "roadmap.html")
     if os.path.exists(rp):
-        write("roadmap.html", layout("学习路线 · 数学小白导览", open(rp, encoding="utf-8").read(), "", "roadmap", path="roadmap.html",
+        with open(rp, encoding="utf-8") as f:
+            road = roadmap_numbers(f.read(), items, subjects, stats)
+        write("roadmap.html", layout("学习路线 · 数学小白导览", road, "", "roadmap", path="roadmap.html",
                                      desc="从初中到前沿的数学学习路线：每一站学什么、做什么、怎么判断自己到了哪一站。"))
     else:
         warn("缺少 src/roadmap.html")

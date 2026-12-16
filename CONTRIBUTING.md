@@ -15,7 +15,7 @@
 | `src/NN-*.txt` | 每个问题的学习指导，按学科分文件（纯文本块，见下） |
 | `src/00-glossary-*.txt` | 词汇表条目（问题页里的“先备积木”会链到这里） |
 | `src/18-primers.txt` | 每个学科的“它在研究什么”导读 |
-| `src/roadmap.html` | 学习路线图（整页 HTML 片段） |
+| `src/roadmap.html` | 学习路线图（整页 HTML 片段；里面的数字写成 `{{n}}`、`{{count:13}}` 这样的占位符，构建时按数据现算，占位符列表见 `tools/build.py` 的 `roadmap_numbers`） |
 | `labs_src/lab-<id>.html` | 互动实验的中间部分（HTML + 脚本） |
 | `data/` | 上游的家族与论文清单，由 `tools/sync_upstream.py` 生成，**不要手改** |
 | `tools/` | 生成器与检查脚本（只用 Python 标准库；检查公式需要 Node） |
@@ -46,6 +46,7 @@ warn: （可选）这一页顶部要显示的醒目提醒，用于上游撤回/�
 - `path` 用 `阶段｜内容` 的形式，同样用 ` ;; ` 隔开；`kw` 用逗号隔开，会生成搜索链接。
 - 公式写 `$...$`（行内）或 `$$...$$`（行间），由 KaTeX 渲染。一个字段里的 `$` 必须成对。
 - 字段内不要换行。` ;; ` 和 `｜` 是分隔符，只在 `need`、`path` 里按上面的方式使用，其他字段里避免出现。
+- `ask`、`why`、`how` 比较长时可以分段：在段与段之间写 `¶`（每段会渲染成一个段落），不要真的换行。其他字段里不要出现 `¶`。
 
 ### 写作约定
 
@@ -71,8 +72,9 @@ node tools/check_math.js _site          # 把所有公式用 KaTeX 渲染一遍
 上游 [openai/math](https://github.com/openai/math) 更新后，仓库会自动开一个带 `upstream-sync` 标签的 Issue，附上变更报告。处理步骤：
 
 1. `python tools/sync_upstream.py` 更新 `data/`，读一遍报告；
-2. 核对受影响的指导：标题或摘要变了要重新核对；论文被撤回的，在对应块加 `warn:`；
-3. `python tools/build.py --strict`，提交。
+2. 核对受影响的指导：标题或摘要变了要重新核对；论文被撤回的，在对应块加 `warn:`；新增的家族要写新的指导块（没写会有警告）；
+3. 把 `README.md` 里手写的数字和上游提交号（“内容一览”那段）改成这次的值——`build.py --strict` 会检查，对不上就失败；
+4. `python tools/build.py --strict`，提交。
 
 ## 新增一个互动实验
 

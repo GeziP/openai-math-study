@@ -11,7 +11,8 @@
     1. 只取 overview.tex / history.md / README.md 三个小文件，以及 preprints/、lean/docs/ 的"文件清单"
        （用 blobless + sparse 克隆，不下载 780 MB 的论文）。
     2. 用 parse_overview.parse() 解析 overview.tex，按文件清单补上每篇论文是否存在（exists）、
-       每个家族是否有 Lean 说明（lean）。
+       每个家族是否有 Lean 说明（lean）；再做一致性检查，包括把论文/家族总数与上游 README 的声明对账
+       （论文栏里列出的 lean/docs/NNN.md 是 Lean 说明，不算论文）。
     3. 写 data/families.json 和 data/upstream.json（对应的上游提交、同步日期等，页脚会显示）。
     4. 与旧数据比对，输出报告：家族/论文/Lean 的增减、标题与摘要变化、论文目录改名（修订版）。
        收到报告后，要人工判断哪些指导需要改写（例如被撤回的结果），再在对应的 src/*.txt 里加 warn: 字段。
@@ -92,25 +93,59 @@ def history_latest(snap):
     return m.group(1).strip(), body.strip()
 
 
-def build_data(snap):
-    with open(os.path.join(snap, "overview.tex"), encoding="utf-8") as f:
-        subjects, entries = parse_overview.parse(f.read())
-    paths = listing(snap)
+def readme_counts(text):
+    """上游 README 的总数声明 "The current catalogue contains 752 manuscripts organized into 380 families"。
+    返回 (论文数, 家族数)；找不到返回 None。"""
+    m = re.search(r"contains\s+(\d+)\s+manuscripts\s+organi[sz]ed\s+into\s+(\d+)\s+famil", text)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def annotate(entries, paths):
+    """对照上游文件清单，补上每个家族有没有 Lean 说明（lean）、每个条目指向的文件是否存在（exists）。"""
     lean_ids = {m.group(1) for p in paths for m in [re.fullmatch(r"lean/docs/(\d{3})\.md", p)] if m}
     for e in entries:
         e["lean"] = e["id"] in lean_ids
-        for p in e["papers"]:
+        for p in e["papers"] + e["lean_docs"]:
             p["exists"] = bool(p["path"]) and p["path"] in paths
+
+
+def find_problems(entries, readme_text):
+    """一致性检查，返回问题列表（要先 annotate）。有问题时不写 data/；--check 时写进报告。
+
+    "全绿但数字不对"最危险：这里除了检查文件存在，还把解析出的论文/家族总数与上游 README 自己声明的总数对账，
+    这样上游以后再引入新的条目种类（例如 385 号家族把 Lean 说明列进论文栏），会在同步时当场暴露。"""
     problems = []
     ids = [e["id"] for e in entries]
     if len(set(ids)) != len(ids):
         problems.append("overview.tex 里有重复的家族编号")
-    miss = [(e["id"], p["path"]) for e in entries for p in e["papers"] if not p["exists"]]
+    stray = [(e["id"], p["path"]) for e in entries for p in e["papers"] if not (p["path"] or "").startswith("preprints/")]
+    if stray:
+        problems.append("%d 个条目既不是 preprints/ 下的论文、也不是 lean/docs/NNN.md 的 Lean 说明，例如 %s"
+                        "（上游可能引入了新的条目种类，需要先让 parse_overview 认识它）" % (len(stray), stray[:3]))
+    wrong = [(e["id"], d["path"]) for e in entries for d in e["lean_docs"] if d["path"] != "lean/docs/%s.md" % e["id"]]
+    if wrong:
+        problems.append("Lean 说明条目挂在了别的家族名下：%s" % wrong[:3])
+    miss = [(e["id"], p["path"]) for e in entries for p in e["papers"] + e["lean_docs"] if p["path"] and not p["exists"]]
     if miss:
-        problems.append("%d 篇论文在上游找不到对应文件，例如 %s" % (len(miss), miss[:3]))
+        problems.append("%d 个条目在上游找不到对应文件，例如 %s" % (len(miss), miss[:3]))
     left = parse_overview.leftover_commands(entries)
     if left:
         problems.append("标题/摘要里残留 LaTeX 命令：%s" % left)
+    claimed, got = readme_counts(readme_text), (sum(len(e["papers"]) for e in entries), len(entries))
+    if claimed is None:
+        problems.append("在上游 README 里找不到“N manuscripts organized into M families”这句总数声明，无法交叉核对"
+                        "（README 改了措辞？请更新 sync_upstream.readme_counts）")
+    elif claimed != got:
+        problems.append("解析结果与上游 README 声明的总数对不上：README 写 %d 篇/%d 个家族，解析得到 %d 篇/%d 个家族" % (claimed + got))
+    return problems
+
+
+def build_data(snap):
+    with open(os.path.join(snap, "overview.tex"), encoding="utf-8") as f:
+        subjects, entries = parse_overview.parse(f.read())
+    annotate(entries, listing(snap))
+    readme = os.path.join(snap, "README.md")
+    problems = find_problems(entries, open(readme, encoding="utf-8").read() if os.path.exists(readme) else "")
     h_title, _ = history_latest(snap)
     meta = {
         "repo": UPSTREAM_REPO,

@@ -1,7 +1,7 @@
 <main class="page"><div class="narrow">
 <h1 class="title">学习路线：从零出发，走到数学前沿</h1>
 <div class="tldr"><small>🧭 这一页回答三件事</small>我现在该从哪里开始？学到什么程度，能读懂哪些问题？看不懂的时候怎么办？</div>
-<p>这里一共有 372 个问题，没有人需要把它们全部看完——就连职业数学家，通常也只熟悉其中一两个学科。比较舒服的用法是：<b>挑一个你感兴趣、门槛又够得着的，读透它；然后再挑下一个。</b>下面就是挑选的地图。</p>
+<p>这里一共有 {{n}} 个问题，没有人需要把它们全部看完——就连职业数学家，通常也只熟悉其中一两个学科。比较舒服的用法是：<b>挑一个你感兴趣、门槛又够得着的，读透它；然后再挑下一个。</b>下面就是挑选的地图。</p>
 <div class="chips" style="margin-bottom:6px">
 <a class="chip" href="#ways">三种进来的方式</a>
 <a class="chip" href="#stars">★ 是什么意思</a>
@@ -14,7 +14,7 @@
 
 <section class="blk" id="ways"><h2><span class="ic">🚪</span>三种进来的方式</h2>
 <div class="howto">
-<div class="card"><h3>🎮 想先玩一玩</h3><p>去<a href="labs/index.html">互动实验室</a>：39 个小实验，不用任何基础，拖拖滑块、点点按钮，就能亲眼看到问题里的现象。</p></div>
+<div class="card"><h3>🎮 想先玩一玩</h3><p>去<a href="labs/index.html">互动实验室</a>：{{nl}} 个小实验，不用任何基础，拖拖滑块、点点按钮，就能亲眼看到问题里的现象。</p></div>
 <div class="card"><h3>🌱 想先弄懂一个问题</h3><p>从下面的<a href="#starters">20 个入门问题</a>里挑一个，读它的"一句话"和"打个比方"，再去玩它的互动实验。</p></div>
 <div class="card"><h3>🪜 想系统地补课</h3><p>照着下面的<a href="#ladder">学习阶梯</a>，先找出你现在站的台阶，再看下一阶要补什么。</p></div>
 </div>
@@ -23,20 +23,20 @@
 <section class="blk" id="stars"><h2><span class="ic">⭐</span>问题上的"门槛 ★"是什么意思</h2>
 <p>每个问题都标了 1 到 5 颗星。它表示<b>读懂"问题在问什么"需要的数学水平</b>，而不是读懂证明需要的水平——证明往往比问题难得多，所以看不懂证明很正常，不必沮丧。</p>
 <ul style="line-height:2">
-<li><span class="stars lv1">★<span style="opacity:.25">★★★★</span></span>　初高中就能看懂问题本身（共 13 个）</li>
-<li><span class="stars lv2">★★<span style="opacity:.25">★★★</span></span>　高中 + 一点点大学数学（共 29 个）</li>
-<li><span class="stars lv3">★★★<span style="opacity:.25">★★</span></span>　大学数学专业本科水平（共 63 个）</li>
-<li><span class="stars lv4">★★★★<span style="opacity:.25">★</span></span>　研究生课程水平（共 128 个）</li>
-<li><span class="stars lv5">★★★★★</span>　需要某个研究方向的专门训练（共 139 个）</li>
+<li><span class="stars lv1">★<span style="opacity:.25">★★★★</span></span>　初高中就能看懂问题本身（共 {{lv1}} 个）</li>
+<li><span class="stars lv2">★★<span style="opacity:.25">★★★</span></span>　高中 + 一点点大学数学（共 {{lv2}} 个）</li>
+<li><span class="stars lv3">★★★<span style="opacity:.25">★★</span></span>　大学数学专业本科水平（共 {{lv3}} 个）</li>
+<li><span class="stars lv4">★★★★<span style="opacity:.25">★</span></span>　研究生课程水平（共 {{lv4}} 个）</li>
+<li><span class="stars lv5">★★★★★</span>　需要某个研究方向的专门训练（共 {{lv5}} 个）</li>
 </ul>
-<p>所以建议：<b>先从 ★1 和 ★2（一共 42 个）开始</b>。★3 往上需要对应的大学课程，读到"结果是什么？为什么重要"就已经很有收获了，不必逼自己看到最后。</p>
+<p>所以建议：<b>先从 ★1 和 ★2（一共 {{lv12}} 个）开始</b>。★3 往上需要对应的大学课程，读到"结果是什么？为什么重要"就已经很有收获了，不必逼自己看到最后。</p>
 </section>
 
 <section class="blk" id="ladder"><h2><span class="ic">🪜</span>学习阶梯：你站在哪一阶？</h2>
 <p>每个问题页里的"从零开始的学习路径"，台阶的名字基本就是下面这几个（个别问题会写成"高中""研究生后期"这样的近似说法，颜色是一样的）。先找到你现在的位置，再看看下一阶要补什么。</p>
 <ol class="steps">
 <li><span class="dot st0">1</span><span class="st st0">小学初中</span><b>目标：对数字和图形不再发怵。</b><br>会四则运算、分数小数、简单图形的面积就够了。可以补：质数与合数、最大公约数、用字母代替数、简单方程、奇偶性。<small>能读：★1 里最直观的几个，比如 <a href="p/158.html">158 平面染色</a>、<a href="p/187.html">187 Snaky 游戏</a>、<a href="p/025.html">025 埃及分数</a>。</small></li>
-<li><span class="dot st0">2</span><span class="st st0">初中高中</span><b>目标：会解方程、认识函数、会数数。</b><br>方程与不等式、函数图像、三角函数、数列与数学归纳法、排列组合、概率的初步；顺手了解一下复数、指数与对数。<small>能读：★1–★2（共 42 个）。比如 <a href="p/013.html">013 素数拆成两堆数</a>、<a href="p/238.html">238 洗牌</a>、<a href="p/138.html">138 子集和</a>。</small></li>
+<li><span class="dot st0">2</span><span class="st st0">初中高中</span><b>目标：会解方程、认识函数、会数数。</b><br>方程与不等式、函数图像、三角函数、数列与数学归纳法、排列组合、概率的初步；顺手了解一下复数、指数与对数。<small>能读：★1–★2（共 {{lv12}} 个）。比如 <a href="p/013.html">013 素数拆成两堆数</a>、<a href="p/238.html">238 洗牌</a>、<a href="p/138.html">138 子集和</a>。</small></li>
 <li><span class="dot st1">3</span><span class="st st1">大一大二</span><b>目标：拿到两把"万能钥匙"——微积分和线性代数。</b><br>极限、导数、积分、级数；矩阵、向量空间、特征值；再加上离散数学（集合、图、证明方法）和概率论入门（期望、方差、大数定律）。<small>能读：★2–★3 的问题陈述。可以配合 3Blue1Brown 的《微积分的本质》《线性代数的本质》（B 站上一般能搜到中文字幕版）先建立直观，再去啃教材。</small></li>
 <li><span class="dot st2">4</span><span class="st st2">大三大四</span><b>目标：学会"严格地"想问题。</b><br>数学分析与实分析（ε–δ 语言、测度与积分）、抽象代数（群、环、域）、点集拓扑、复变函数、概率论、常微分方程、算法与计算复杂性。<small>能读：★3–★4 的问题陈述；读论文还差得远，但已经能看懂"为什么重要"。</small></li>
 <li><span class="dot st3">5</span><span class="st st3">研究生</span><b>目标：选一个方向，扎进去。</b><br>泛函分析、代数拓扑、微分几何、代数几何、调和分析、偏微分方程、解析与代数数论、随机过程……每个方向都有自己的"入门几本书"。<small>能读：★4–★5。每个学科页里的"怎么入门"一栏，会告诉你这个方向通常从哪里起步。</small></li>
@@ -45,30 +45,30 @@
 </section>
 
 <section class="blk" id="interests"><h2><span class="ic">🧲</span>按兴趣选学科</h2>
-<p>17 个学科不是都适合一上来就读。<b>下面 6 个学科里有 ★1–★2 的问题</b>，不用先补大学课程就能进：</p>
+<p>{{ns}} 个学科不是都适合一上来就读。<b>下面 {{nlow}} 个学科里有 ★1–★2 的问题</b>，不用先补大学课程就能进：</p>
 <div class="subj-grid">
-<a class="subj-card" style="--sc:hsl(342 62% 48%)" href="s/13.html"><div class="ic">🧮</div><b>组合学</b><small>37 个问题 · 20 个是 ★1–★2</small><p>喜欢数数、染色、棋盘游戏、点与连线，和"最多／最少能到多少"。几乎不用先补什么。</p></a>
-<a class="subj-card" style="--sc:hsl(299 62% 48%)" href="s/14.html"><div class="ic">💻</div><b>理论计算机科学</b><small>40 个问题 · 10 个是 ★1–★2</small><p>喜欢算法、"能不能更快"，想知道有些问题为什么这么难。有一点编程直觉会更好。</p></a>
-<a class="subj-card" style="--sc:hsl(215 62% 48%)" href="s/1.html"><div class="ic">🔢</div><b>数论</b><small>31 个问题 · 7 个是 ★1–★2</small><p>喜欢整数、素数、分数逼近。先熟悉整除和余数。</p></a>
-<a class="subj-card" style="--sc:hsl(24 62% 48%)" href="s/15.html"><div class="ic">🎲</div><b>概率与统计力学</b><small>29 个问题 · 2 个是 ★1–★2</small><p>喜欢洗牌、随机游走、"很多粒子凑在一起会怎样"。先学一点概率（期望）。</p></a>
-<a class="subj-card" style="--sc:hsl(320 62% 48%)" href="s/12.html"><div class="ic">🔁</div><b>动力系统与遍历论</b><small>12 个问题 · 2 个是 ★1–★2</small><p>喜欢"把同一个操作重复一万次会怎样"：弹子球、混沌、周期轨道。</p></a>
-<a class="subj-card" style="--sc:hsl(278 62% 48%)" href="s/8.html"><div class="ic">🔷</div><b>凸几何与度量几何</b><small>15 个问题 · 1 个是 ★1–★2</small><p>喜欢形状：一个形状和它的"影子"、"对偶形状"之间有什么关系。</p></a>
+<a class="subj-card" style="--sc:hsl(342 62% 48%)" href="s/13.html"><div class="ic">🧮</div><b>组合学</b><small>{{count:13}} 个问题 · {{low:13}} 个是 ★1–★2</small><p>喜欢数数、染色、棋盘游戏、点与连线，和"最多／最少能到多少"。几乎不用先补什么。</p></a>
+<a class="subj-card" style="--sc:hsl(299 62% 48%)" href="s/14.html"><div class="ic">💻</div><b>理论计算机科学</b><small>{{count:14}} 个问题 · {{low:14}} 个是 ★1–★2</small><p>喜欢算法、"能不能更快"，想知道有些问题为什么这么难。有一点编程直觉会更好。</p></a>
+<a class="subj-card" style="--sc:hsl(215 62% 48%)" href="s/1.html"><div class="ic">🔢</div><b>数论</b><small>{{count:1}} 个问题 · {{low:1}} 个是 ★1–★2</small><p>喜欢整数、素数、分数逼近。先熟悉整除和余数。</p></a>
+<a class="subj-card" style="--sc:hsl(24 62% 48%)" href="s/15.html"><div class="ic">🎲</div><b>概率与统计力学</b><small>{{count:15}} 个问题 · {{low:15}} 个是 ★1–★2</small><p>喜欢洗牌、随机游走、"很多粒子凑在一起会怎样"。先学一点概率（期望）。</p></a>
+<a class="subj-card" style="--sc:hsl(320 62% 48%)" href="s/12.html"><div class="ic">🔁</div><b>动力系统与遍历论</b><small>{{count:12}} 个问题 · {{low:12}} 个是 ★1–★2</small><p>喜欢"把同一个操作重复一万次会怎样"：弹子球、混沌、周期轨道。</p></a>
+<a class="subj-card" style="--sc:hsl(278 62% 48%)" href="s/8.html"><div class="ic">🔷</div><b>凸几何与度量几何</b><small>{{count:8}} 个问题 · {{low:8}} 个是 ★1–★2</small><p>喜欢形状：一个形状和它的"影子"、"对偶形状"之间有什么关系。</p></a>
 </div>
-<p style="margin-top:22px"><b>下面 11 个学科，最容易的问题也要 ★3 起步</b>（拓扑、算子代数是 ★4 起）。想进去，先补好卡片里写的那门课：</p>
+<p style="margin-top:22px"><b>下面 {{nhigh}} 个学科，最容易的问题也要 ★3 以上</b>（卡片上写着各自从几星起）。想进去，先补好卡片里写的那门课：</p>
 <div class="subj-grid">
-<a class="subj-card" style="--sc:hsl(3 62% 48%)" href="s/2.html"><div class="ic">🧩</div><b>代数</b><small>18 个问题 · ★3 起</small><p>先补：线性代数，加上群、环、域的基本概念。</p></a>
-<a class="subj-card" style="--sc:hsl(45 62% 48%)" href="s/6.html"><div class="ic">🧠</div><b>数理逻辑</b><small>6 个问题 · ★3 起</small><p>先补：集合与证明方法（归纳法、反证法）。</p></a>
-<a class="subj-card" style="--sc:hsl(257 62% 48%)" href="s/10.html"><div class="ic">📈</div><b>实分析与复分析</b><small>16 个问题 · ★3 起</small><p>先补：微积分，再到数学分析和复变函数。</p></a>
-<a class="subj-card" style="--sc:hsl(151 62% 48%)" href="s/11.html"><div class="ic">🎛️</div><b>泛函分析</b><small>11 个问题 · ★3 起</small><p>先补：线性代数 + 数学分析。</p></a>
-<a class="subj-card" style="--sc:hsl(66 62% 48%)" href="s/5.html"><div class="ic">🔄</div><b>群论</b><small>14 个问题 · ★3 起</small><p>先补：抽象代数里"群"的那一章。</p></a>
-<a class="subj-card" style="--sc:hsl(172 62% 48%)" href="s/7.html"><div class="ic">🌐</div><b>微分几何</b><small>29 个问题 · ★3 起</small><p>先补：多元微积分 + 线性代数。</p></a>
-<a class="subj-card" style="--sc:hsl(193 62% 48%)" href="s/9.html"><div class="ic">🌊</div><b>偏微分方程</b><small>16 个问题 · ★3 起</small><p>先补：多元微积分 + 常微分方程。</p></a>
-<a class="subj-card" style="--sc:hsl(87 62% 48%)" href="s/17.html"><div class="ic">⚛️</div><b>数学物理</b><small>25 个问题 · ★3 起</small><p>先补：数学分析、线性代数，以及一点量子力学。</p></a>
-<a class="subj-card" style="--sc:hsl(236 62% 48%)" href="s/3.html"><div class="ic">🍩</div><b>代数几何与复几何</b><small>36 个问题 · ★3 起，28 个是 ★5</small><p>先补：抽象代数 + 复分析。这一类最陡，留到后面。</p></a>
-<a class="subj-card" style="--sc:hsl(130 62% 48%)" href="s/4.html"><div class="ic">🌀</div><b>拓扑</b><small>18 个问题 · ★4 起</small><p>先补：点集拓扑，再加一点群论。</p></a>
-<a class="subj-card" style="--sc:hsl(109 62% 48%)" href="s/16.html"><div class="ic">🧱</div><b>算子代数</b><small>19 个问题 · ★4 起</small><p>先补：泛函分析 + 线性代数。</p></a>
+<a class="subj-card" style="--sc:hsl(3 62% 48%)" href="s/2.html"><div class="ic">🧩</div><b>代数</b><small>{{count:2}} 个问题 · ★{{min:2}} 起</small><p>先补：线性代数，加上群、环、域的基本概念。</p></a>
+<a class="subj-card" style="--sc:hsl(45 62% 48%)" href="s/6.html"><div class="ic">🧠</div><b>数理逻辑</b><small>{{count:6}} 个问题 · ★{{min:6}} 起</small><p>先补：集合与证明方法（归纳法、反证法）。</p></a>
+<a class="subj-card" style="--sc:hsl(257 62% 48%)" href="s/10.html"><div class="ic">📈</div><b>实分析与复分析</b><small>{{count:10}} 个问题 · ★{{min:10}} 起</small><p>先补：微积分，再到数学分析和复变函数。</p></a>
+<a class="subj-card" style="--sc:hsl(151 62% 48%)" href="s/11.html"><div class="ic">🎛️</div><b>泛函分析</b><small>{{count:11}} 个问题 · ★{{min:11}} 起</small><p>先补：线性代数 + 数学分析。</p></a>
+<a class="subj-card" style="--sc:hsl(66 62% 48%)" href="s/5.html"><div class="ic">🔄</div><b>群论</b><small>{{count:5}} 个问题 · ★{{min:5}} 起</small><p>先补：抽象代数里"群"的那一章。</p></a>
+<a class="subj-card" style="--sc:hsl(172 62% 48%)" href="s/7.html"><div class="ic">🌐</div><b>微分几何</b><small>{{count:7}} 个问题 · ★{{min:7}} 起</small><p>先补：多元微积分 + 线性代数。</p></a>
+<a class="subj-card" style="--sc:hsl(193 62% 48%)" href="s/9.html"><div class="ic">🌊</div><b>偏微分方程</b><small>{{count:9}} 个问题 · ★{{min:9}} 起</small><p>先补：多元微积分 + 常微分方程。</p></a>
+<a class="subj-card" style="--sc:hsl(87 62% 48%)" href="s/17.html"><div class="ic">⚛️</div><b>数学物理</b><small>{{count:17}} 个问题 · ★{{min:17}} 起</small><p>先补：数学分析、线性代数，以及一点量子力学。</p></a>
+<a class="subj-card" style="--sc:hsl(236 62% 48%)" href="s/3.html"><div class="ic">🍩</div><b>代数几何与复几何</b><small>{{count:3}} 个问题 · ★{{min:3}} 起，{{lv5:3}} 个是 ★5</small><p>先补：抽象代数 + 复分析。这一类最陡，留到后面。</p></a>
+<a class="subj-card" style="--sc:hsl(130 62% 48%)" href="s/4.html"><div class="ic">🌀</div><b>拓扑</b><small>{{count:4}} 个问题 · ★{{min:4}} 起</small><p>先补：点集拓扑，再加一点群论。</p></a>
+<a class="subj-card" style="--sc:hsl(109 62% 48%)" href="s/16.html"><div class="ic">🧱</div><b>算子代数</b><small>{{count:16}} 个问题 · ★{{min:16}} 起</small><p>先补：泛函分析 + 线性代数。</p></a>
 </div>
-<p><a href="subjects.html">→ 看全部 17 个学科（每个学科页都有"它在研究什么"和"怎么入门"）</a></p>
+<p><a href="subjects.html">→ 看全部 {{ns}} 个学科（每个学科页都有"它在研究什么"和"怎么入门"）</a></p>
 </section>
 
 <section class="blk" id="starters"><h2><span class="ic">🌱</span>20 个入门问题（★1–★2）</h2>

@@ -77,5 +77,20 @@ class CurlyField(unittest.TestCase):
         self.assertEqual(build.curly_quotes('a < b 的 "中文"'), 'a < b 的 "中文"')
 
 
+class Paras(unittest.TestCase):
+    def test_single_paragraph_is_unchanged(self):
+        self.assertEqual(build.paras("一段话"), "<p>一段话</p>")
+
+    def test_split_and_strip(self):
+        self.assertEqual(build.paras("甲。 ¶ 乙 **粗** ¶丙"),
+                         "<p>甲。</p><p>乙 <strong>粗</strong></p><p>丙</p>")
+
+    def test_empty_segments_dropped(self):
+        self.assertEqual(build.paras("¶甲¶ ¶"), "<p>甲</p>")
+
+    def test_html_is_escaped(self):
+        self.assertEqual(build.paras("a < b ¶ c & d"), "<p>a &lt; b</p><p>c &amp; d</p>")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,7 @@ import sys
 from urllib.parse import unquote
 
 GITHUB_PREFIX = "https://github.com/openai/math/blob/main/"
+LEAN_DOC = re.compile(r"lean/docs/\d{3}\.md")   # overview.tex 的"论文"栏里偶尔会列出的 Lean 说明
 
 ACCENTS = {
     ("H", "o"): "ő", ("H", "O"): "Ő", ("H", "u"): "ű",
@@ -139,7 +140,9 @@ def parse_papers(arg4):
 def parse(src):
     """src 是 overview.tex 的全文；返回 (subjects, entries)。
 
-    entries[i] = {id, subject, subject_id, title, desc, papers: [{title, url, path}]}。
+    entries[i] = {id, subject, subject_id, title, desc, papers: [{title, url, path}], lean_docs: [{title, url, path}]}。
+    "论文"栏里指向 lean/docs/NNN.md 的条目是 Lean 说明而不是论文稿件（上游 12 月起出现，例如 385 号的
+    "Lean proofs of Beal and Fermat"），单独放进 lean_docs，不算进 papers，否则论文数会比上游多算。
     论文是否真实存在（exists）、该家族有没有 Lean 说明（lean）要对照上游文件列表才知道，由 sync_upstream.py 补上。
     """
     entries, subjects, subject = [], [], None
@@ -163,13 +166,16 @@ def parse(src):
             desc, k = read_group(src, k)
             papers, k = read_group(src, k)
             pos = k
+            items = parse_papers(papers)
+            is_doc = [bool(p["path"]) and LEAN_DOC.fullmatch(p["path"]) is not None for p in items]
             entries.append({
                 "id": num.strip(),
                 "subject": subject["name"],
                 "subject_id": subject["id"],
                 "title": detex(title).strip(),
                 "desc": detex(re.sub(r"\s+", " ", desc)).strip(),
-                "papers": parse_papers(papers),
+                "papers": [p for p, d in zip(items, is_doc) if not d],
+                "lean_docs": [p for p, d in zip(items, is_doc) if d],
             })
     return subjects, entries
 
@@ -190,7 +196,8 @@ def main(argv):
     with open(path, encoding="utf-8") as f:
         subjects, entries = parse(f.read())
     ids = [e["id"] for e in entries]
-    print("学科 %d 个，家族 %d 个（编号不重复 %d 个），论文 %d 篇" % (len(subjects), len(entries), len(set(ids)), sum(len(e["papers"]) for e in entries)))
+    print("学科 %d 个，家族 %d 个（编号不重复 %d 个），论文 %d 篇，另有 Lean 说明条目 %d 条" % (
+        len(subjects), len(entries), len(set(ids)), sum(len(e["papers"]) for e in entries), sum(len(e["lean_docs"]) for e in entries)))
     print("编号范围 %s ~ %s" % (ids[0], ids[-1]))
     print("残留的非数学 LaTeX 命令：", leftover_commands(entries) or "无")
 
