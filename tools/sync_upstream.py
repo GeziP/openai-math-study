@@ -14,7 +14,8 @@
        每个家族是否有 Lean 说明（lean）；再做一致性检查，包括把论文/家族总数与上游 README 的声明对账
        （论文栏里列出的 lean/docs/NNN.md 是 Lean 说明，不算论文）。
     3. 写 data/families.json 和 data/upstream.json（对应的上游提交、同步日期等，页脚会显示）。
-    4. 与旧数据比对，输出报告：家族/论文/Lean 的增减、标题与摘要变化、论文目录改名（修订版）。
+    4. 与旧数据比对，输出报告：家族/论文/Lean 的增减、标题与摘要变化、论文目录改名（修订版），
+       最后按 src/*.txt 文件列出需要人工处理的导览（新增的要新写、变了的要重新核对、删掉的要处理）。
        收到报告后，要人工判断哪些指导需要改写（例如被撤回的结果），再在对应的 src/*.txt 里加 warn: 字段。
 """
 import argparse
@@ -165,9 +166,52 @@ def short(sha):
     return (sha or "")[:7] or "（无）"
 
 
-def make_report(old, old_meta, new, new_meta, snap):
+KIND_ORDER = ["标题", "摘要", "学科", "论文", "Lean 说明"]
+
+
+def guide_files(src_dir=None):
+    """{家族编号: 该家族的导览所在的 src/*.txt}：扫描各文件里的 "## NNN" 块头（术语表和 18-primers 用别的块头，不会混进来）。"""
+    src_dir = src_dir or os.path.join(REPO_DIR, "src")
+    out = {}
+    if not os.path.isdir(src_dir):
+        return out
+    for name in sorted(os.listdir(src_dir)):
+        if not name.endswith(".txt"):
+            continue
+        with open(os.path.join(src_dir, name), encoding="utf-8") as f:
+            for m in re.finditer(r"^## (\d{3})[ \t]*$", f.read(), re.M):
+                out.setdefault(m.group(1), "src/" + name)
+    return out
+
+
+def affected_guides(O, N, add, rem, reasons, files):
+    """把"需要人工处理的导览"按文件分组，返回 {文件: [说明, ...]}，让维护者照着文件一个个改。
+
+    新增的家族要新写，建议放进"同学科里编号最大的那个家族"所在的文件（新稿一般追加在同一学科的末尾）；
+    内容有变化的要重新核对；上游删掉的要删除导览或加 warn:。"""
+    todo, fresh = {}, {}
+
+    def put(path, note):
+        todo.setdefault(path, []).append(note)
+
+    for i in add:
+        same = [j for j, f in O.items() if f.get("subject_id") == N[i].get("subject_id") and j in files]
+        where = files[max(same)] if same else "（新学科 %s 还没有导览文件，需要新建）" % N[i].get("subject", "")
+        fresh.setdefault(where, []).append(i)
+    for where, ids in fresh.items():
+        put(where, "新增 %s，要新写导览" % " ".join("`%s`" % i for i in ids))
+    for i in sorted(reasons):
+        what = "、".join(sorted(reasons[i], key=KIND_ORDER.index))
+        put(files.get(i, "（找不到 `%s` 的导览）" % i), "`%s`：%s有变化，要重新核对" % (i, what))
+    for i in rem:
+        put(files.get(i, "（找不到 `%s` 的导览）" % i), "`%s`：上游已经删除，导览要删掉或加 `warn:`" % i)
+    return todo
+
+
+def make_report(old, old_meta, new, new_meta, snap, files=None):
     O = {f["id"]: f for f in (old or {}).get("families", [])}
     N = {f["id"]: f for f in new["families"]}
+    reasons = {}   # 家族编号 -> 变化的种类（KIND_ORDER 里的词）
     L = ["# 上游同步报告", ""]
     L.append("- 上游：`%s@%s`（%s）" % (UPSTREAM_REPO, short(new_meta["commit"]), new_meta["commit_date"]))
     if old_meta:
@@ -198,10 +242,13 @@ def make_report(old, old_meta, new, new_meta, snap):
             L.append("- `%s`" % i)
             if i in tchg:
                 L.append("  - 标题：%s → %s" % (O[i]["title"], N[i]["title"]))
+                reasons.setdefault(i, set()).add("标题")
             if i in dchg:
                 L.append("  - 摘要有改动（旧 %d 字 → 新 %d 字）" % (len(O[i]["desc"]), len(N[i]["desc"])))
+                reasons.setdefault(i, set()).add("摘要")
             if i in schg:
                 L.append("  - 学科：%s → %s" % (O[i]["subject"], N[i]["subject"]))
+                reasons.setdefault(i, set()).add("学科")
         L.append("")
 
     pchg = []
@@ -219,6 +266,7 @@ def make_report(old, old_meta, new, new_meta, snap):
         changes += 1
         L.append("## 论文变化（撤回/新增/修订版换了目录）")
         for i, gone, new_, moved in pchg:
+            reasons.setdefault(i, set()).add("论文")
             parts = []
             if gone:
                 parts.append("移除 %d 篇：%s" % (len(gone), "；".join(t[:60] for t in gone)))
@@ -238,6 +286,15 @@ def make_report(old, old_meta, new, new_meta, snap):
             L.append("- 新增：" + " ".join("`%s`" % i for i in sorted(ln - lo)))
         if lo - ln:
             L.append("- 去掉：" + " ".join("`%s`" % i for i in sorted(lo - ln)))
+        L.append("")
+        for i in (lo ^ ln) & set(O) & set(N):
+            reasons.setdefault(i, set()).add("Lean 说明")
+
+    todo = affected_guides(O, N, add, rem, reasons, guide_files() if files is None else files)
+    if todo:
+        L.append("## 需要人工处理的导览（按文件）")
+        for path in sorted(todo):
+            L.append("- %s：%s" % ("`%s`" % path if path.startswith("src/") else path, "；".join(todo[path])))
         L.append("")
 
     if not changes:

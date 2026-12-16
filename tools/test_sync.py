@@ -6,6 +6,7 @@
 """
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -98,6 +99,71 @@ class Problems(unittest.TestCase):
         entries = parsed()
         entries[1]["papers"][0]["exists"] = False
         self.assertTrue(any("找不到对应文件" in x for x in sync_upstream.find_problems(entries, README)))
+
+
+def fam(i, subject_id=1, title="t", desc="d", papers=None, lean=False):
+    if papers is None:
+        papers = [{"title": "p" + i, "path": "preprints/%s/p.pdf" % i}]
+    return {"id": i, "title": title, "desc": desc, "subject_id": subject_id, "subject": "S%d" % subject_id,
+            "papers": papers, "lean": lean}
+
+
+def report(old, new, files):
+    meta = {"commit": "a" * 40, "commit_date": "2026-12-14T00:00:00+00:00", "papers": len(new), "lean_families": 0}
+    old_meta = {"commit": "b" * 40, "commit_date": "2026-12-01T00:00:00+00:00"}
+    with tempfile.TemporaryDirectory() as d:   # 空目录：没有 history.md
+        return sync_upstream.make_report({"families": old}, old_meta, {"families": new}, meta, d, files)
+
+
+class AffectedGuides(unittest.TestCase):
+    """同步报告末尾要按导览文件列出"哪些导览要人工处理"，维护者不必再去 grep 家族编号在哪个文件。"""
+    FILES = {"001": "src/01-a.txt", "002": "src/01-b.txt", "003": "src/02-a.txt"}
+
+    def test_lists_new_changed_and_removed_guides_by_file(self):
+        old = [fam("001"), fam("002"), fam("003", subject_id=2)]
+        new = [fam("001", desc="changed"), fam("002"), fam("004")]
+        text, _ = report(old, new, self.FILES)
+        self.assertIn("## 需要人工处理的导览（按文件）", text)
+        self.assertIn("- `src/01-a.txt`：`001`：摘要有变化，要重新核对", text)
+        # 新增的 004 属于学科 1：建议放进该学科里编号最大的 002 所在的文件
+        self.assertIn("- `src/01-b.txt`：新增 `004`，要新写导览", text)
+        self.assertIn("- `src/02-a.txt`：`003`：上游已经删除", text)
+
+    def test_several_reasons_for_one_family_are_merged(self):
+        old = [fam("001", title="a")]
+        new = [fam("001", title="b", desc="x", papers=[], lean=True)]
+        text, _ = report(old, new, self.FILES)
+        self.assertIn("`001`：标题、摘要、论文、Lean 说明有变化，要重新核对", text)
+
+    def test_new_families_of_one_file_share_a_line(self):
+        text, _ = report([fam("001")], [fam("001"), fam("004"), fam("005")], self.FILES)
+        self.assertIn("- `src/01-a.txt`：新增 `004` `005`，要新写导览", text)
+
+    def test_new_subject_has_no_file_yet(self):
+        text, _ = report([fam("001")], [fam("001"), fam("002", subject_id=9)], self.FILES)
+        self.assertIn("- （新学科 S9 还没有导览文件，需要新建）：新增 `002`，要新写导览", text)
+
+    def test_no_section_when_nothing_changed(self):
+        text, changes = report([fam("001")], [fam("001")], self.FILES)
+        self.assertEqual(changes, 0)
+        self.assertNotIn("需要人工处理的导览", text)
+
+
+class GuideFiles(unittest.TestCase):
+    def test_scans_family_headers_only(self):
+        files = {"01-a.txt": "## 001\nzh: x\n\n## 002\nzh: y\n", "00-glossary.txt": "## prime\nname: x\n",
+                 "18-primers.txt": "## subject:1\n", "notes.md": "## 003\n"}
+        with tempfile.TemporaryDirectory() as d:
+            for name, body in files.items():
+                with open(os.path.join(d, name), "w", encoding="utf-8", newline="\n") as f:
+                    f.write(body)
+            self.assertEqual(sync_upstream.guide_files(d), {"001": "src/01-a.txt", "002": "src/01-a.txt"})
+
+    def test_real_src_directory_is_found(self):
+        # 防止块头格式改了以后这里悄悄变成空表：仓库自己的 src/ 里一定能扫出一批导览
+        found = sync_upstream.guide_files()
+        self.assertGreater(len(found), 100)
+        self.assertTrue(all(os.path.exists(os.path.join(sync_upstream.REPO_DIR, p)) for p in found.values()))
 
 
 class ReadmeCounts(unittest.TestCase):
