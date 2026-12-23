@@ -24,7 +24,7 @@
 (function () {
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var W = 640, H = 420, cv = Lab.canvas(stage, W, H), ctx = cv.ctx;
-  var type = 'K', nK = 5, mA = 3, nB = 3;
+  var type = 'K', nK = 5, mA = 3, nB = 3, rnd = Lab.rng(1);
   var X = new Float64Array(0), Y = new Float64Array(0), grp = [], EA = [], EB = [], adj = [], note = '';
   var RECT = { 4: 0, 5: 1, 6: 3, 7: 9, 8: 19, 9: 36, 10: 62 };    // 直线画法（边为线段）的最优交叉数
   function HH(n) { return Math.floor(n / 2) * Math.floor((n - 1) / 2) * Math.floor((n - 2) / 2) * Math.floor((n - 3) / 2) / 4; }
@@ -71,7 +71,7 @@
   function place(kind) {
     var V = grp.length, i, cx = W / 2, cy = H / 2;
     if (kind === 'random') {
-      for (i = 0; i < V; i++) { X[i] = 40 + Math.random() * (W - 80); Y[i] = 40 + Math.random() * (H - 80); }
+      for (i = 0; i < V; i++) { X[i] = 40 + rnd() * (W - 80); Y[i] = 40 + rnd() * (H - 80); }
     } else if (kind === 'zar' && type === 'B') {
       var ra = Math.ceil(mA / 2), la = mA - ra, tb = Math.ceil(nB / 2), bb = nB - tb, ux = 270 / Math.max(ra, la, 1), uy = 170 / Math.max(tb, bb, 1), k, right;
       for (i = 0; i < mA; i++) { right = i < ra; k = right ? i : i - ra; X[i] = cx + (right ? 1 : -1) * (k + 1) * ux; Y[i] = cy; }
@@ -136,19 +136,19 @@
   /* ---------- 随机搜索（模拟退火） ---------- */
   function anneal(ms) {
     var V = grp.length, t0 = performance.now(), cur = total(), bestC = cur, bX = X.slice(), bY = Y.slice(), iters = 0, f = 0, el, T, sg, v, ox, oy, before, after, d, gauss, i;
-    function g() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
-    if (!valid()) { for (i = 0; i < V; i++) { X[i] = 40 + Math.random() * (W - 80); Y[i] = 40 + Math.random() * (H - 80); } cur = total(); bestC = cur; bX = X.slice(); bY = Y.slice(); }
+    function g() { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
+    if (!valid()) { for (i = 0; i < V; i++) { X[i] = 40 + rnd() * (W - 80); Y[i] = 40 + rnd() * (H - 80); } cur = total(); bestC = cur; bX = X.slice(); bY = Y.slice(); }
     while (true) {
       el = performance.now() - t0; if (el > ms) break;
       f = el / ms; T = 1.6 * Math.pow(0.08 / 1.6, f); sg = 90 * Math.pow(7 / 90, f);
       for (i = 0; i < 64; i++) {
         iters++;
-        v = Math.floor(Math.random() * V); ox = X[v]; oy = Y[v];
+        v = rnd.int(V); ox = X[v]; oy = Y[v];
         before = crossAt(v);
-        if (Math.random() < 0.08) { X[v] = 20 + Math.random() * (W - 40); Y[v] = 20 + Math.random() * (H - 40); }
+        if (rnd() < 0.08) { X[v] = 20 + rnd() * (W - 40); Y[v] = 20 + rnd() * (H - 40); }
         else { X[v] = Math.max(20, Math.min(W - 20, ox + sg * g())); Y[v] = Math.max(20, Math.min(H - 20, oy + sg * g())); }
         after = crossAt(v); d = after - before;
-        if ((d <= 0 || Math.random() < Math.exp(-d / T)) && clearOK(v, 8)) {
+        if ((d <= 0 || rnd() < Math.exp(-d / T)) && clearOK(v, 8)) {
           cur += d;
           if (cur < bestC) { bestC = cur; bX = X.slice(); bY = Y.slice(); }
         } else { X[v] = ox; Y[v] = oy; }

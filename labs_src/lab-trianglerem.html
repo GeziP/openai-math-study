@@ -29,7 +29,7 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 330), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 240), x2 = c2.ctx;
-  var n = 12, P = null, meas = null, busy = false;
+  var n = 12, P = null, meas = null, busy = false, rnd = Lab.rng(1);
 
   /* ---------- 随机删三角形 ----------
      等价写法：把所有三元组随机排成一列，依次检查；三条边都还在，就删。
@@ -38,7 +38,7 @@
   function makeTri(nn) {
     var N3 = nn * (nn - 1) * (nn - 2) / 6, tri = new Int32Array(N3), k = 0, a, b, c, i, j, t;
     for (a = 0; a < nn; a++) for (b = a + 1; b < nn; b++) for (c = b + 1; c < nn; c++) tri[k++] = (a * nn + b) * nn + c;
-    for (i = N3 - 1; i > 0; i--) { j = (Math.random() * (i + 1)) | 0; t = tri[i]; tri[i] = tri[j]; tri[j] = t; }
+    for (i = N3 - 1; i > 0; i--) { j = rnd.int(i + 1); t = tri[i]; tri[i] = tri[j]; tri[j] = t; }
     return tri;
   }
   function fullEdges(nn) { var e = new Uint8Array(nn * nn), a, b; for (a = 0; a < nn; a++) for (b = a + 1; b < nn; b++) e[a * nn + b] = 1; return e; }

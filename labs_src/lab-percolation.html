@@ -23,7 +23,7 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 430), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 270), x2 = c2.ctx;
-  var L = 50, p = 0.5, U = null, res = null, mode = 'theta', cache = {}, bm = null;
+  var L = 50, p = 0.5, U = null, res = null, mode = 'theta', cache = {}, bm = null, rnd = Lab.rng(1);
 
   var sL = Lab.select(panel, { label: '图的大小 L × L', value: '50', options: [['20', '20 × 20'], ['30', '30 × 30'], ['50', '50 × 50'], ['80', '80 × 80'], ['100', '100 × 100']], onChange: function (v) { L = +v; fresh(); } });
   var sP = Lab.slider(panel, { label: '每条缝畅通的概率 p', min: 0, max: 1, step: 0.005, value: 0.5, fmt: function (v) { return Lab.fmt(v, 3); }, onInput: function (v) { p = v; update(false); } });
@@ -35,7 +35,7 @@
   Lab.hint(panel, '提示：同一张图里各个 p 的开关用的是同一组随机数（p 变大时，原来畅通的缝仍然畅通），所以曲线是单调的、画面也是连续变化的。');
   Lab.onTheme(function () { update(false); });
 
-  function fresh() { U = new Float64Array(2 * L * (L - 1)); for (var i = 0; i < U.length; i++) U[i] = Math.random(); update(true); }
+  function fresh() { U = new Float64Array(2 * L * (L - 1)); for (var i = 0; i < U.length; i++) U[i] = rnd(); update(true); }
   function find(par, a) { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }
   /* 在 (L × L) 的格点上、边的随机数 u、概率 pp 下，返回团的信息 */
   function analyse(Lg, u, pp, wantPar) {
@@ -119,13 +119,13 @@
     var ps = [], k, t, cnt, u, n = 2 * Lg * (Lg - 1), j, out = [];
     for (k = 0; k <= 20; k++) ps.push(0.3 + 0.02 * k);
     var tot = new Float64Array(ps.length);
-    for (t = 0; t < trials; t++) { u = new Float64Array(n); for (j = 0; j < n; j++) u[j] = Math.random(); for (k = 0; k < ps.length; k++) if (analyse(Lg, u, ps[k], false).spans) tot[k]++; }
+    for (t = 0; t < trials; t++) { u = new Float64Array(n); for (j = 0; j < n; j++) u[j] = rnd(); for (k = 0; k < ps.length; k++) if (analyse(Lg, u, ps[k], false).spans) tot[k]++; }
     for (k = 0; k < ps.length; k++) out.push([ps[k], tot[k] / trials]);
     return out;
   }
   function avgBig(Lg, pp, trials) {
     var t, j, n = 2 * Lg * (Lg - 1), u, s = 0;
-    for (t = 0; t < trials; t++) { u = new Float64Array(n); for (j = 0; j < n; j++) u[j] = Math.random(); s += analyse(Lg, u, pp, false).big / (Lg * Lg); }
+    for (t = 0; t < trials; t++) { u = new Float64Array(n); for (j = 0; j < n; j++) u[j] = rnd(); s += analyse(Lg, u, pp, false).big / (Lg * Lg); }
     return s / trials;
   }
   fresh();

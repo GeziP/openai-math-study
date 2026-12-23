@@ -28,7 +28,7 @@
 (function () {
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 420), x1 = c1.ctx;
-  var A = 'kitten', B = 'sitting', L = 120, mu = 0.05, INF = 1000000;
+  var A = 'kitten', B = 'sitting', L = 120, mu = 0.05, INF = 1000000, rnd = Lab.rng(1);
 
   /* ---------- 动态规划 ---------- */
   function lev(a, b) {
@@ -81,14 +81,14 @@
   }
 
   /* ---------- 随机 DNA ---------- */
-  function randDNA(len) { var s = '', i; for (i = 0; i < len; i++) s += 'ACGT'[(Math.random() * 4) | 0]; return s; }
+  function randDNA(len) { var s = '', i; for (i = 0; i < len; i++) s += 'ACGT'[rnd.int(4)]; return s; }
   function mutate(s, rate) {
     var out = '', i, r;
     for (i = 0; i < s.length; i++) {
-      if (Math.random() < rate) {
-        r = Math.random() * 3;
-        if (r < 1) out += 'ACGT'[(Math.random() * 4) | 0];
-        else if (r < 2) out += s[i] + 'ACGT'[(Math.random() * 4) | 0];
+      if (rnd() < rate) {
+        r = rnd() * 3;
+        if (r < 1) out += 'ACGT'[rnd.int(4)];
+        else if (r < 2) out += s[i] + 'ACGT'[rnd.int(4)];
         /* 否则删除这个字母 */
       } else out += s[i];
     }
