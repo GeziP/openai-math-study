@@ -65,7 +65,26 @@
       var d = getDone(), i = d.indexOf(id);
       if (i >= 0) d.splice(i, 1); else d.push(id);
       setDone(d); paint();
+      document.dispatchEvent(new Event('sg:progress'));
     });
+    paint();
+  }
+
+  /* 学习关系链接复用本机进度：已读目标显示“已学”，离线也可用。 */
+  function initLearningProgress() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.learning-rel a[data-learning-id]'));
+    if (!links.length) return;
+    function paint() {
+      var done = getDone();
+      links.forEach(function (a) {
+        var on = done.indexOf(a.getAttribute('data-learning-id')) >= 0;
+        a.classList.toggle('is-done', on);
+        var state = a.querySelector('.rel-state');
+        if (state) state.hidden = !on;
+      });
+    }
+    document.addEventListener('sg:progress', paint);
+    window.addEventListener('storage', function (e) { if (e.key === KEY_DONE) paint(); });
     paint();
   }
 
@@ -250,6 +269,7 @@
   function boot() {
     renderMath(document.body);
     initDoneButton();
+    initLearningProgress();
     initProgressIO();
     initIndex();
     initGlossary();
