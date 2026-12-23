@@ -94,10 +94,33 @@ class Validation(unittest.TestCase):
         message = self.assertErrors(data, "type 必须是")
         self.assertIn("reason 必须是非空学习理由", message)
 
-    def test_conflicting_direction(self):
+    def test_same_direction_next_and_prereq_are_consistent(self):
         data = graph()
         data["relations"].insert(0, {"from": "001", "to": "002", "type": "next", "reason": "同向进阶。"})
-        self.assertErrors(data, "next 方向与同向 prereq 冲突")
+        self.assertIs(learning_graph.validate_graph(data), data)
+
+    def test_reverse_next_and_prereq_conflict(self):
+        data = graph()
+        data["relations"].insert(0, {"from": "002", "to": "001", "type": "next", "reason": "反向进阶。"})
+        self.assertErrors(data, "next 方向与反向 prereq 冲突")
+
+    def test_next_cycle(self):
+        data = graph()
+        data["relations"] = [
+            {"from": "001", "to": "002", "type": "next", "reason": "先读一。"},
+            {"from": "002", "to": "003", "type": "next", "reason": "再读二。"},
+            {"from": "003", "to": "001", "type": "next", "reason": "最后回到一。"},
+        ]
+        self.assertErrors(data, "prereq/next 学习顺序形成循环")
+
+    def test_mixed_prereq_next_cycle(self):
+        data = graph()
+        data["relations"] = [
+            {"from": "001", "to": "002", "type": "prereq", "reason": "先学一。"},
+            {"from": "002", "to": "003", "type": "next", "reason": "再读二。"},
+            {"from": "003", "to": "001", "type": "prereq", "reason": "先备三。"},
+        ]
+        self.assertErrors(data, "prereq/next 学习顺序形成循环")
 
     def test_relation_display_direction(self):
         groups = learning_graph.relations_for(graph(), "002")

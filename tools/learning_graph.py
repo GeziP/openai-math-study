@@ -30,6 +30,28 @@ class LearningGraphError(ValueError):
         super().__init__("\n".join(self.errors))
 
 
+def cyclic_nodes(nodes, edges):
+    """返回有向图中参与循环的节点；边从先学/先读指向后学/后读。"""
+    indegree = {node: 0 for node in nodes}
+    outgoing = {node: [] for node in nodes}
+    for source, target in edges:
+        outgoing[source].append(target)
+        indegree[target] += 1
+    ready = sorted(node for node, count in indegree.items() if count == 0)
+    visited = 0
+    while ready:
+        node = ready.pop()
+        visited += 1
+        for target in outgoing[node]:
+            indegree[target] -= 1
+            if indegree[target] == 0:
+                ready.append(target)
+                ready.sort()
+    if visited == len(nodes):
+        return set()
+    return {node for node, count in indegree.items() if count > 0}
+
+
 def problem_ids(root=ROOT):
     """返回当前构建实际有问题页的编号：上游家族与 src 指导的交集。"""
     family_path = os.path.join(root, "data", "families.json")
@@ -75,7 +97,7 @@ def validate_graph(data, valid_ids=None):
     seen = set()
     prereq_edges = []
     next_edges = []
-    direction_pairs = set()
+    prereq_pairs = set()
     for i, rel in enumerate(relations):
         where = "relations[%d]" % i
         if not isinstance(rel, dict):
@@ -115,13 +137,13 @@ def validate_graph(data, valid_ids=None):
 
         if kind == "prereq":
             prereq_edges.append((source, target))
-            direction_pairs.add((source, target))
+            prereq_pairs.add((source, target))
         elif kind == "next":
             next_edges.append((where, source, target))
 
     for where, source, target in next_edges:
-        if (source, target) in direction_pairs:
-            errors.append("%s 的 next 方向与同向 prereq 冲突：%s -> %s" % (where, source, target))
+        if (target, source) in prereq_pairs:
+            errors.append("%s 的 next 方向与反向 prereq 冲突：%s -> %s" % (where, source, target))
 
     for node in sorted(node_set):
         if degree[node] == 0:
@@ -129,25 +151,14 @@ def validate_graph(data, valid_ids=None):
         elif degree[node] > 3:
             errors.append("节点 %s 有 %d 条关系，超过每个节点最多 3 条的限制" % (node, degree[node]))
 
-    # prereq 的边从先备指向后续；Kahn 算法可指出成环涉及的节点。
-    indegree = {node: 0 for node in node_set}
-    outgoing = {node: [] for node in node_set}
-    for source, target in prereq_edges:
-        outgoing[source].append(target)
-        indegree[target] += 1
-    ready = sorted(node for node, n in indegree.items() if n == 0)
-    visited = 0
-    while ready:
-        node = ready.pop()
-        visited += 1
-        for target in outgoing[node]:
-            indegree[target] -= 1
-            if indegree[target] == 0:
-                ready.append(target)
-                ready.sort()
-    if visited != len(node_set):
-        cyclic = sorted(node for node, n in indegree.items() if n > 0)
-        errors.append("prereq 关系形成循环，循环检查未通过，受影响节点：%s" % ", ".join(cyclic))
+    prereq_cycle = cyclic_nodes(node_set, prereq_edges)
+    if prereq_cycle:
+        errors.append("prereq 关系形成循环，循环检查未通过，受影响节点：%s" % ", ".join(sorted(prereq_cycle)))
+
+    order_edges = prereq_edges + [(source, target) for _where, source, target in next_edges]
+    order_cycle = cyclic_nodes(node_set, order_edges) - prereq_cycle
+    if order_cycle:
+        errors.append("prereq/next 学习顺序形成循环，受影响节点：%s" % ", ".join(sorted(order_cycle)))
 
     if errors:
         raise LearningGraphError(errors)

@@ -674,9 +674,10 @@ def learning_graph_sections(node_id, graph, guides):
     if not graph:
         return ""
     labels = (("prereq", "读之前先看"), ("next", "接下来读"), ("related", "为什么相关"))
+    by_kind = learning_graph.relations_for(graph, node_id)
     groups = []
     for kind, label in labels:
-        rels = learning_graph.relations_for(graph, node_id)[kind]
+        rels = by_kind[kind]
         if not rels:
             continue
         items = []
