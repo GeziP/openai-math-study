@@ -23,7 +23,7 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 270), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 278), x2 = c2.ctx;
-  var N = 30, inSet = {}, MAXG = 1000000, i;
+  var N = 30, inSet = {}, MAXG = 1000000, i, rnd = Lab.rng(1);
 
   /* ---------- 贪心（三进制不含 2）数的前缀统计 ---------- */
   var cumG = new Int32Array(MAXG + 1), recSum = new Float64Array(MAXG + 1);
@@ -43,9 +43,9 @@
   var row2 = Lab.row(panel);
   Lab.button(row2, '随机再加一个', function () {
     var cand = []; for (var x = 1; x <= N; x++) if (!inSet[x]) { inSet[x] = 1; if (!hasAP(x)) cand.push(x); delete inSet[x]; }
-    if (cand.length) inSet[cand[Math.floor(Math.random() * cand.length)]] = 1; draw();
+    if (cand.length) inSet[cand[rnd.int(cand.length)]] = 1; draw();
   });
-  Lab.button(row2, '乱点一把', function () { inSet = {}; for (var x = 1; x <= N; x++) if (Math.random() < 0.4) inSet[x] = 1; draw(); });
+  Lab.button(row2, '乱点一把', function () { inSet = {}; for (var x = 1; x <= N; x++) if (rnd() < 0.4) inSet[x] = 1; draw(); });
   var out = Lab.out(panel);
   Lab.hint(panel, '提示："随机再加一个"只会加不会造成三项等差的数；如果加不动了，说明你的集合已经"饱和"（但不一定是最大的）。');
   Lab.onTheme(draw);

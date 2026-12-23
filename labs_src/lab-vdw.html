@@ -22,7 +22,7 @@
 (function () {
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var cv = Lab.canvas(stage, 640, 250), ctx = cv.ctx;
-  var N = 8, k = 3, r = 2, col = [], i, msg = '';
+  var N = 8, k = 3, r = 2, col = [], i, msg = '', rnd = Lab.rng(1);
   var PAL = [Lab.hsl(356, 82, 58), Lab.hsl(216, 88, 62), Lab.hsl(145, 60, 46)];
   for (i = 0; i <= 120; i++) col.push(0);
   col[3] = 1; col[4] = 1; col[7] = 1; col[8] = 1;               // 1..8：红红蓝蓝红红蓝蓝
@@ -31,7 +31,7 @@
   var sR = Lab.select(panel, { label: '颜色数 r', value: '2', options: [['2', 'r = 2（红、蓝）'], ['3', 'r = 3（红、蓝、绿）']], onChange: function (v) { r = +v; for (var x = 1; x <= 120; x++) col[x] = col[x] % r; msg = ''; draw(); } });
   var sN = Lab.slider(panel, { label: '数字个数 N', min: 3, max: 60, step: 1, value: 8, onInput: function (v) { N = v; msg = ''; draw(); } });
   var row = Lab.row(panel);
-  Lab.button(row, '🎲 随机涂', function () { for (var x = 1; x <= 120; x++) col[x] = Math.floor(Math.random() * r); msg = ''; draw(); });
+  Lab.button(row, '🎲 随机涂', function () { for (var x = 1; x <= 120; x++) col[x] = rnd.int(r); msg = ''; draw(); });
   Lab.button(row, '自动找一个', find, 'pri');
   Lab.button(row, '测出最长长度', longest);
   var out = Lab.out(panel);

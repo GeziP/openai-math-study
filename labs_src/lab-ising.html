@@ -38,14 +38,14 @@
     this.setDelta = function (v) { dl = v; prob(); };
     prob();
     function wolff() {
-      var seedI = (Math.random() * NN) | 0, s0 = S[seedI], sp = 0, cnt = 1, k, x, y, nb;
+      var seedI = r.int(NN), s0 = S[seedI], sp = 0, cnt = 1, k, x, y, nb;
       S[seedI] = -s0; stack[sp++] = seedI;
       while (sp > 0) {
         k = stack[--sp]; x = k % n; y = (k / n) | 0;
-        nb = y * n + (x + 1) % n;       if (S[nb] === s0 && Math.random() < PH[k])  { S[nb] = -s0; stack[sp++] = nb; cnt++; }
-        nb = y * n + (x + n - 1) % n;   if (S[nb] === s0 && Math.random() < PH[nb]) { S[nb] = -s0; stack[sp++] = nb; cnt++; }
-        nb = ((y + 1) % n) * n + x;     if (S[nb] === s0 && Math.random() < PV[k])  { S[nb] = -s0; stack[sp++] = nb; cnt++; }
-        nb = ((y + n - 1) % n) * n + x; if (S[nb] === s0 && Math.random() < PV[nb]) { S[nb] = -s0; stack[sp++] = nb; cnt++; }
+        nb = y * n + (x + 1) % n;       if (S[nb] === s0 && r() < PH[k])  { S[nb] = -s0; stack[sp++] = nb; cnt++; }
+        nb = y * n + (x + n - 1) % n;   if (S[nb] === s0 && r() < PH[nb]) { S[nb] = -s0; stack[sp++] = nb; cnt++; }
+        nb = ((y + 1) % n) * n + x;     if (S[nb] === s0 && r() < PV[k])  { S[nb] = -s0; stack[sp++] = nb; cnt++; }
+        nb = ((y + n - 1) % n) * n + x; if (S[nb] === s0 && r() < PV[nb]) { S[nb] = -s0; stack[sp++] = nb; cnt++; }
       }
       return cnt;
     }

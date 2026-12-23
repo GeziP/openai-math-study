@@ -83,17 +83,17 @@
   }
   function optimize(ms) {
     var t0 = performance.now(), cur = minVal(P), best = cur, bestP = P.map(function (q) { return { x: q.x, y: q.y }; }), K = KNOWN[n] || 0.5 / (n * n) * 4.5, el, f, T, sg, it, k, ox, oy, nv, g1, g2, iters = 0;
-    function g() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); }
+    function g() { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
     sel.set('0');
     while (true) {
       el = performance.now() - t0; if (el > ms) break;
       f = el / ms; T = 0.25 * K * Math.pow(0.004, f); sg = 0.12 * Math.pow(0.03, f);
       for (it = 0; it < 32; it++) {
         iters++;
-        k = Math.floor(Math.random() * n); ox = P[k].x; oy = P[k].y;
+        k = rnd.int(n); ox = P[k].x; oy = P[k].y;
         P[k].x = Math.min(1, Math.max(0, ox + sg * g())); P[k].y = Math.min(1, Math.max(0, oy + sg * g()));
         nv = minVal(P);
-        if (nv >= cur || Math.random() < Math.exp((nv - cur) / T)) {
+        if (nv >= cur || rnd() < Math.exp((nv - cur) / T)) {
           cur = nv;
           if (cur > best) { best = cur; bestP = P.map(function (q) { return { x: q.x, y: q.y }; }); }
         } else { P[k].x = ox; P[k].y = oy; }

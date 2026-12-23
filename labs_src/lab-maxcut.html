@@ -29,7 +29,7 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 320), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 220), x2 = c2.ctx;
-  var kind = 'rand', n = 14, G = null, side = [], sdpRes = null, info = '', lastRound = null, opt = null, TH = 2.3311;
+  var kind = 'rand', n = 14, G = null, side = [], sdpRes = null, info = '', lastRound = null, opt = null, TH = 2.3311, rnd = Lab.rng(1);
 
   /* ---------- 图 ---------- */
   function mkGraph() {
@@ -39,7 +39,7 @@
       nn = 10;
       for (i = 0; i < 5; i++) { edges.push([i, (i + 1) % 5]); edges.push([i, i + 5]); edges.push([5 + i, 5 + (i + 2) % 5]); }
     } else if (kind === 'complete') { for (i = 0; i < nn; i++) for (j = i + 1; j < nn; j++) edges.push([i, j]); }
-    else { for (i = 0; i < nn; i++) for (j = i + 1; j < nn; j++) if (Math.random() < 0.3) edges.push([i, j]); }
+    else { for (i = 0; i < nn; i++) for (j = i + 1; j < nn; j++) if (rnd() < 0.3) edges.push([i, j]); }
     for (i = 0; i < nn; i++) {
       var rr = (kind === 'petersen' && i >= 5) ? 0.5 * R : R, ang = kind === 'petersen' ? 2 * Math.PI * (i % 5) / 5 - Math.PI / 2 : 2 * Math.PI * i / nn - Math.PI / 2;
       pts.push([cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)]);
@@ -49,7 +49,7 @@
     return { n: nn, edges: edges, adj: adj, pts: pts };
   }
   function newGraph() { do { G = mkGraph(); } while (G.edges.length === 0); side = []; var i; for (i = 0; i < G.n; i++) side.push(0); sdpRes = null; opt = null; lastRound = null; info = ''; randomSides(); }
-  function randomSides() { var i; for (i = 0; i < G.n; i++) side[i] = Math.random() < 0.5 ? 1 : 0; lastRound = null; }
+  function randomSides() { var i; for (i = 0; i < G.n; i++) side[i] = rnd() < 0.5 ? 1 : 0; lastRound = null; }
   function cutOf(s) { var c = 0; G.edges.forEach(function (e) { if (s[e[0]] !== s[e[1]]) c++; }); return c; }
 
   /* ---------- 局部改进 / 暴力最优 ---------- */
@@ -76,7 +76,7 @@
   }
 
   /* ---------- GW：向量 + 随机超平面 ---------- */
-  function randn() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function randn() { var u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
   function dot(a, b) { var s = 0, i; for (i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
   function solveSDP() {
     var nn = G.n, k = Math.min(nn, 10), best = null, trial, it, i, j, V, g, nrm, moved, nv, val, d;

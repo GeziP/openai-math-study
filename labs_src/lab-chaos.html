@@ -24,25 +24,40 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var cv = Lab.canvas(stage, 640, 456), ctx = cv.ctx;
   var W = 420, bm = Lab.bitmap(W, W), cnt = new Uint32Array(W * W), who = new Uint8Array(W * W);
-  var m = 3, c = 0.5, N = 100000, V = [], demo = null, timer = 0, dimTxt = '', rnd = Lab.rng(11);
+  var params = Lab.urlParams();
+  function numParam(name, fallback, min, max) {
+    var v = params[name] == null ? fallback : Number(params[name]);
+    return isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+  }
+  var seed = numParam('seed', 11, 0, 4294967295) >>> 0;
+  var initialSeed = seed;
+  var m = Math.round(numParam('m', 3, 3, 6)), c = Math.round(numParam('c', 0.5, 0.2, 0.8) * 100) / 100;
+  var N = Math.round(numParam('N', 100000, 20000, 300000) / 10000) * 10000, color = params.color === '1';
+  var V = [], demo = null, timer = 0, dimTxt = '', rnd = Lab.rng(seed);
   var PRESETS = {
     sier: [3, 0.5], dust: [4, 1 / 3], square: [4, 0.5], penta: [5, 0.382], hexa: [6, 1 / 3], overlap: [3, 0.55]
   };
+  var preset = 'custom';
+  Object.keys(PRESETS).forEach(function (k) { if (PRESETS[k][0] === m && Math.abs(PRESETS[k][1] - c) < 0.005) preset = k; });
 
   var sPre = Lab.select(panel, {
-    label: '预设', value: 'sier',
-    options: [['sier', '谢尔宾斯基三角形（m=3，c=1/2）'], ['dust', '康托尘（正方形，c=1/3）'], ['square', '铺满正方形（c=1/2）'], ['penta', '五边形雪花（m=5，c≈0.382）'], ['hexa', '六边形雪花（m=6，c=1/3）'], ['overlap', '重叠的三角形（c=0.55）']],
-    onChange: function (v) { m = PRESETS[v][0]; c = PRESETS[v][1]; sM.set(m, true); sC.set(c, true); regen(); }
+    label: '预设', value: preset,
+    options: [['sier', '谢尔宾斯基三角形（m=3，c=1/2）'], ['dust', '康托尘（正方形，c=1/3）'], ['square', '铺满正方形（c=1/2）'], ['penta', '五边形雪花（m=5，c≈0.382）'], ['hexa', '六边形雪花（m=6，c=1/3）'], ['overlap', '重叠的三角形（c=0.55）'], ['custom', '自定义']],
+    onChange: function (v) { if (!PRESETS[v]) return; m = PRESETS[v][0]; c = PRESETS[v][1]; sM.set(m, true); sC.set(c, true); regen(); }
   });
-  var sM = Lab.slider(panel, { label: '顶点数 m', min: 3, max: 6, step: 1, value: 3, onInput: function (v) { m = v; regen(); } });
-  var sC = Lab.slider(panel, { label: '留在原地的比例 c', min: 0.2, max: 0.8, step: 0.01, value: 0.5, fmt: function (v) { return Lab.fmt(v, 2); }, onInput: function (v) { c = v; regen(); } });
-  var sN = Lab.slider(panel, { label: '点数', min: 20000, max: 300000, step: 10000, value: 100000, fmt: function (v) { return Lab.big(v); }, onInput: function (v) { N = v; regen(); } });
-  var ck = Lab.check(panel, { label: '按"最后朝哪个顶点跳"给点上色', checked: false, onChange: function () { render(); } });
+  var sM = Lab.slider(panel, { label: '顶点数 m', min: 3, max: 6, step: 1, value: m, onInput: function (v) { m = v; regen(); } });
+  var sC = Lab.slider(panel, { label: '留在原地的比例 c', min: 0.2, max: 0.8, step: 0.01, value: c, fmt: function (v) { return Lab.fmt(v, 2); }, onInput: function (v) { c = v; regen(); } });
+  var sN = Lab.slider(panel, { label: '点数', min: 20000, max: 300000, step: 10000, value: N, fmt: function (v) { return Lab.big(v); }, onInput: function (v) { N = v; regen(); } });
+  var ck = Lab.check(panel, { label: '按"最后朝哪个顶点跳"给点上色', checked: color, onChange: function () { render(); } });
   var row = Lab.row(panel);
   Lab.button(row, '慢放前 60 步', slowMo, 'pri');
-  Lab.button(row, '重画', function () { rnd = Lab.rng(Math.floor(Math.random() * 1e9)); regen(); });
+  Lab.button(row, '重画', function () { seed = Lab.randomSeed(); rnd.reset(seed); regen(); });
+  Lab.button(row, '重置', function () { seed = initialSeed; rnd.reset(seed); regen(); });
+  Lab.button(row, '分享链接', function () {
+    window.prompt('复制分享链接：', Lab.shareLink({ seed: seed, m: m, c: c, N: N, color: color ? 1 : 0 }));
+  });
   var out = Lab.out(panel);
-  Lab.hint(panel, '提示：实测的是"测度的信息维数"：把画面切成小方块，算点落进各方块的概率分布的熵，再看熵随方块变小增长多快。点数太少或 c 太接近 0.8 时，这个估计会偏差较大。');
+  Lab.hint(panel, '提示：种子控制点云与慢放时随机选择的顶点；分享链接会带上种子、m、c、点数和上色方式。实测的是"测度的信息维数"：把画面切成小方块，算点落进各方块的概率分布的熵，再看熵随方块变小增长多快。点数太少或 c 太接近 0.8 时，这个估计会偏差较大。');
   Lab.onTheme(function () { if (!demo) render(); else drawDemo(); });
 
   function verts() {
@@ -52,6 +67,7 @@
   }
   function regen() {
     stopDemo(); verts();
+    rnd.reset();
     cnt.fill(0); who.fill(0);
     var x = W / 2, y = W / 2, i, k, px, py;
     for (i = 0; i < N + 30; i++) {
@@ -109,6 +125,7 @@
   function stopDemo() { if (timer) { clearInterval(timer); timer = 0; } demo = null; }
   function slowMo() {
     stopDemo(); verts();
+    rnd.reset();
     demo = { x: W / 2 + 40, y: W / 2 + 60, steps: 0, pts: [], k: -1, px: 0, py: 0 };
     drawDemo();
     timer = setInterval(function () {
