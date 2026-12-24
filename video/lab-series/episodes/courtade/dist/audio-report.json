@@ -1,0 +1,66 @@
+{
+  "episode": "courtade",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 7.334,
+      "end": 7.584
+    },
+    {
+      "scene": 2,
+      "start": 9.25,
+      "duration": 7.898,
+      "end": 17.148
+    },
+    {
+      "scene": 3,
+      "start": 20.25,
+      "duration": 7.434,
+      "end": 27.684
+    },
+    {
+      "scene": 4,
+      "start": 32.25,
+      "duration": 9.929,
+      "end": 42.179
+    },
+    {
+      "scene": 5,
+      "start": 45.25,
+      "duration": 8.13,
+      "end": 53.38
+    },
+    {
+      "scene": 6,
+      "start": 57.25,
+      "duration": 9.246,
+      "end": 66.496
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 8.188,
+      "end": 79.438
+    }
+  ],
+  "pre_normalize_peak": 0.724187,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-20.86",
+      "input_tp": "-2.79",
+      "input_lra": "15.60",
+      "input_thresh": "-33.32",
+      "output_i": "-18.28",
+      "output_tp": "-2.00",
+      "output_lra": "11.30",
+      "output_thresh": "-29.32",
+      "normalization_type": "dynamic",
+      "target_offset": "2.28"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000017186bd3ec0] Guessed Channel Layout: stereo\nInput #0, wav, from 'D:\\openai-math-study\\video\\lab-series\\episodes\\courtade\\dist\\mix.wav':\n  Duration: 00:01:24.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'D:\\openai-math-study\\video\\lab-series\\episodes\\courtade\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    2560KiB time=00:00:15.09 bitrate=1388.9kbits/s speed=29.4x elapsed=0:00:00.51    \nsize=    6400KiB time=00:00:35.39 bitrate=1481.1kbits/s speed=  34x elapsed=0:00:01.03    \nsize=   10496KiB time=00:00:56.69 bitrate=1516.5kbits/s speed=36.6x elapsed=0:00:01.54    \nsize=   14592KiB time=00:01:18.19 bitrate=1528.6kbits/s speed=37.7x elapsed=0:00:02.07    \n[Parsed_loudnorm_0 @ 0000017188b14d80] \nInput Integrated:    -20.9 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:            15.6 LU\nInput Threshold:     -33.3 LUFS\n\nOutput Integrated:   -17.0 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:           10.2 LU\nOutput Threshold:    -27.9 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +1.0 LU\n[out#0/wav @ 0000017186b4f180] video:0KiB audio:15750KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000484%\nsize=   15750KiB time=00:01:24.00 bitrate=1536.0kbits/s speed=38.3x elapsed=0:00:02.19    \n"
+  },
+  "output": "D:\\openai-math-study\\video\\lab-series\\episodes\\courtade\\dist\\courtade.mp4"
+}

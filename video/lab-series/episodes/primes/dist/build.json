@@ -1,0 +1,64 @@
+{
+  "id": "primes",
+  "title": "素数像随机撒在数轴上吗？",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 20261223,
+  "output_bytes": 4799100,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\primes.mp4",
+    "dist\\primes.srt",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 4.552,
+      "end": 4.802
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.435,
+      "end": 15.685
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 10.385,
+      "end": 27.635
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 10.768,
+      "end": 40.018
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 9.855,
+      "end": 51.105
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 12.518,
+      "end": 65.768
+    },
+    {
+      "scene": 7,
+      "start": 67.25,
+      "duration": 12.301,
+      "end": 79.551
+    }
+  ]
+}

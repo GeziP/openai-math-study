@@ -1,0 +1,270 @@
+{
+  "episode": "standardmap",
+  "title": "标准映射：规则与混沌怎样一起生活？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "6,649,840 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.8 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.7 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=4.00s, content_std=30.0, subtitle_pixels=5475, colors=810"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=13.50s, content_std=30.3, subtitle_pixels=3942, colors=379"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=25.00s, content_std=33.7, subtitle_pixels=6585, colors=543"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=37.50s, content_std=31.0, subtitle_pixels=8278, colors=805"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=50.50s, content_std=31.2, subtitle_pixels=7294, colors=565"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=64.00s, content_std=32.3, subtitle_pixels=6756, colors=1633"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=30.2, subtitle_pixels=7189, colors=672"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "6649840",
+      "bit_rate": "648764"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.8,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -16.7,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 4.0,
+      "content_std": 29.96,
+      "subtitle_pixels": 5475,
+      "sampled_colors": 810,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 13.5,
+      "content_std": 30.25,
+      "subtitle_pixels": 3942,
+      "sampled_colors": 379,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 25.0,
+      "content_std": 33.74,
+      "subtitle_pixels": 6585,
+      "sampled_colors": 543,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 37.5,
+      "content_std": 31.03,
+      "subtitle_pixels": 8278,
+      "sampled_colors": 805,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 50.5,
+      "content_std": 31.17,
+      "subtitle_pixels": 7294,
+      "sampled_colors": 565,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 64.0,
+      "content_std": 32.35,
+      "subtitle_pixels": 6756,
+      "sampled_colors": 1633,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.5,
+      "content_std": 30.16,
+      "subtitle_pixels": 7189,
+      "sampled_colors": 672,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 8.0,
+      "text": "规则与混沌怎样一起生活？"
+    },
+    {
+      "start": 8.0,
+      "end": 19.0,
+      "text": "先踢动量，再走一步。"
+    },
+    {
+      "start": 19.0,
+      "end": 31.0,
+      "text": "K=0 时，动量不变，角度匀速增加。"
+    },
+    {
+      "start": 31.0,
+      "end": 44.0,
+      "text": "最后一条贯穿曲线在数值上接近消失。"
+    },
+    {
+      "start": 44.0,
+      "end": 57.0,
+      "text": "λ>0 是有限时间分离的数值信号。"
+    },
+    {
+      "start": 57.0,
+      "end": 71.0,
+      "text": "混沌海更广，规则岛仍可能存在。"
+    },
+    {
+      "start": 71.0,
+      "end": 82.0,
+      "text": "数学小白导览 · 互动实验：标准映射"
+    }
+  ]
+}

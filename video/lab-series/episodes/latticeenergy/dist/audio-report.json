@@ -1,0 +1,72 @@
+{
+  "episode": "latticeenergy",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.848,
+      "end": 6.098
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 6.886,
+      "end": 14.136
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 7.614,
+      "end": 24.864
+    },
+    {
+      "scene": 4,
+      "start": 28.25,
+      "duration": 8.759,
+      "end": 37.009
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 9.947,
+      "end": 49.197
+    },
+    {
+      "scene": 6,
+      "start": 50.25,
+      "duration": 8.929,
+      "end": 59.179
+    },
+    {
+      "scene": 7,
+      "start": 61.25,
+      "duration": 7.782,
+      "end": 69.032
+    },
+    {
+      "scene": 8,
+      "start": 72.25,
+      "duration": 8.687,
+      "end": 80.937
+    }
+  ],
+  "pre_normalize_peak": 0.726633,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.74",
+      "input_tp": "-2.77",
+      "input_lra": "8.50",
+      "input_thresh": "-33.71",
+      "output_i": "-18.16",
+      "output_tp": "-2.00",
+      "output_lra": "7.00",
+      "output_thresh": "-29.53",
+      "normalization_type": "dynamic",
+      "target_offset": "2.16"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000025fdf42dbc0] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\latticeenergy\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\latticeenergy\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    2816KiB time=00:00:15.99 bitrate=1441.8kbits/s speed=  31x elapsed=0:00:00.51    \nsize=    6144KiB time=00:00:33.79 bitrate=1489.1kbits/s speed=32.8x elapsed=0:00:01.03    \nsize=    9216KiB time=00:00:50.19 bitrate=1503.9kbits/s speed=32.5x elapsed=0:00:01.54    \nsize=   12288KiB time=00:01:05.89 bitrate=1527.5kbits/s speed=  32x elapsed=0:00:02.05    \n[Parsed_loudnorm_0 @ 0000025fdf346b00] \nInput Integrated:    -21.7 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:             8.5 LU\nInput Threshold:     -33.7 LUFS\n\nOutput Integrated:   -17.0 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            6.0 LU\nOutput Threshold:    -28.2 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +1.0 LU\n[out#0/wav @ 0000025fdf362ac0] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=32.2x elapsed=0:00:02.55    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\latticeenergy\\dist\\latticeenergy.mp4"
+}

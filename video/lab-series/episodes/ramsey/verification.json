@@ -1,0 +1,270 @@
+{
+  "episode": "ramsey",
+  "title": "六个人，为什么躲不开同色三角形？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "3,225,901 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.7 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.9 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=5.00s, content_std=30.6, subtitle_pixels=5193, colors=627"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=15.00s, content_std=26.2, subtitle_pixels=4008, colors=491"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=26.00s, content_std=27.1, subtitle_pixels=2351, colors=507"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=38.00s, content_std=32.0, subtitle_pixels=4395, colors=553"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=50.00s, content_std=38.2, subtitle_pixels=5376, colors=816"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=63.00s, content_std=52.1, subtitle_pixels=3065, colors=371"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=75.00s, content_std=29.6, subtitle_pixels=5561, colors=525"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "3225901",
+      "bit_rate": "322590"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.7,
+    "max_volume_dbfs": -1.8,
+    "integrated_lufs": -16.9,
+    "true_peak_dbfs": -1.8
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 5.0,
+      "content_std": 30.63,
+      "subtitle_pixels": 5193,
+      "sampled_colors": 627,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 15.0,
+      "content_std": 26.24,
+      "subtitle_pixels": 4008,
+      "sampled_colors": 491,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 26.0,
+      "content_std": 27.13,
+      "subtitle_pixels": 2351,
+      "sampled_colors": 507,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 38.0,
+      "content_std": 31.96,
+      "subtitle_pixels": 4395,
+      "sampled_colors": 553,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 50.0,
+      "content_std": 38.19,
+      "subtitle_pixels": 5376,
+      "sampled_colors": 816,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 63.0,
+      "content_std": 52.11,
+      "subtitle_pixels": 3065,
+      "sampled_colors": 371,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 75.0,
+      "content_std": 29.62,
+      "subtitle_pixels": 5561,
+      "sampled_colors": 525,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "六人聚会，必有同色三角形？"
+    },
+    {
+      "start": 10.0,
+      "end": 20.0,
+      "text": "顶点是人，边是关系"
+    },
+    {
+      "start": 20.0,
+      "end": 32.0,
+      "text": "5 人：可以躲开"
+    },
+    {
+      "start": 32.0,
+      "end": 44.0,
+      "text": "5 条边中，必有 3 条同色"
+    },
+    {
+      "start": 44.0,
+      "end": 56.0,
+      "text": "有红边，或全蓝：两种情形"
+    },
+    {
+      "start": 56.0,
+      "end": 70.0,
+      "text": "12 / 1024 → 0 / 32768"
+    },
+    {
+      "start": 70.0,
+      "end": 80.0,
+      "text": "数学小白导览 · 拉姆齐游戏"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "episode": "convergents",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.086,
+      "end": 6.336
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.902,
+      "end": 16.152
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 10.556,
+      "end": 27.806
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 11.126,
+      "end": 40.376
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 7.032,
+      "end": 48.282
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 11.988,
+      "end": 65.238
+    },
+    {
+      "scene": 7,
+      "start": 67.25,
+      "duration": 12.18,
+      "end": 79.43
+    }
+  ],
+  "pre_normalize_peak": 0.730177,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-20.67",
+      "input_tp": "-2.71",
+      "input_lra": "8.80",
+      "input_thresh": "-32.41",
+      "output_i": "-17.16",
+      "output_tp": "-2.00",
+      "output_lra": "6.90",
+      "output_thresh": "-28.63",
+      "normalization_type": "dynamic",
+      "target_offset": "1.16"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000021ce3048700] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-01\\video\\lab-series\\episodes\\convergents\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-01\\video\\lab-series\\episodes\\convergents\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=     768KiB time=00:00:04.19 bitrate=1498.1kbits/s speed=8.12x elapsed=0:00:00.51    \nsize=    1792KiB time=00:00:10.19 bitrate=1439.3kbits/s speed=9.88x elapsed=0:00:01.03    \nsize=    2816KiB time=00:00:16.39 bitrate=1406.7kbits/s speed=10.6x elapsed=0:00:01.54    \nsize=    4096KiB time=00:00:22.09 bitrate=1518.3kbits/s speed=10.7x elapsed=0:00:02.07    \nsize=    4608KiB time=00:00:25.09 bitrate=1504.0kbits/s speed=9.64x elapsed=0:00:02.60    \nsize=    4864KiB time=00:00:26.69 bitrate=1492.4kbits/s speed=8.54x elapsed=0:00:03.12    \nsize=    5120KiB time=00:00:27.49 bitrate=1525.2kbits/s speed=7.18x elapsed=0:00:03.83    \nsize=    5120KiB time=00:00:27.59 bitrate=1519.7kbits/s speed=5.86x elapsed=0:00:04.71    \nsize=    5120KiB time=00:00:27.89 bitrate=1503.4kbits/s speed=5.15x elapsed=0:00:05.41    \nsize=    5120KiB time=00:00:28.19 bitrate=1487.4kbits/s speed=4.63x elapsed=0:00:06.09    \nsize=    5120KiB time=00:00:28.59 bitrate=1466.6kbits/s speed=4.32x elapsed=0:00:06.62    \nsize=    5376KiB time=00:00:28.89 bitrate=1523.9kbits/s speed=4.05x elapsed=0:00:07.12    \nsize=    5376KiB time=00:00:29.59 bitrate=1487.9kbits/s speed=3.87x elapsed=0:00:07.64    \nsize=    5632KiB time=00:00:30.19 bitrate=1527.7kbits/s speed= 3.7x elapsed=0:00:08.16    \nsize=    5632KiB time=00:00:30.49 bitrate=1512.7kbits/s speed=3.51x elapsed=0:00:08.68    \nsize=    5632KiB time=00:00:31.09 bitrate=1483.5kbits/s speed=3.38x elapsed=0:00:09.20    \nsize=    5888KiB time=00:00:31.69 bitrate=1521.6kbits/s speed=3.27x elapsed=0:00:09.70    \nsize=    5888KiB time=00:00:32.49 bitrate=1484.2kbits/s speed=3.18x elapsed=0:00:10.22    \nsize=    6400KiB time=00:00:34.29 bitrate=1528.6kbits/s speed=3.19x elapsed=0:00:10.74    \nsize=    6656KiB time=00:00:35.99 bitrate=1514.6kbits/s speed= 3.2x elapsed=0:00:11.26    \nsize=    6912KiB time=00:00:37.09 bitrate=1526.2kbits/s speed=3.15x elapsed=0:00:11.77    \nsize=    7424KiB time=00:00:39.89 bitrate=1524.3kbits/s speed=3.25x elapsed=0:00:12.28    \nsize=    7936KiB time=00:00:42.89 bitrate=1515.4kbits/s speed=3.35x elapsed=0:00:12.80    \nsize=    8960KiB time=00:00:48.29 bitrate=1519.7kbits/s speed=3.63x elapsed=0:00:13.31    \nsize=    9728KiB time=00:00:51.99 bitrate=1532.5kbits/s speed=3.76x elapsed=0:00:13.83    \nsize=   10240KiB time=00:00:55.79 bitrate=1503.3kbits/s speed=3.89x elapsed=0:00:14.34    \nsize=   10496KiB time=00:00:57.09 bitrate=1505.8kbits/s speed=3.84x elapsed=0:00:14.86    \nsize=   10752KiB time=00:00:57.89 bitrate=1521.3kbits/s speed=3.77x elapsed=0:00:15.37    \nsize=   10752KiB time=00:00:58.29 bitrate=1510.8kbits/s speed=3.67x elapsed=0:00:15.89    \nsize=   10752KiB time=00:00:58.59 bitrate=1503.1kbits/s speed=3.57x elapsed=0:00:16.41    \nsize=   11008KiB time=00:00:58.89 bitrate=1531.0kbits/s speed=3.48x elapsed=0:00:16.94    \nsize=   11008KiB time=00:00:58.99 bitrate=1528.4kbits/s speed=3.38x elapsed=0:00:17.45    \nsize=   11008KiB time=00:00:59.19 bitrate=1523.3kbits/s speed=3.29x elapsed=0:00:17.97    \nsize=   11008KiB time=00:00:59.49 bitrate=1515.6kbits/s speed=3.22x elapsed=0:00:18.49    \nsize=   11008KiB time=00:00:59.89 bitrate=1505.5kbits/s speed=3.15x elapsed=0:00:19.00    \nsize=   11264KiB time=00:01:00.29 bitrate=1530.3kbits/s speed=3.09x elapsed=0:00:19.52    \nsize=   11264KiB time=00:01:00.69 bitrate=1520.2kbits/s speed=3.03x elapsed=0:00:20.04    \nsize=   11264KiB time=00:01:00.69 bitrate=1520.2kbits/s speed=2.95x elapsed=0:00:20.56    \nsize=   11264KiB time=00:01:01.09 bitrate=1510.2kbits/s speed= 2.9x elapsed=0:00:21.08    \nsize=   11520KiB time=00:01:01.79 bitrate=1527.1kbits/s speed=2.86x elapsed=0:00:21.60    \nsize=   11520KiB time=00:01:02.19 bitrate=1517.2kbits/s speed=2.81x elapsed=0:00:22.11    \nsize=   11776KiB time=00:01:03.89 bitrate=1509.7kbits/s speed=2.82x elapsed=0:00:22.63    \nsize=   12032KiB time=00:01:05.49 bitrate=1504.8kbits/s speed=2.83x elapsed=0:00:23.15    \nsize=   12544KiB time=00:01:07.69 bitrate=1517.9kbits/s speed=2.86x elapsed=0:00:23.66    \nsize=   13312KiB time=00:01:11.09 bitrate=1533.8kbits/s speed=2.94x elapsed=0:00:24.18    \nsize=   14080KiB time=00:01:16.09 bitrate=1515.7kbits/s speed=3.08x elapsed=0:00:24.69    \nsize=   14592KiB time=00:01:19.09 bitrate=1511.2kbits/s speed=3.14x elapsed=0:00:25.21    \n[Parsed_loudnorm_0 @ 0000021ce3009300] \nInput Integrated:    -20.7 LUFS\nInput True Peak:      -2.7 dBTP\nInput LRA:             8.8 LU\nInput Threshold:     -32.4 LUFS\n\nOutput Integrated:   -16.6 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            6.1 LU\nOutput Threshold:    -28.0 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.6 LU\n[out#0/wav @ 0000021ce1092cc0] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=3.24x elapsed=0:00:25.29    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-01\\video\\lab-series\\episodes\\convergents\\dist\\convergents.mp4"
+}

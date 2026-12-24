@@ -1,0 +1,64 @@
+{
+  "id": "egyptian",
+  "title": "埃及分数分解器",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 20261223,
+  "output_bytes": 3384828,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\cover.png",
+    "dist\\egyptian.mp4",
+    "dist\\egyptian.srt",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 4.804,
+      "end": 5.054
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.691,
+      "end": 15.941
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 11.038,
+      "end": 28.288
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 9.842,
+      "end": 39.092
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 10.344,
+      "end": 51.594
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 11.135,
+      "end": 64.385
+    },
+    {
+      "scene": 7,
+      "start": 67.25,
+      "duration": 13.572,
+      "end": 80.822
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "episode": "latticeenergy",
+  "title": "格点能量地图：谁是最放松的队形？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,079,217 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.1 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.7 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.9 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.7 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=3.50s, content_std=33.3, subtitle_pixels=6758, colors=437"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=12.00s, content_std=30.1, subtitle_pixels=7976, colors=303"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=22.50s, content_std=77.3, subtitle_pixels=7129, colors=709"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=33.50s, content_std=27.7, subtitle_pixels=7612, colors=283"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=44.50s, content_std=63.4, subtitle_pixels=9997, colors=384"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=55.50s, content_std=28.0, subtitle_pixels=7708, colors=409"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=66.50s, content_std=29.7, subtitle_pixels=7573, colors=463"
+    },
+    {
+      "name": "scene_08_frame",
+      "passed": true,
+      "detail": "t=77.00s, content_std=40.2, subtitle_pixels=8538, colors=455"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "8 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "4079217",
+      "bit_rate": "397972"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.1,
+    "max_volume_dbfs": -1.7,
+    "integrated_lufs": -16.9,
+    "true_peak_dbfs": -1.7
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 3.5,
+      "content_std": 33.25,
+      "subtitle_pixels": 6758,
+      "sampled_colors": 437,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 12.0,
+      "content_std": 30.06,
+      "subtitle_pixels": 7976,
+      "sampled_colors": 303,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 22.5,
+      "content_std": 77.28,
+      "subtitle_pixels": 7129,
+      "sampled_colors": 709,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 33.5,
+      "content_std": 27.67,
+      "subtitle_pixels": 7612,
+      "sampled_colors": 283,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 44.5,
+      "content_std": 63.37,
+      "subtitle_pixels": 9997,
+      "sampled_colors": 384,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 55.5,
+      "content_std": 28.01,
+      "subtitle_pixels": 7708,
+      "sampled_colors": 409,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 66.5,
+      "content_std": 29.66,
+      "subtitle_pixels": 7573,
+      "sampled_colors": 463,
+      "file": "dist\\check-scene-07.png"
+    },
+    {
+      "scene": 8,
+      "timestamp": 77.0,
+      "content_std": 40.21,
+      "subtitle_pixels": 8538,
+      "sampled_colors": 455,
+      "file": "dist\\check-scene-08.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "同样的密度，哪种点阵最放松？"
+    },
+    {
+      "start": 7.0,
+      "end": 17.0,
+      "text": "面积固定为 1，用 τ=x+iy 描述格子的形状。"
+    },
+    {
+      "start": 17.0,
+      "end": 28.0,
+      "text": "高斯势的热图：谷底落在三角格。"
+    },
+    {
+      "start": 28.0,
+      "end": 39.0,
+      "text": "三角格有六个最近邻，正方格只有四个。"
+    },
+    {
+      "start": 39.0,
+      "end": 50.0,
+      "text": "幂函数势越只看近邻，三角格的优势越明显。"
+    },
+    {
+      "start": 50.0,
+      "end": 61.0,
+      "text": "窄井 r₀=1：正方格的四个邻居踩在井底。"
+    },
+    {
+      "start": 61.0,
+      "end": 72.0,
+      "text": "窄井 r₀≈1.0746：三角格六个邻居一起踩中。"
+    },
+    {
+      "start": 72.0,
+      "end": 82.0,
+      "text": "数学小白导览 · 互动实验：格点能量地图"
+    }
+  ]
+}

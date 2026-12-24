@@ -1,0 +1,270 @@
+{
+  "episode": "randomwalk",
+  "title": "随机游走：乱走，为什么只走远 √n？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,172,372 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.7 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.4 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.7 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.4 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=4.00s, content_std=30.6, subtitle_pixels=5543, colors=326"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=13.50s, content_std=25.7, subtitle_pixels=5720, colors=294"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=25.50s, content_std=32.6, subtitle_pixels=7490, colors=733"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=38.50s, content_std=25.6, subtitle_pixels=5528, colors=295"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=52.00s, content_std=30.5, subtitle_pixels=5941, colors=402"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=65.00s, content_std=34.7, subtitle_pixels=9238, colors=794"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=27.5, subtitle_pixels=7121, colors=318"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "4172372",
+      "bit_rate": "407060"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.7,
+    "max_volume_dbfs": -1.4,
+    "integrated_lufs": -16.7,
+    "true_peak_dbfs": -1.4
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 4.0,
+      "content_std": 30.63,
+      "subtitle_pixels": 5543,
+      "sampled_colors": 326,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 13.5,
+      "content_std": 25.69,
+      "subtitle_pixels": 5720,
+      "sampled_colors": 294,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 25.5,
+      "content_std": 32.63,
+      "subtitle_pixels": 7490,
+      "sampled_colors": 733,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 38.5,
+      "content_std": 25.65,
+      "subtitle_pixels": 5528,
+      "sampled_colors": 295,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 52.0,
+      "content_std": 30.52,
+      "subtitle_pixels": 5941,
+      "sampled_colors": 402,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 65.0,
+      "content_std": 34.73,
+      "subtitle_pixels": 9238,
+      "sampled_colors": 794,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.5,
+      "content_std": 27.53,
+      "subtitle_pixels": 7121,
+      "sampled_colors": 318,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 8.0,
+      "text": "随机游走：乱走，也能预测？"
+    },
+    {
+      "start": 8.0,
+      "end": 19.0,
+      "text": "每步等概率走一格，E[|S_n|²]=n。"
+    },
+    {
+      "start": 19.0,
+      "end": 32.0,
+      "text": "单条路径会波动，整体呈现 √n 尺度。"
+    },
+    {
+      "start": 32.0,
+      "end": 45.0,
+      "text": "双对数图上的斜率约为 1/2。"
+    },
+    {
+      "start": 45.0,
+      "end": 59.0,
+      "text": "自回避行走通常伸得更远。"
+    },
+    {
+      "start": 59.0,
+      "end": 71.0,
+      "text": "有限步数能比较快慢，不能证明速度为零。"
+    },
+    {
+      "start": 71.0,
+      "end": 82.0,
+      "text": "数学小白导览 · 互动实验：随机游走"
+    }
+  ]
+}

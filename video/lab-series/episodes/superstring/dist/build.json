@@ -1,0 +1,72 @@
+{
+  "id": "superstring",
+  "title": "最短公共超串",
+  "duration": 80.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 128,
+  "output_bytes": 3910268,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\build.json",
+    "dist\\check-scene-01.png",
+    "dist\\check-scene-02.png",
+    "dist\\check-scene-03.png",
+    "dist\\check-scene-04.png",
+    "dist\\check-scene-05.png",
+    "dist\\check-scene-06.png",
+    "dist\\check-scene-07.png",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4",
+    "dist\\superstring.mp4",
+    "dist\\superstring.srt"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.552,
+      "end": 6.802
+    },
+    {
+      "scene": 2,
+      "start": 10.25,
+      "duration": 5.643,
+      "end": 15.893
+    },
+    {
+      "scene": 3,
+      "start": 21.25,
+      "duration": 6.883,
+      "end": 28.133
+    },
+    {
+      "scene": 4,
+      "start": 34.25,
+      "duration": 6.823,
+      "end": 41.073
+    },
+    {
+      "scene": 5,
+      "start": 47.25,
+      "duration": 8.531,
+      "end": 55.781
+    },
+    {
+      "scene": 6,
+      "start": 61.25,
+      "duration": 7.349,
+      "end": 68.599
+    },
+    {
+      "scene": 7,
+      "start": 73.25,
+      "duration": 5.256,
+      "end": 78.506
+    }
+  ]
+}

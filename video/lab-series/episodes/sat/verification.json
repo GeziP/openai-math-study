@@ -1,0 +1,270 @@
+{
+  "episode": "sat",
+  "title": "随机 3-SAT",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,349,521 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.7 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-17.2 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=5.00s, content_std=45.6, subtitle_pixels=4167, colors=1051"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=15.50s, content_std=38.6, subtitle_pixels=2647, colors=771"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=27.50s, content_std=37.4, subtitle_pixels=5438, colors=441"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=40.50s, content_std=44.5, subtitle_pixels=7027, colors=1265"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=54.00s, content_std=34.5, subtitle_pixels=5786, colors=699"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=67.00s, content_std=37.3, subtitle_pixels=4545, colors=745"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=43.9, subtitle_pixels=8746, colors=859"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "4349521",
+      "bit_rate": "434952"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.7,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -17.2,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 5.0,
+      "content_std": 45.55,
+      "subtitle_pixels": 4167,
+      "sampled_colors": 1051,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 15.5,
+      "content_std": 38.57,
+      "subtitle_pixels": 2647,
+      "sampled_colors": 771,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 27.5,
+      "content_std": 37.35,
+      "subtitle_pixels": 5438,
+      "sampled_colors": 441,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 40.5,
+      "content_std": 44.46,
+      "subtitle_pixels": 7027,
+      "sampled_colors": 1265,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 54.0,
+      "content_std": 34.51,
+      "subtitle_pixels": 5786,
+      "sampled_colors": 699,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 67.0,
+      "content_std": 37.32,
+      "subtitle_pixels": 4545,
+      "sampled_colors": 745,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.5,
+      "content_std": 43.94,
+      "subtitle_pixels": 8746,
+      "sampled_colors": 859,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "n 个开关，m 条三变量子句。"
+    },
+    {
+      "start": 10.0,
+      "end": 21.0,
+      "text": "α = m/n；(x3 ∨ ~x7 ∨ x12)。"
+    },
+    {
+      "start": 21.0,
+      "end": 34.0,
+      "text": "猜测 → 单元传播 → 冲突 → 回溯。"
+    },
+    {
+      "start": 34.0,
+      "end": 47.0,
+      "text": "有解：全部子句变绿；无解：红三角仍在。"
+    },
+    {
+      "start": 47.0,
+      "end": 61.0,
+      "text": "α ≈ 4.267；有限样本的阈值现象。"
+    },
+    {
+      "start": 61.0,
+      "end": 73.0,
+      "text": "易 → 难 → 易；峰在过渡带。"
+    },
+    {
+      "start": 73.0,
+      "end": 80.0,
+      "text": "实验演示不代替证明；打开随机 3-SAT 互动实验。"
+    }
+  ]
+}

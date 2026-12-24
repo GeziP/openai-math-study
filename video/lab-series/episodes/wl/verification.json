@@ -1,0 +1,270 @@
+{
+  "episode": "wl",
+  "title": "颜色细化：Weisfeiler–Leman",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,364,632 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.6 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.7 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=5.00s, content_std=38.9, subtitle_pixels=5755, colors=591"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=15.50s, content_std=41.7, subtitle_pixels=8332, colors=917"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=27.50s, content_std=47.4, subtitle_pixels=4368, colors=763"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=40.50s, content_std=37.2, subtitle_pixels=6995, colors=845"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=54.00s, content_std=44.7, subtitle_pixels=4797, colors=825"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=67.00s, content_std=43.4, subtitle_pixels=4518, colors=831"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=45.7, subtitle_pixels=8890, colors=987"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "4364632",
+      "bit_rate": "436463"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.6,
+    "max_volume_dbfs": -1.8,
+    "integrated_lufs": -16.7,
+    "true_peak_dbfs": -1.8
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 5.0,
+      "content_std": 38.91,
+      "subtitle_pixels": 5755,
+      "sampled_colors": 591,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 15.5,
+      "content_std": 41.72,
+      "subtitle_pixels": 8332,
+      "sampled_colors": 917,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 27.5,
+      "content_std": 47.39,
+      "subtitle_pixels": 4368,
+      "sampled_colors": 763,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 40.5,
+      "content_std": 37.17,
+      "subtitle_pixels": 6995,
+      "sampled_colors": 845,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 54.0,
+      "content_std": 44.74,
+      "subtitle_pixels": 4797,
+      "sampled_colors": 825,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 67.0,
+      "content_std": 43.35,
+      "subtitle_pixels": 4518,
+      "sampled_colors": 831,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.5,
+      "content_std": 45.66,
+      "subtitle_pixels": 8890,
+      "sampled_colors": 987,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "同一张图，还是两张不同的图？"
+    },
+    {
+      "start": 10.0,
+      "end": 21.0,
+      "text": "新签名 =（自己的颜色，邻居颜色的多重集）。"
+    },
+    {
+      "start": 21.0,
+      "end": 34.0,
+      "text": "第 1 轮相同；第 2 轮不同。"
+    },
+    {
+      "start": 34.0,
+      "end": 47.0,
+      "text": "统计不同可证伪；相同不能证明同构。"
+    },
+    {
+      "start": 47.0,
+      "end": 61.0,
+      "text": "每轮检查 n^3 个三元组 (i, j, w)。"
+    },
+    {
+      "start": 61.0,
+      "end": 73.0,
+      "text": "二维也分不开，不代表同构。"
+    },
+    {
+      "start": 73.0,
+      "end": 80.0,
+      "text": "实验演示不代替证明；打开颜色细化互动实验。"
+    }
+  ]
+}

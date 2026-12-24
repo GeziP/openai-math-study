@@ -1,0 +1,11 @@
+dist/silent.mp4
+dist/*.trim.mp4
+dist/*-trim.mp4
+dist/mix.wav
+dist/mix-normalized.wav
+dist/voice-48k/
+dist/check-*.png
+dist/frame-*.png
+dist/preview-*.png
+dist/*montage.png
+__pycache__/

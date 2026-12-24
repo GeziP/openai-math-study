@@ -1,0 +1,72 @@
+{
+  "episode": "littlewood",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.666,
+      "end": 5.916
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 9.325,
+      "end": 16.575
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 9.275,
+      "end": 26.525
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 9.375,
+      "end": 38.625
+    },
+    {
+      "scene": 5,
+      "start": 40.25,
+      "duration": 9.508,
+      "end": 49.758
+    },
+    {
+      "scene": 6,
+      "start": 51.25,
+      "duration": 9.114,
+      "end": 60.364
+    },
+    {
+      "scene": 7,
+      "start": 62.25,
+      "duration": 9.097,
+      "end": 71.347
+    },
+    {
+      "scene": 8,
+      "start": 73.25,
+      "duration": 7.07,
+      "end": 80.32
+    }
+  ],
+  "pre_normalize_peak": 0.726183,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-20.99",
+      "input_tp": "-2.77",
+      "input_lra": "7.80",
+      "input_thresh": "-32.67",
+      "output_i": "-17.19",
+      "output_tp": "-2.00",
+      "output_lra": "6.50",
+      "output_thresh": "-28.38",
+      "normalization_type": "dynamic",
+      "target_offset": "1.19"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 000002b5707ced00] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\littlewood\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\littlewood\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=     768KiB time=00:00:04.19 bitrate=1498.1kbits/s speed=8.04x elapsed=0:00:00.52    \nsize=    2816KiB time=00:00:15.59 bitrate=1478.8kbits/s speed=15.1x elapsed=0:00:01.03    \nsize=    5376KiB time=00:00:29.39 bitrate=1498.0kbits/s speed=18.9x elapsed=0:00:01.55    \nsize=    7936KiB time=00:00:43.59 bitrate=1491.1kbits/s speed=21.1x elapsed=0:00:02.06    \nsize=   10240KiB time=00:00:55.79 bitrate=1503.3kbits/s speed=21.5x elapsed=0:00:02.59    \nsize=   12288KiB time=00:01:06.39 bitrate=1516.0kbits/s speed=21.3x elapsed=0:00:03.11    \nsize=   14592KiB time=00:01:18.59 bitrate=1520.8kbits/s speed=21.6x elapsed=0:00:03.63    \n[Parsed_loudnorm_0 @ 000002b57079aec0] \nInput Integrated:    -21.0 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:             7.8 LU\nInput Threshold:     -32.7 LUFS\n\nOutput Integrated:   -16.6 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            5.8 LU\nOutput Threshold:    -27.7 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.6 LU\n[out#0/wav @ 000002b5701003c0] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=21.7x elapsed=0:00:03.78    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\littlewood\\dist\\littlewood.mp4"
+}

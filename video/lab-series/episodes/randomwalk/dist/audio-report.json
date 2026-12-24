@@ -1,0 +1,66 @@
+{
+  "episode": "randomwalk",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.612,
+      "end": 6.862
+    },
+    {
+      "scene": 2,
+      "start": 8.25,
+      "duration": 9.236,
+      "end": 17.486
+    },
+    {
+      "scene": 3,
+      "start": 19.25,
+      "duration": 11.089,
+      "end": 30.339
+    },
+    {
+      "scene": 4,
+      "start": 32.25,
+      "duration": 10.879,
+      "end": 43.129
+    },
+    {
+      "scene": 5,
+      "start": 45.25,
+      "duration": 12.082,
+      "end": 57.332
+    },
+    {
+      "scene": 6,
+      "start": 59.25,
+      "duration": 11.113,
+      "end": 70.363
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 7.841,
+      "end": 79.091
+    }
+  ],
+  "pre_normalize_peak": 0.730783,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.76",
+      "input_tp": "-2.72",
+      "input_lra": "9.60",
+      "input_thresh": "-33.37",
+      "output_i": "-17.56",
+      "output_tp": "-2.00",
+      "output_lra": "6.90",
+      "output_thresh": "-28.68",
+      "normalization_type": "dynamic",
+      "target_offset": "1.56"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000020392484a00] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-06\\video\\lab-series\\episodes\\randomwalk\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-06\\video\\lab-series\\episodes\\randomwalk\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    2560KiB time=00:00:13.99 bitrate=1498.0kbits/s speed=27.2x elapsed=0:00:00.51    \nsize=    5376KiB time=00:00:29.89 bitrate=1472.9kbits/s speed=28.8x elapsed=0:00:01.03    \nsize=    8448KiB time=00:00:46.39 bitrate=1491.5kbits/s speed=29.7x elapsed=0:00:01.56    \nsize=   11776KiB time=00:01:04.09 bitrate=1505.0kbits/s speed=30.8x elapsed=0:00:02.07    \n[Parsed_loudnorm_0 @ 000002039447c000] \nInput Integrated:    -21.8 LUFS\nInput True Peak:      -2.7 dBTP\nInput LRA:             9.6 LU\nInput Threshold:     -33.4 LUFS\n\nOutput Integrated:   -16.7 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            6.1 LU\nOutput Threshold:    -27.8 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.7 LU\n[out#0/wav @ 0000020392400e40] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=31.9x elapsed=0:00:02.56    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-06\\video\\lab-series\\episodes\\randomwalk\\dist\\randomwalk.mp4"
+}

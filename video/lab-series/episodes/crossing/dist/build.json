@@ -1,0 +1,80 @@
+{
+  "id": "crossing",
+  "title": "交叉数游戏：把图画得尽量少交叉",
+  "duration": 84.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 20261223,
+  "output_bytes": 5159355,
+  "files": [
+    "audio-report.json",
+    "build.json",
+    "check-scene-01.png",
+    "check-scene-02.png",
+    "check-scene-03.png",
+    "check-scene-04.png",
+    "check-scene-05.png",
+    "check-scene-06.png",
+    "check-scene-07.png",
+    "check-scene-08.png",
+    "cover.png",
+    "crossing.mp4",
+    "crossing.srt",
+    "mix-normalized.wav",
+    "mix.wav",
+    "silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 3.893,
+      "end": 4.143
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 6.039,
+      "end": 13.289
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 8.888,
+      "end": 26.138
+    },
+    {
+      "scene": 4,
+      "start": 28.25,
+      "duration": 9.814,
+      "end": 38.064
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 7.149,
+      "end": 46.399
+    },
+    {
+      "scene": 6,
+      "start": 50.25,
+      "duration": 9.263,
+      "end": 59.513
+    },
+    {
+      "scene": 7,
+      "start": 61.25,
+      "duration": 10.318,
+      "end": 71.568
+    },
+    {
+      "scene": 8,
+      "start": 72.25,
+      "duration": 10.66,
+      "end": 82.91
+    }
+  ],
+  "audio_trim_db": -0.6
+}

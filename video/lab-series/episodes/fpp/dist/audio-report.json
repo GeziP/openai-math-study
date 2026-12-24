@@ -1,0 +1,72 @@
+{
+  "episode": "fpp",
+  "seed": 6108,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.877,
+      "end": 6.127
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.992,
+      "end": 16.242
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 9.872,
+      "end": 27.122
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 9.267,
+      "end": 38.517
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 7.714,
+      "end": 48.964
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 9.303,
+      "end": 62.553
+    },
+    {
+      "scene": 7,
+      "start": 65.25,
+      "duration": 9.257,
+      "end": 74.507
+    },
+    {
+      "scene": 8,
+      "start": 76.25,
+      "duration": 4.615,
+      "end": 80.865
+    }
+  ],
+  "pre_normalize_peak": 0.726596,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.35",
+      "input_tp": "-2.76",
+      "input_lra": "9.40",
+      "input_thresh": "-33.08",
+      "output_i": "-17.83",
+      "output_tp": "-2.00",
+      "output_lra": "7.10",
+      "output_thresh": "-28.96",
+      "normalization_type": "dynamic",
+      "target_offset": "1.83"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000022c72307540] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-08\\video\\lab-series\\episodes\\fpp\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-08\\video\\lab-series\\episodes\\fpp\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    3584KiB time=00:00:19.89 bitrate=1475.4kbits/s speed=39.4x elapsed=0:00:00.50    \nsize=    7680KiB time=00:00:42.29 bitrate=1487.4kbits/s speed=41.4x elapsed=0:00:01.02    \nsize=   12032KiB time=00:01:04.59 bitrate=1525.8kbits/s speed=  42x elapsed=0:00:01.53    \n[Parsed_loudnorm_0 @ 0000022c7232b1c0] \nInput Integrated:    -21.3 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:             9.4 LU\nInput Threshold:     -33.1 LUFS\n\nOutput Integrated:   -16.8 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            6.5 LU\nOutput Threshold:    -27.8 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.8 LU\n[out#0/wav @ 0000022c72282680] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=41.9x elapsed=0:00:01.95    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-08\\video\\lab-series\\episodes\\fpp\\dist\\fpp.mp4"
+}

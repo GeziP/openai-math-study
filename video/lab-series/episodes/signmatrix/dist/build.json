@@ -1,0 +1,79 @@
+{
+  "id": "signmatrix",
+  "title": "±1 矩阵什么时候奇异？",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 23908,
+  "output_bytes": 4091012,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\build.json",
+    "dist\\check-scene-01.png",
+    "dist\\check-scene-02.png",
+    "dist\\check-scene-03.png",
+    "dist\\check-scene-04.png",
+    "dist\\check-scene-05.png",
+    "dist\\check-scene-06.png",
+    "dist\\check-scene-07.png",
+    "dist\\check-scene-08.png",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\signmatrix.mp4",
+    "dist\\signmatrix.srt",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.931,
+      "end": 6.181
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.304,
+      "end": 15.554
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 9.99,
+      "end": 27.24
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 10.726,
+      "end": 39.976
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 9.399,
+      "end": 50.649
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 9.356,
+      "end": 62.606
+    },
+    {
+      "scene": 7,
+      "start": 65.25,
+      "duration": 8.606,
+      "end": 73.856
+    },
+    {
+      "scene": 8,
+      "start": 76.25,
+      "duration": 4.921,
+      "end": 81.171
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "episode": "subsetsum",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 7.595,
+      "end": 7.845
+    },
+    {
+      "scene": 2,
+      "start": 9.25,
+      "duration": 6.196,
+      "end": 15.446
+    },
+    {
+      "scene": 3,
+      "start": 19.25,
+      "duration": 9.729,
+      "end": 28.979
+    },
+    {
+      "scene": 4,
+      "start": 31.25,
+      "duration": 10.808,
+      "end": 42.058
+    },
+    {
+      "scene": 5,
+      "start": 44.25,
+      "duration": 10.52,
+      "end": 54.77
+    },
+    {
+      "scene": 6,
+      "start": 57.25,
+      "duration": 7.552,
+      "end": 64.802
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 9.115,
+      "end": 80.365
+    }
+  ],
+  "pre_normalize_peak": 0.726841,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.36",
+      "input_tp": "-2.76",
+      "input_lra": "13.50",
+      "input_thresh": "-33.57",
+      "output_i": "-17.78",
+      "output_tp": "-2.00",
+      "output_lra": "9.40",
+      "output_thresh": "-29.03",
+      "normalization_type": "dynamic",
+      "target_offset": "1.78"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 000001cdee2d0f40] Guessed Channel Layout: stereo\nInput #0, wav, from 'D:\\openai-math-study\\video\\lab-series\\episodes\\subsetsum\\dist\\mix.wav':\n  Duration: 00:01:24.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'D:\\openai-math-study\\video\\lab-series\\episodes\\subsetsum\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    2304KiB time=00:00:13.09 bitrate=1440.8kbits/s speed=25.8x elapsed=0:00:00.50    \nsize=    6144KiB time=00:00:33.09 bitrate=1520.6kbits/s speed=  32x elapsed=0:00:01.03    \nsize=    9984KiB time=00:00:53.89 bitrate=1517.4kbits/s speed=34.9x elapsed=0:00:01.54    \nsize=   13824KiB time=00:01:14.99 bitrate=1510.0kbits/s speed=36.3x elapsed=0:00:02.06    \n[Parsed_loudnorm_0 @ 000001cdee818200] \nInput Integrated:    -21.4 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:            13.5 LU\nInput Threshold:     -33.6 LUFS\n\nOutput Integrated:   -16.8 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            8.6 LU\nOutput Threshold:    -27.9 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.8 LU\n[out#0/wav @ 000001cdee254180] video:0KiB audio:15750KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000484%\nsize=   15750KiB time=00:01:24.00 bitrate=1536.0kbits/s speed=37.1x elapsed=0:00:02.26    \n"
+  },
+  "output": "D:\\openai-math-study\\video\\lab-series\\episodes\\subsetsum\\dist\\subsetsum.mp4"
+}

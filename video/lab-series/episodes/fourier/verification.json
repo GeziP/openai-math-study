@@ -1,0 +1,288 @@
+{
+  "episode": "fourier",
+  "title": "傅里叶合成器：平滑的波怎样拼出跳变？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,424,760 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.8 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.7 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.7 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.7 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=3.50s, content_std=36.2, subtitle_pixels=6998, colors=544"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=12.00s, content_std=32.4, subtitle_pixels=7497, colors=539"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=23.00s, content_std=31.2, subtitle_pixels=9882, colors=492"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=35.00s, content_std=32.7, subtitle_pixels=7752, colors=588"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=46.50s, content_std=35.2, subtitle_pixels=9778, colors=519"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=57.50s, content_std=29.7, subtitle_pixels=5824, colors=538"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=68.00s, content_std=32.7, subtitle_pixels=7331, colors=384"
+    },
+    {
+      "name": "scene_08_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=37.3, subtitle_pixels=8181, colors=454"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "8 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "4424760",
+      "bit_rate": "442476"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.8,
+    "max_volume_dbfs": -1.7,
+    "integrated_lufs": -16.7,
+    "true_peak_dbfs": -1.7
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 3.5,
+      "content_std": 36.24,
+      "subtitle_pixels": 6998,
+      "sampled_colors": 544,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 12.0,
+      "content_std": 32.41,
+      "subtitle_pixels": 7497,
+      "sampled_colors": 539,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 23.0,
+      "content_std": 31.23,
+      "subtitle_pixels": 9882,
+      "sampled_colors": 492,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 35.0,
+      "content_std": 32.69,
+      "subtitle_pixels": 7752,
+      "sampled_colors": 588,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 46.5,
+      "content_std": 35.17,
+      "subtitle_pixels": 9778,
+      "sampled_colors": 519,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 57.5,
+      "content_std": 29.73,
+      "subtitle_pixels": 5824,
+      "sampled_colors": 538,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 68.0,
+      "content_std": 32.68,
+      "subtitle_pixels": 7331,
+      "sampled_colors": 384,
+      "file": "dist\\check-scene-07.png"
+    },
+    {
+      "scene": 8,
+      "timestamp": 76.5,
+      "content_std": 37.3,
+      "subtitle_pixels": 8181,
+      "sampled_colors": 454,
+      "file": "dist\\check-scene-08.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "平滑的波，怎样拼出突然的跳变？"
+    },
+    {
+      "start": 7.0,
+      "end": 17.0,
+      "text": "方波的配方：奇数次谐波，系数 4/(πk)。"
+    },
+    {
+      "start": 17.0,
+      "end": 29.0,
+      "text": "项数增加，彩线贴近灰线，却总在跳变旁冲过头。"
+    },
+    {
+      "start": 29.0,
+      "end": 41.0,
+      "text": "次数越大，冲出头越窄，但高度不消失。"
+    },
+    {
+      "start": 41.0,
+      "end": 52.0,
+      "text": "Fejér 平均给高频降权，消除冲过头，也模糊边缘。"
+    },
+    {
+      "start": 52.0,
+      "end": 63.0,
+      "text": "平滑截断：δ 越大，冲过头越小。"
+    },
+    {
+      "start": 63.0,
+      "end": 73.0,
+      "text": "跳变右侧趋向 1；跳变点本身总是 0。"
+    },
+    {
+      "start": 73.0,
+      "end": 80.0,
+      "text": "数学小白导览 · 互动实验：傅里叶合成器"
+    }
+  ]
+}

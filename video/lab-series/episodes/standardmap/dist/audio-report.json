@@ -1,0 +1,66 @@
+{
+  "episode": "standardmap",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.367,
+      "end": 6.617
+    },
+    {
+      "scene": 2,
+      "start": 8.25,
+      "duration": 10.097,
+      "end": 18.347
+    },
+    {
+      "scene": 3,
+      "start": 19.25,
+      "duration": 10.48,
+      "end": 29.73
+    },
+    {
+      "scene": 4,
+      "start": 31.25,
+      "duration": 11.529,
+      "end": 42.779
+    },
+    {
+      "scene": 5,
+      "start": 44.25,
+      "duration": 11.354,
+      "end": 55.604
+    },
+    {
+      "scene": 6,
+      "start": 57.25,
+      "duration": 11.324,
+      "end": 68.574
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 7.157,
+      "end": 78.407
+    }
+  ],
+  "pre_normalize_peak": 0.730657,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.29",
+      "input_tp": "-2.73",
+      "input_lra": "8.80",
+      "input_thresh": "-32.93",
+      "output_i": "-17.57",
+      "output_tp": "-2.00",
+      "output_lra": "6.40",
+      "output_thresh": "-28.76",
+      "normalization_type": "dynamic",
+      "target_offset": "1.57"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 000002465ccced00] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-06\\video\\lab-series\\episodes\\standardmap\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-06\\video\\lab-series\\episodes\\standardmap\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    3840KiB time=00:00:21.39 bitrate=1470.0kbits/s speed=42.1x elapsed=0:00:00.50    \nsize=    6912KiB time=00:00:36.99 bitrate=1530.4kbits/s speed=36.1x elapsed=0:00:01.02    \nsize=    7936KiB time=00:00:43.69 bitrate=1487.7kbits/s speed=28.4x elapsed=0:00:01.54    \nsize=    8704KiB time=00:00:47.79 bitrate=1491.7kbits/s speed=23.2x elapsed=0:00:02.06    \nsize=    9984KiB time=00:00:54.59 bitrate=1498.0kbits/s speed=21.2x elapsed=0:00:02.57    \nsize=   11776KiB time=00:01:02.99 bitrate=1531.3kbits/s speed=20.4x elapsed=0:00:03.08    \nsize=   13056KiB time=00:01:10.49 bitrate=1517.1kbits/s speed=19.5x elapsed=0:00:03.61    \n[Parsed_loudnorm_0 @ 000002465cc9c3c0] \nInput Integrated:    -21.3 LUFS\nInput True Peak:      -2.7 dBTP\nInput LRA:             8.8 LU\nInput Threshold:     -32.9 LUFS\n\nOutput Integrated:   -16.8 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            5.7 LU\nOutput Threshold:    -27.8 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.8 LU\n[out#0/wav @ 000002465b0c0a40] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=19.9x elapsed=0:00:04.11    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-06\\video\\lab-series\\episodes\\standardmap\\dist\\standardmap.mp4"
+}

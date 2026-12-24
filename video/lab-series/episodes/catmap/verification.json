@@ -1,0 +1,270 @@
+{
+  "episode": "catmap",
+  "title": "猫映射：把图片搅匀，为什么还能找回来？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "5,815,702 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.9 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.7 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.8 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.7 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=4.00s, content_std=63.0, subtitle_pixels=3379, colors=2307"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=13.50s, content_std=40.7, subtitle_pixels=7115, colors=519"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=25.50s, content_std=63.2, subtitle_pixels=5903, colors=2506"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=38.50s, content_std=55.3, subtitle_pixels=6978, colors=1287"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=51.50s, content_std=67.4, subtitle_pixels=7126, colors=2532"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=64.50s, content_std=40.5, subtitle_pixels=5915, colors=803"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=58.2, subtitle_pixels=6786, colors=1842"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "5815702",
+      "bit_rate": "567385"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.9,
+    "max_volume_dbfs": -1.7,
+    "integrated_lufs": -16.8,
+    "true_peak_dbfs": -1.7
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 4.0,
+      "content_std": 63.05,
+      "subtitle_pixels": 3379,
+      "sampled_colors": 2307,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 13.5,
+      "content_std": 40.69,
+      "subtitle_pixels": 7115,
+      "sampled_colors": 519,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 25.5,
+      "content_std": 63.24,
+      "subtitle_pixels": 5903,
+      "sampled_colors": 2506,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 38.5,
+      "content_std": 55.31,
+      "subtitle_pixels": 6978,
+      "sampled_colors": 1287,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 51.5,
+      "content_std": 67.38,
+      "subtitle_pixels": 7126,
+      "sampled_colors": 2532,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 64.5,
+      "content_std": 40.46,
+      "subtitle_pixels": 5915,
+      "sampled_colors": 803,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.5,
+      "content_std": 58.2,
+      "subtitle_pixels": 6786,
+      "sampled_colors": 1842,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 8.0,
+      "text": "搅匀了，却没丢失。"
+    },
+    {
+      "start": 8.0,
+      "end": 19.0,
+      "text": "保面积，但沿特征方向拉伸与压缩。"
+    },
+    {
+      "start": 19.0,
+      "end": 32.0,
+      "text": "墨水被搅开，信息没有消失。"
+    },
+    {
+      "start": 32.0,
+      "end": 45.0,
+      "text": "重叠比例趋于各自比例的乘积。"
+    },
+    {
+      "start": 45.0,
+      "end": 58.0,
+      "text": "有限网格在 Π(N) 步后精确复原。"
+    },
+    {
+      "start": 58.0,
+      "end": 71.0,
+      "text": "连续混合不等于像素周期。"
+    },
+    {
+      "start": 71.0,
+      "end": 82.0,
+      "text": "数学小白导览 · 互动实验：猫映射"
+    }
+  ]
+}

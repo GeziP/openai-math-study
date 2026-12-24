@@ -1,0 +1,64 @@
+{
+  "id": "ising",
+  "title": "伊辛模型：温度怎样改变一块磁铁？",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 20261223,
+  "output_bytes": 4511597,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\cover.png",
+    "dist\\ising.mp4",
+    "dist\\ising.srt",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 7.303,
+      "end": 7.553
+    },
+    {
+      "scene": 2,
+      "start": 8.25,
+      "duration": 9.841,
+      "end": 18.091
+    },
+    {
+      "scene": 3,
+      "start": 19.25,
+      "duration": 11.033,
+      "end": 30.283
+    },
+    {
+      "scene": 4,
+      "start": 31.25,
+      "duration": 11.499,
+      "end": 42.749
+    },
+    {
+      "scene": 5,
+      "start": 45.25,
+      "duration": 11.661,
+      "end": 56.911
+    },
+    {
+      "scene": 6,
+      "start": 58.25,
+      "duration": 11.786,
+      "end": 70.036
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 7.22,
+      "end": 78.47
+    }
+  ]
+}

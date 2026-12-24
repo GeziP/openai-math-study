@@ -1,0 +1,288 @@
+{
+  "episode": "crossing",
+  "title": "交叉数游戏：把图画得尽量少交叉",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "84.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 84.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "5,159,355 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.7 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-17.4 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=3.50s, content_std=30.9, subtitle_pixels=3272, colors=428"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=12.00s, content_std=30.7, subtitle_pixels=2663, colors=284"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=22.50s, content_std=27.5, subtitle_pixels=1132, colors=376"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=33.50s, content_std=28.9, subtitle_pixels=1387, colors=394"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=44.50s, content_std=38.3, subtitle_pixels=3388, colors=325"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=55.50s, content_std=29.3, subtitle_pixels=1398, colors=332"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=66.50s, content_std=30.3, subtitle_pixels=3704, colors=396"
+    },
+    {
+      "name": "scene_08_frame",
+      "passed": true,
+      "detail": "t=78.00s, content_std=31.3, subtitle_pixels=7521, colors=342"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "8 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "84.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "84.000000"
+      }
+    ],
+    "format": {
+      "duration": "84.000000",
+      "size": "5159355",
+      "bit_rate": "491367"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.7,
+    "max_volume_dbfs": -1.8,
+    "integrated_lufs": -17.4,
+    "true_peak_dbfs": -1.8
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 3.5,
+      "content_std": 30.92,
+      "subtitle_pixels": 3272,
+      "sampled_colors": 428,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 12.0,
+      "content_std": 30.73,
+      "subtitle_pixels": 2663,
+      "sampled_colors": 284,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 22.5,
+      "content_std": 27.54,
+      "subtitle_pixels": 1132,
+      "sampled_colors": 376,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 33.5,
+      "content_std": 28.89,
+      "subtitle_pixels": 1387,
+      "sampled_colors": 394,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 44.5,
+      "content_std": 38.3,
+      "subtitle_pixels": 3388,
+      "sampled_colors": 325,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 55.5,
+      "content_std": 29.26,
+      "subtitle_pixels": 1398,
+      "sampled_colors": 332,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 66.5,
+      "content_std": 30.25,
+      "subtitle_pixels": 3704,
+      "sampled_colors": 396,
+      "file": "dist\\check-scene-07.png"
+    },
+    {
+      "scene": 8,
+      "timestamp": 78.0,
+      "content_std": 31.33,
+      "subtitle_pixels": 7521,
+      "sampled_colors": 342,
+      "file": "dist\\check-scene-08.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "K5：还能更少吗？"
+    },
+    {
+      "start": 7.0,
+      "end": 17.0,
+      "text": "cr(K5)=cr(K3,3)=1。"
+    },
+    {
+      "start": 17.0,
+      "end": 28.0,
+      "text": "K5：5 → 1。"
+    },
+    {
+      "start": 28.0,
+      "end": 39.0,
+      "text": "K6：15 → 3。"
+    },
+    {
+      "start": 39.0,
+      "end": 50.0,
+      "text": "圆周画法：C(n,4)。"
+    },
+    {
+      "start": 50.0,
+      "end": 61.0,
+      "text": "K3,3：9 → 1。"
+    },
+    {
+      "start": 61.0,
+      "end": 72.0,
+      "text": "K8：直线 19；弯边 18。"
+    },
+    {
+      "start": 72.0,
+      "end": 84.0,
+      "text": "数学小白导览 · 互动实验：交叉数游戏"
+    }
+  ]
+}

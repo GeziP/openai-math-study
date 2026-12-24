@@ -1,0 +1,72 @@
+{
+  "episode": "elliptic",
+  "seed": 82,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.819,
+      "end": 6.069
+    },
+    {
+      "scene": 2,
+      "start": 9.25,
+      "duration": 9.24,
+      "end": 18.49
+    },
+    {
+      "scene": 3,
+      "start": 21.25,
+      "duration": 8.269,
+      "end": 29.519
+    },
+    {
+      "scene": 4,
+      "start": 32.25,
+      "duration": 8.562,
+      "end": 40.812
+    },
+    {
+      "scene": 5,
+      "start": 43.25,
+      "duration": 8.437,
+      "end": 51.687
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 7.77,
+      "end": 61.02
+    },
+    {
+      "scene": 7,
+      "start": 64.25,
+      "duration": 10.232,
+      "end": 74.482
+    },
+    {
+      "scene": 8,
+      "start": 77.25,
+      "duration": 6.107,
+      "end": 83.357
+    }
+  ],
+  "pre_normalize_peak": 0.725333,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.12",
+      "input_tp": "-2.78",
+      "input_lra": "7.70",
+      "input_thresh": "-33.21",
+      "output_i": "-17.72",
+      "output_tp": "-2.00",
+      "output_lra": "6.40",
+      "output_thresh": "-29.01",
+      "normalization_type": "dynamic",
+      "target_offset": "1.72"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000020250458d00] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-02\\video\\lab-series\\episodes\\elliptic\\dist\\mix.wav':\n  Duration: 00:01:24.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-02\\video\\lab-series\\episodes\\elliptic\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=      38KiB time=00:00:00.29 bitrate=1025.5kbits/s speed=0.105x elapsed=0:00:02.84    \nsize=     113KiB time=00:00:00.69 bitrate=1317.4kbits/s speed=0.204x elapsed=0:00:03.42    \nsize=     169KiB time=00:00:00.99 bitrate=1383.0kbits/s speed=0.25x elapsed=0:00:03.99    \nsize=     256KiB time=00:00:01.99 bitrate=1048.8kbits/s speed=0.439x elapsed=0:00:04.55    \nsize=     256KiB time=00:00:02.49 bitrate= 839.0kbits/s speed=0.47x elapsed=0:00:05.31    \nsize=     512KiB time=00:00:02.89 bitrate=1446.5kbits/s speed=0.492x elapsed=0:00:05.89    \nsize=     512KiB time=00:00:03.39 bitrate=1233.7kbits/s speed=0.521x elapsed=0:00:06.52    \nsize=     512KiB time=00:00:03.99 bitrate=1048.7kbits/s speed=0.564x elapsed=0:00:07.08    \nsize=     768KiB time=00:00:04.99 bitrate=1258.4kbits/s speed=0.656x elapsed=0:00:07.62    \nsize=    1024KiB time=00:00:06.39 bitrate=1310.8kbits/s speed=0.785x elapsed=0:00:08.14    \nsize=    1536KiB time=00:00:08.39 bitrate=1498.0kbits/s speed=0.969x elapsed=0:00:08.66    \nsize=    1792KiB time=00:00:10.89 bitrate=1346.8kbits/s speed=1.19x elapsed=0:00:09.18    \nsize=    2560KiB time=00:00:13.99 bitrate=1498.0kbits/s speed=1.44x elapsed=0:00:09.69    \nsize=    3072KiB time=00:00:17.69 bitrate=1421.8kbits/s speed=1.73x elapsed=0:00:10.20    \nsize=    4096KiB time=00:00:23.29 bitrate=1440.1kbits/s speed=2.17x elapsed=0:00:10.72    \nsize=    5120KiB time=00:00:27.99 bitrate=1498.0kbits/s speed=2.49x elapsed=0:00:11.23    \nsize=    6144KiB time=00:00:33.79 bitrate=1489.1kbits/s speed=2.88x elapsed=0:00:11.75    \nsize=    7168KiB time=00:00:38.59 bitrate=1521.3kbits/s speed=3.15x elapsed=0:00:12.27    \nsize=    7424KiB time=00:00:40.99 bitrate=1483.4kbits/s speed=3.21x elapsed=0:00:12.78    \nsize=    7936KiB time=00:00:43.49 bitrate=1494.5kbits/s speed=3.27x elapsed=0:00:13.30    \nsize=    8448KiB time=00:00:45.19 bitrate=1531.1kbits/s speed=3.27x elapsed=0:00:13.82    \nsize=    8448KiB time=00:00:46.19 bitrate=1498.0kbits/s speed=3.22x elapsed=0:00:14.34    \nsize=    8704KiB time=00:00:46.89 bitrate=1520.3kbits/s speed=3.15x elapsed=0:00:14.89    \nsize=    8704KiB time=00:00:47.29 bitrate=1507.5kbits/s speed=3.06x elapsed=0:00:15.46    \nsize=    8704KiB time=00:00:47.79 bitrate=1491.7kbits/s speed=2.99x elapsed=0:00:16.01    \nsize=    8960KiB time=00:00:48.49 bitrate=1513.4kbits/s speed=2.93x elapsed=0:00:16.54    \nsize=    9216KiB time=00:00:49.79 bitrate=1516.0kbits/s speed=2.92x elapsed=0:00:17.06    \nsize=    9472KiB time=00:00:51.59 bitrate=1503.8kbits/s speed=2.93x elapsed=0:00:17.59    \nsize=    9728KiB time=00:00:52.99 bitrate=1503.6kbits/s speed=2.92x elapsed=0:00:18.15    \nsize=    9984KiB time=00:00:54.19 bitrate=1509.0kbits/s speed= 2.9x elapsed=0:00:18.71    \nsize=   10240KiB time=00:00:55.29 bitrate=1516.9kbits/s speed=2.87x elapsed=0:00:19.24    \nsize=   10240KiB time=00:00:55.89 bitrate=1500.7kbits/s speed=2.82x elapsed=0:00:19.79    \nsize=   10496KiB time=00:00:56.99 bitrate=1508.5kbits/s speed=2.81x elapsed=0:00:20.30    \nsize=   10752KiB time=00:00:58.19 bitrate=1513.4kbits/s speed= 2.8x elapsed=0:00:20.81    \nsize=   11008KiB time=00:01:00.09 bitrate=1500.5kbits/s speed=2.82x elapsed=0:00:21.33    \nsize=   11520KiB time=00:01:01.69 bitrate=1529.5kbits/s speed=2.82x elapsed=0:00:21.84    \nsize=   12032KiB time=00:01:04.79 bitrate=1521.1kbits/s speed= 2.9x elapsed=0:00:22.37    \nsize=   12800KiB time=00:01:09.19 bitrate=1515.3kbits/s speed=3.02x elapsed=0:00:22.89    \nsize=   13824KiB time=00:01:14.99 bitrate=1510.0kbits/s speed= 3.2x elapsed=0:00:23.40    \nsize=   15104KiB time=00:01:21.09 bitrate=1525.7kbits/s speed=3.39x elapsed=0:00:23.92    \n[Parsed_loudnorm_0 @ 00000202523f8240] \nInput Integrated:    -21.1 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:             7.7 LU\nInput Threshold:     -33.2 LUFS\n\nOutput Integrated:   -16.9 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            6.4 LU\nOutput Threshold:    -28.0 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.9 LU\n[out#0/wav @ 00000202503d1040] video:0KiB audio:15750KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000484%\nsize=   15750KiB time=00:01:24.00 bitrate=1536.0kbits/s speed=3.46x elapsed=0:00:24.24    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-02\\video\\lab-series\\episodes\\elliptic\\dist\\elliptic.mp4"
+}

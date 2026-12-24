@@ -1,0 +1,270 @@
+{
+  "episode": "courtade",
+  "title": "一句话，怎样才能抗住噪声？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "84.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 84.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "3,984,230 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.9 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-17.0 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=4.50s, content_std=43.4, subtitle_pixels=2424, colors=501"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=14.50s, content_std=63.5, subtitle_pixels=2874, colors=897"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=26.00s, content_std=38.1, subtitle_pixels=2638, colors=419"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=38.50s, content_std=63.8, subtitle_pixels=3786, colors=386"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=51.00s, content_std=66.1, subtitle_pixels=4297, colors=821"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=64.00s, content_std=37.9, subtitle_pixels=5071, colors=556"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=77.50s, content_std=43.6, subtitle_pixels=4164, colors=484"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "84.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "84.000000"
+      }
+    ],
+    "format": {
+      "duration": "84.000000",
+      "size": "3984230",
+      "bit_rate": "379450"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.9,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -17.0,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 4.5,
+      "content_std": 43.37,
+      "subtitle_pixels": 2424,
+      "sampled_colors": 501,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 14.5,
+      "content_std": 63.49,
+      "subtitle_pixels": 2874,
+      "sampled_colors": 897,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 26.0,
+      "content_std": 38.08,
+      "subtitle_pixels": 2638,
+      "sampled_colors": 419,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 38.5,
+      "content_std": 63.82,
+      "subtitle_pixels": 3786,
+      "sampled_colors": 386,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 51.0,
+      "content_std": 66.09,
+      "subtitle_pixels": 4297,
+      "sampled_colors": 821,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 64.0,
+      "content_std": 37.89,
+      "subtitle_pixels": 5071,
+      "sampled_colors": 556,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 77.5,
+      "content_std": 43.6,
+      "subtitle_pixels": 4164,
+      "sampled_colors": 484,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 9.0,
+      "text": "X → f(X) → 噪声 → Y"
+    },
+    {
+      "start": 9.0,
+      "end": 20.0,
+      "text": "I(U;V)=H(U)−H(U|V)"
+    },
+    {
+      "start": 20.0,
+      "end": 32.0,
+      "text": "独裁者：I = 1−h(α)"
+    },
+    {
+      "start": 32.0,
+      "end": 45.0,
+      "text": "n=4，α=0.2：独裁者 100%"
+    },
+    {
+      "start": 45.0,
+      "end": 57.0,
+      "text": "2^16 个函数，8 个达到上限"
+    },
+    {
+      "start": 57.0,
+      "end": 71.0,
+      "text": "高噪声：I ∝ W₁，多数表决 → 2/π"
+    },
+    {
+      "start": 71.0,
+      "end": 84.0,
+      "text": "实验演示，不代替证明"
+    }
+  ]
+}

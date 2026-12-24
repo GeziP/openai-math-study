@@ -1,0 +1,72 @@
+{
+  "episode": "propeller",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 4.574,
+      "end": 4.824
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 9.311,
+      "end": 16.561
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 7.737,
+      "end": 24.987
+    },
+    {
+      "scene": 4,
+      "start": 28.25,
+      "duration": 7.4,
+      "end": 35.65
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 7.786,
+      "end": 47.036
+    },
+    {
+      "scene": 6,
+      "start": 49.25,
+      "duration": 7.43,
+      "end": 56.68
+    },
+    {
+      "scene": 7,
+      "start": 59.25,
+      "duration": 9.54,
+      "end": 68.79
+    },
+    {
+      "scene": 8,
+      "start": 70.25,
+      "duration": 7.865,
+      "end": 78.115
+    }
+  ],
+  "pre_normalize_peak": 0.725335,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-20.20",
+      "input_tp": "-2.78",
+      "input_lra": "11.70",
+      "input_thresh": "-32.24",
+      "output_i": "-17.55",
+      "output_tp": "-2.00",
+      "output_lra": "7.90",
+      "output_thresh": "-28.88",
+      "normalization_type": "dynamic",
+      "target_offset": "1.55"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000026eba555b80] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\propeller\\dist\\mix.wav':\n  Duration: 00:01:20.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\propeller\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    4352KiB time=00:00:23.39 bitrate=1523.6kbits/s speed=45.3x elapsed=0:00:00.51    \nsize=    8960KiB time=00:00:48.89 bitrate=1501.0kbits/s speed=47.3x elapsed=0:00:01.03    \nsize=   13824KiB time=00:01:14.49 bitrate=1520.1kbits/s speed=  48x elapsed=0:00:01.55    \n[Parsed_loudnorm_0 @ 0000026ebc49d400] \nInput Integrated:    -20.2 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:            11.7 LU\nInput Threshold:     -32.2 LUFS\n\nOutput Integrated:   -16.8 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            7.1 LU\nOutput Threshold:    -28.0 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.8 LU\n[out#0/wav @ 0000026eba4d1440] video:0KiB audio:15000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000508%\nsize=   15000KiB time=00:01:20.00 bitrate=1536.0kbits/s speed=48.3x elapsed=0:00:01.65    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\propeller\\dist\\propeller.mp4"
+}

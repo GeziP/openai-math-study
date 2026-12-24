@@ -1,0 +1,66 @@
+{
+  "episode": "ramsey",
+  "seed": 33,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 7.753,
+      "end": 8.003
+    },
+    {
+      "scene": 2,
+      "start": 10.25,
+      "duration": 8.405,
+      "end": 18.655
+    },
+    {
+      "scene": 3,
+      "start": 20.25,
+      "duration": 7.942,
+      "end": 28.192
+    },
+    {
+      "scene": 4,
+      "start": 32.25,
+      "duration": 8.435,
+      "end": 40.685
+    },
+    {
+      "scene": 5,
+      "start": 44.25,
+      "duration": 8.038,
+      "end": 52.288
+    },
+    {
+      "scene": 6,
+      "start": 56.25,
+      "duration": 9.516,
+      "end": 65.766
+    },
+    {
+      "scene": 7,
+      "start": 70.25,
+      "duration": 6.421,
+      "end": 76.671
+    }
+  ],
+  "pre_normalize_peak": 0.725137,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.18",
+      "input_tp": "-2.79",
+      "input_lra": "16.00",
+      "input_thresh": "-33.60",
+      "output_i": "-17.94",
+      "output_tp": "-2.00",
+      "output_lra": "9.50",
+      "output_thresh": "-28.94",
+      "normalization_type": "dynamic",
+      "target_offset": "1.94"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000020e5be26200] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-02\\video\\lab-series\\episodes\\ramsey\\dist\\mix.wav':\n  Duration: 00:01:20.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-02\\video\\lab-series\\episodes\\ramsey\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=     256KiB time=00:00:01.89 bitrate=1104.0kbits/s speed=1.83x elapsed=0:00:01.03    \nsize=     768KiB time=00:00:04.29 bitrate=1463.2kbits/s speed=2.76x elapsed=0:00:01.55    \nsize=    1280KiB time=00:00:07.69 bitrate=1361.8kbits/s speed=3.72x elapsed=0:00:02.07    \nsize=    2048KiB time=00:00:11.39 bitrate=1471.7kbits/s speed=4.41x elapsed=0:00:02.58    \nsize=    2816KiB time=00:00:15.49 bitrate=1488.3kbits/s speed=   5x elapsed=0:00:03.10    \nsize=    3072KiB time=00:00:16.99 bitrate=1480.4kbits/s speed= 4.7x elapsed=0:00:03.61    \nsize=    3072KiB time=00:00:17.79 bitrate=1413.8kbits/s speed= 4.3x elapsed=0:00:04.13    \nsize=    3328KiB time=00:00:18.09 bitrate=1506.3kbits/s speed=3.89x elapsed=0:00:04.65    \nsize=    3328KiB time=00:00:18.39 bitrate=1481.7kbits/s speed=3.56x elapsed=0:00:05.16    \nsize=    3328KiB time=00:00:18.49 bitrate=1473.7kbits/s speed=3.17x elapsed=0:00:05.82    \nsize=    3328KiB time=00:00:18.59 bitrate=1465.8kbits/s speed=2.93x elapsed=0:00:06.35    \nsize=    3328KiB time=00:00:18.69 bitrate=1457.9kbits/s speed=2.73x elapsed=0:00:06.85    \nsize=    3328KiB time=00:00:18.79 bitrate=1450.2kbits/s speed=2.55x elapsed=0:00:07.38    \nsize=    3328KiB time=00:00:18.99 bitrate=1434.9kbits/s speed=2.41x elapsed=0:00:07.89    \nsize=    3328KiB time=00:00:19.19 bitrate=1420.0kbits/s speed=2.28x elapsed=0:00:08.40    \nsize=    3584KiB time=00:00:19.89 bitrate=1475.4kbits/s speed=2.23x elapsed=0:00:08.92    \nsize=    3584KiB time=00:00:20.09 bitrate=1460.7kbits/s speed=2.13x elapsed=0:00:09.44    \nsize=    3584KiB time=00:00:20.39 bitrate=1439.2kbits/s speed=2.05x elapsed=0:00:09.94    \nsize=    3840KiB time=00:00:20.99 bitrate=1498.0kbits/s speed=2.01x elapsed=0:00:10.47    \nsize=    3840KiB time=00:00:21.29 bitrate=1476.9kbits/s speed=1.94x elapsed=0:00:10.99    \nsize=    3840KiB time=00:00:21.89 bitrate=1436.4kbits/s speed= 1.9x elapsed=0:00:11.51    \nsize=    4096KiB time=00:00:22.09 bitrate=1518.3kbits/s speed=1.84x elapsed=0:00:12.01    \nsize=    4096KiB time=00:00:22.79 bitrate=1471.7kbits/s speed=1.82x elapsed=0:00:12.52    \nsize=    4352KiB time=00:00:23.79 bitrate=1498.0kbits/s speed=1.82x elapsed=0:00:13.04    \nsize=    4608KiB time=00:00:24.89 bitrate=1516.0kbits/s speed=1.84x elapsed=0:00:13.56    \nsize=    4608KiB time=00:00:25.99 bitrate=1451.9kbits/s speed=1.85x elapsed=0:00:14.08    \nsize=    5376KiB time=00:00:29.09 bitrate=1513.4kbits/s speed=1.99x elapsed=0:00:14.60    \nsize=    5888KiB time=00:00:32.29 bitrate=1493.3kbits/s speed=2.14x elapsed=0:00:15.11    \nsize=    6144KiB time=00:00:34.19 bitrate=1471.7kbits/s speed=2.19x elapsed=0:00:15.63    \nsize=    7168KiB time=00:00:38.89 bitrate=1509.5kbits/s speed=2.41x elapsed=0:00:16.14    \nsize=    7680KiB time=00:00:41.39 bitrate=1519.7kbits/s speed=2.48x elapsed=0:00:16.65    \nsize=    7680KiB time=00:00:42.39 bitrate=1483.8kbits/s speed=2.47x elapsed=0:00:17.17    \nsize=    7936KiB time=00:00:42.99 bitrate=1511.9kbits/s speed=2.43x elapsed=0:00:17.69    \nsize=    8192KiB time=00:00:43.79 bitrate=1532.2kbits/s speed= 2.4x elapsed=0:00:18.21    \nsize=    8192KiB time=00:00:44.29 bitrate=1514.9kbits/s speed=2.37x elapsed=0:00:18.72    \nsize=    8192KiB time=00:00:44.49 bitrate=1508.1kbits/s speed=2.31x elapsed=0:00:19.24    \nsize=    8192KiB time=00:00:44.79 bitrate=1498.0kbits/s speed=2.27x elapsed=0:00:19.74    \nsize=    8448KiB time=00:00:45.39 bitrate=1524.4kbits/s speed=2.24x elapsed=0:00:20.26    \nsize=    8448KiB time=00:00:45.89 bitrate=1507.8kbits/s speed=2.21x elapsed=0:00:20.78    \nsize=    8704KiB time=00:00:46.59 bitrate=1530.1kbits/s speed=2.19x elapsed=0:00:21.30    \nsize=    8704KiB time=00:00:47.19 bitrate=1510.7kbits/s speed=2.16x elapsed=0:00:21.80    \nsize=    8704KiB time=00:00:47.49 bitrate=1501.1kbits/s speed=2.13x elapsed=0:00:22.32    \nsize=    8704KiB time=00:00:47.69 bitrate=1494.8kbits/s speed=2.09x elapsed=0:00:22.84    \nsize=    8960KiB time=00:00:47.99 bitrate=1529.2kbits/s speed=2.05x elapsed=0:00:23.36    \nsize=    8960KiB time=00:00:48.49 bitrate=1513.4kbits/s speed=2.03x elapsed=0:00:23.87    \nsize=    9216KiB time=00:00:49.29 bitrate=1531.4kbits/s speed=2.02x elapsed=0:00:24.39    \nsize=    9216KiB time=00:00:50.49 bitrate=1495.0kbits/s speed=2.03x elapsed=0:00:24.91    \nsize=    9728KiB time=00:00:52.19 bitrate=1526.7kbits/s speed=2.05x elapsed=0:00:25.42    \nsize=   10240KiB time=00:00:54.89 bitrate=1528.0kbits/s speed=2.12x elapsed=0:00:25.94    \nsize=   10752KiB time=00:00:58.59 bitrate=1503.1kbits/s speed=2.21x elapsed=0:00:26.45    \nsize=   11776KiB time=00:01:03.79 bitrate=1512.1kbits/s speed=2.37x elapsed=0:00:26.96    \nsize=   13056KiB time=00:01:09.79 bitrate=1532.3kbits/s speed=2.54x elapsed=0:00:27.48    \nsize=   13824KiB time=00:01:15.09 bitrate=1507.9kbits/s speed=2.68x elapsed=0:00:28.00    \n[Parsed_loudnorm_0 @ 0000020e5d908000] \nInput Integrated:    -21.2 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:            16.0 LU\nInput Threshold:     -33.6 LUFS\n\nOutput Integrated:   -16.9 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            8.7 LU\nOutput Threshold:    -27.8 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.9 LU\n[out#0/wav @ 0000020e5bda2200] video:0KiB audio:15000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000508%\nsize=   15000KiB time=00:01:20.00 bitrate=1536.0kbits/s speed=2.81x elapsed=0:00:28.43    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-02\\video\\lab-series\\episodes\\ramsey\\dist\\ramsey.mp4"
+}

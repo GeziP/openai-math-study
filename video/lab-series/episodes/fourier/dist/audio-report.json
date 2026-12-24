@@ -1,0 +1,72 @@
+{
+  "episode": "fourier",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.486,
+      "end": 5.736
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 6.883,
+      "end": 14.133
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 7.476,
+      "end": 24.726
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 7.474,
+      "end": 36.724
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 7.962,
+      "end": 49.212
+    },
+    {
+      "scene": 6,
+      "start": 52.25,
+      "duration": 7.709,
+      "end": 59.959
+    },
+    {
+      "scene": 7,
+      "start": 63.25,
+      "duration": 7.688,
+      "end": 70.938
+    },
+    {
+      "scene": 8,
+      "start": 73.25,
+      "duration": 5.516,
+      "end": 78.766
+    }
+  ],
+  "pre_normalize_peak": 0.728213,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-21.13",
+      "input_tp": "-2.75",
+      "input_lra": "14.30",
+      "input_thresh": "-33.44",
+      "output_i": "-17.58",
+      "output_tp": "-2.00",
+      "output_lra": "8.60",
+      "output_thresh": "-28.86",
+      "normalization_type": "dynamic",
+      "target_offset": "1.58"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 0000028f02118a00] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\fourier\\dist\\mix.wav':\n  Duration: 00:01:20.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\fourier\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=    1024KiB time=00:00:06.39 bitrate=1310.8kbits/s speed=12.6x elapsed=0:00:00.50    \nsize=    3584KiB time=00:00:19.99 bitrate=1468.0kbits/s speed=19.5x elapsed=0:00:01.02    \nsize=    6400KiB time=00:00:35.09 bitrate=1493.7kbits/s speed=22.8x elapsed=0:00:01.54    \nsize=    8960KiB time=00:00:48.29 bitrate=1519.7kbits/s speed=23.5x elapsed=0:00:02.05    \nsize=   11776KiB time=00:01:03.19 bitrate=1526.4kbits/s speed=24.5x elapsed=0:00:02.57    \nsize=   14336KiB time=00:01:16.69 bitrate=1531.2kbits/s speed=24.9x elapsed=0:00:03.08    \n[Parsed_loudnorm_0 @ 0000028f04018180] \nInput Integrated:    -21.1 LUFS\nInput True Peak:      -2.7 dBTP\nInput LRA:            14.3 LU\nInput Threshold:     -33.4 LUFS\n\nOutput Integrated:   -16.7 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            7.7 LU\nOutput Threshold:    -27.9 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.7 LU\n[out#0/wav @ 0000028f0208fa00] video:0KiB audio:15000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000508%\nsize=   15000KiB time=00:01:20.00 bitrate=1536.0kbits/s speed=25.2x elapsed=0:00:03.17    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-05\\video\\lab-series\\episodes\\fourier\\dist\\fourier.mp4"
+}

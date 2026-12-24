@@ -1,0 +1,64 @@
+{
+  "id": "standardmap",
+  "title": "标准映射：规则与混沌怎样一起生活？",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 20261223,
+  "output_bytes": 6649840,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4",
+    "dist\\standardmap.mp4",
+    "dist\\standardmap.srt"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.367,
+      "end": 6.617
+    },
+    {
+      "scene": 2,
+      "start": 8.25,
+      "duration": 10.097,
+      "end": 18.347
+    },
+    {
+      "scene": 3,
+      "start": 19.25,
+      "duration": 10.48,
+      "end": 29.73
+    },
+    {
+      "scene": 4,
+      "start": 31.25,
+      "duration": 11.529,
+      "end": 42.779
+    },
+    {
+      "scene": 5,
+      "start": 44.25,
+      "duration": 11.354,
+      "end": 55.604
+    },
+    {
+      "scene": 6,
+      "start": 57.25,
+      "duration": 11.324,
+      "end": 68.574
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 7.157,
+      "end": 78.407
+    }
+  ]
+}

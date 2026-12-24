@@ -1,0 +1,64 @@
+{
+  "id": "randomwalk",
+  "title": "随机游走：乱走，为什么只走远 √n？",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 20261223,
+  "output_bytes": 4172372,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\randomwalk.mp4",
+    "dist\\randomwalk.srt",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.612,
+      "end": 6.862
+    },
+    {
+      "scene": 2,
+      "start": 8.25,
+      "duration": 9.236,
+      "end": 17.486
+    },
+    {
+      "scene": 3,
+      "start": 19.25,
+      "duration": 11.089,
+      "end": 30.339
+    },
+    {
+      "scene": 4,
+      "start": 32.25,
+      "duration": 10.879,
+      "end": 43.129
+    },
+    {
+      "scene": 5,
+      "start": 45.25,
+      "duration": 12.082,
+      "end": 57.332
+    },
+    {
+      "scene": 6,
+      "start": 59.25,
+      "duration": 11.113,
+      "end": 70.363
+    },
+    {
+      "scene": 7,
+      "start": 71.25,
+      "duration": 7.841,
+      "end": 79.091
+    }
+  ]
+}

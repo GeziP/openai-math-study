@@ -1,0 +1,288 @@
+{
+  "episode": "propeller",
+  "title": "螺旋桨游戏：分割高斯云",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,395,868 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.0 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.8 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=3.50s, content_std=34.3, subtitle_pixels=7869, colors=754"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=12.00s, content_std=31.4, subtitle_pixels=6352, colors=535"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=22.50s, content_std=30.2, subtitle_pixels=6130, colors=453"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=33.50s, content_std=31.1, subtitle_pixels=5826, colors=514"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=44.00s, content_std=30.8, subtitle_pixels=6458, colors=472"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=54.00s, content_std=68.5, subtitle_pixels=5421, colors=264"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=64.50s, content_std=32.7, subtitle_pixels=11112, colors=761"
+    },
+    {
+      "name": "scene_08_frame",
+      "passed": true,
+      "detail": "t=75.00s, content_std=34.5, subtitle_pixels=7849, colors=386"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "8 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "4395868",
+      "bit_rate": "439586"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.0,
+    "max_volume_dbfs": -1.8,
+    "integrated_lufs": -16.8,
+    "true_peak_dbfs": -1.8
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 3.5,
+      "content_std": 34.31,
+      "subtitle_pixels": 7869,
+      "sampled_colors": 754,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 12.0,
+      "content_std": 31.41,
+      "subtitle_pixels": 6352,
+      "sampled_colors": 535,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 22.5,
+      "content_std": 30.24,
+      "subtitle_pixels": 6130,
+      "sampled_colors": 453,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 33.5,
+      "content_std": 31.13,
+      "subtitle_pixels": 5826,
+      "sampled_colors": 514,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 44.0,
+      "content_std": 30.8,
+      "subtitle_pixels": 6458,
+      "sampled_colors": 472,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 54.0,
+      "content_std": 68.49,
+      "subtitle_pixels": 5421,
+      "sampled_colors": 264,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 64.5,
+      "content_std": 32.7,
+      "subtitle_pixels": 11112,
+      "sampled_colors": 761,
+      "file": "dist\\check-scene-07.png"
+    },
+    {
+      "scene": 8,
+      "timestamp": 75.0,
+      "content_std": 34.46,
+      "subtitle_pixels": 7849,
+      "sampled_colors": 386,
+      "file": "dist\\check-scene-08.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "把高斯云切成三块，怎样让重心最“偏”？"
+    },
+    {
+      "start": 7.0,
+      "end": 17.0,
+      "text": "目标：Σ|zᵢ|²，zᵢ 是第 i 块的第一矩。"
+    },
+    {
+      "start": 17.0,
+      "end": 28.0,
+      "text": "张角 θ 的扇形：|z|=sin(θ/2)/√(2π)。"
+    },
+    {
+      "start": 28.0,
+      "end": 39.0,
+      "text": "三个 120° 扇形，恰好取到 9/(8π)。"
+    },
+    {
+      "start": 39.0,
+      "end": 49.0,
+      "text": "两个半平面只有 1/π，低于螺旋桨。"
+    },
+    {
+      "start": 49.0,
+      "end": 59.0,
+      "text": "平均切成 k 块，k=3 恰好最高。"
+    },
+    {
+      "start": 59.0,
+      "end": 70.0,
+      "text": "沃罗诺伊切法更自由，但网格积分与爬山都有误差。"
+    },
+    {
+      "start": 70.0,
+      "end": 80.0,
+      "text": "数学小白导览 · 互动实验：螺旋桨游戏"
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>互动实验科普视频系列</title>
+  <style>
+    :root { color-scheme: dark; --bg: #080d18; --panel: #111a28; --line: #26364a; --ink: #f2f7fa; --muted: #97a9bc; --accent: #45dcd7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.5; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { border-bottom: 1px solid var(--line); background: #0b1320; }
+    .header-inner { max-width: 1500px; margin: 0 auto; padding: 28px 24px 22px; }
+    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: 0; }
+    .summary { margin: 0; color: var(--muted); }
+    main { max-width: 1500px; margin: 0 auto; padding: 24px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px; }
+    label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+    input, select { min-height: 42px; border: 1px solid var(--line); border-radius: 6px; background: #0d1623; color: var(--ink); padding: 8px 12px; font: inherit; }
+    input { width: min(420px, 100%); }
+    .count { margin-left: auto; color: var(--muted); align-self: center; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+    .episode { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .episode-body { padding: 16px; }
+    .episode-kicker { color: var(--accent); font-size: 13px; margin-bottom: 6px; }
+    h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; letter-spacing: 0; }
+    .episode-meta { color: var(--muted); font-size: 14px; }
+    .episode-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+    .empty { display: none; color: var(--muted); padding: 40px 0; }
+    footer { max-width: 1500px; margin: 0 auto; padding: 24px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 560px) { main, .header-inner, footer { padding-left: 14px; padding-right: 14px; } .count { margin-left: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>互动实验科普视频系列</h1>
+      <p class="summary">38 支中文数学实验短片 · 1920×1080 · 30fps · 中文配音与原创音轨</p>
+    </div>
+  </header>
+  <main>
+    <div class="filters">
+      <label>搜索<input id="search" type="search" placeholder="标题或编号"></label>
+      <label>批次<select id="batch"><option value="all">全部批次</option><option value="1">批次 01</option>
+<option value="2">批次 02</option>
+<option value="3">批次 03</option>
+<option value="4">批次 04</option>
+<option value="5">批次 05</option>
+<option value="6">批次 06</option>
+<option value="7">批次 07</option>
+<option value="8">批次 08</option></select></label>
+      <div class="count" id="count">38 支视频</div>
+    </div>
+    <section class="gallery" id="gallery">
+      <article class="episode" data-batch="1" data-search="primes 素数与素数间隔">
+        <video controls preload="none" poster="episodes/primes/dist/cover.png">
+          <source src="episodes/primes/dist/primes.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/primes.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 01 · 7 场</div>
+          <h2>素数与素数间隔</h2>
+          <div class="episode-meta">82.000 秒 · 4.58 MiB</div>
+          <nav class="episode-links" aria-label="素数与素数间隔 交付文件">
+            <a href="episodes/primes/dist/primes.srt">字幕</a>
+            <a href="episodes/primes/script.md">旁白稿</a>
+            <a href="episodes/primes/storyboard.md">分镜</a>
+            <a href="episodes/primes/math-notes.md">数学说明</a>
+            <a href="episodes/primes/episode.py">源码</a>
+            <a href="episodes/primes/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="1" data-search="liouville 刘维尔函数：抛硬币般的符号">
+        <video controls preload="none" poster="episodes/liouville/dist/cover.png">
+          <source src="episodes/liouville/dist/liouville.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/liouville.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 01 · 7 场</div>
+          <h2>刘维尔函数：抛硬币般的符号</h2>
+          <div class="episode-meta">82.000 秒 · 5.36 MiB</div>
+          <nav class="episode-links" aria-label="刘维尔函数：抛硬币般的符号 交付文件">
+            <a href="episodes/liouville/dist/liouville.srt">字幕</a>
+            <a href="episodes/liouville/script.md">旁白稿</a>
+            <a href="episodes/liouville/storyboard.md">分镜</a>
+            <a href="episodes/liouville/math-notes.md">数学说明</a>
+            <a href="episodes/liouville/episode.py">源码</a>
+            <a href="episodes/liouville/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="1" data-search="convergents 连分数：最佳分数逼近">
+        <video controls preload="none" poster="episodes/convergents/dist/cover.png">
+          <source src="episodes/convergents/dist/convergents.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/convergents.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 01 · 7 场</div>
+          <h2>连分数：最佳分数逼近</h2>
+          <div class="episode-meta">82.000 秒 · 3.32 MiB</div>
+          <nav class="episode-links" aria-label="连分数：最佳分数逼近 交付文件">
+            <a href="episodes/convergents/dist/convergents.srt">字幕</a>
+            <a href="episodes/convergents/script.md">旁白稿</a>
+            <a href="episodes/convergents/storyboard.md">分镜</a>
+            <a href="episodes/convergents/math-notes.md">数学说明</a>
+            <a href="episodes/convergents/episode.py">源码</a>
+            <a href="episodes/convergents/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="1" data-search="egyptian 埃及分数分解器">
+        <video controls preload="none" poster="episodes/egyptian/dist/cover.png">
+          <source src="episodes/egyptian/dist/egyptian.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/egyptian.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 01 · 7 场</div>
+          <h2>埃及分数分解器</h2>
+          <div class="episode-meta">82.000 秒 · 3.23 MiB</div>
+          <nav class="episode-links" aria-label="埃及分数分解器 交付文件">
+            <a href="episodes/egyptian/dist/egyptian.srt">字幕</a>
+            <a href="episodes/egyptian/script.md">旁白稿</a>
+            <a href="episodes/egyptian/storyboard.md">分镜</a>
+            <a href="episodes/egyptian/math-notes.md">数学说明</a>
+            <a href="episodes/egyptian/episode.py">源码</a>
+            <a href="episodes/egyptian/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="1" data-search="gaussian 高斯素数护城河">
+        <video controls preload="none" poster="episodes/gaussian/dist/cover.png">
+          <source src="episodes/gaussian/dist/gaussian.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/gaussian.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 01 · 7 场</div>
+          <h2>高斯素数护城河</h2>
+          <div class="episode-meta">82.000 秒 · 5.00 MiB</div>
+          <nav class="episode-links" aria-label="高斯素数护城河 交付文件">
+            <a href="episodes/gaussian/dist/gaussian.srt">字幕</a>
+            <a href="episodes/gaussian/script.md">旁白稿</a>
+            <a href="episodes/gaussian/storyboard.md">分镜</a>
+            <a href="episodes/gaussian/math-notes.md">数学说明</a>
+            <a href="episodes/gaussian/episode.py">源码</a>
+            <a href="episodes/gaussian/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="2" data-search="modpow 原根与模幂转圈">
+        <video controls preload="none" poster="episodes/modpow/dist/cover.png">
+          <source src="episodes/modpow/dist/modpow.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/modpow.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 02 · 7 场</div>
+          <h2>原根与模幂转圈</h2>
+          <div class="episode-meta">80.000 秒 · 3.02 MiB</div>
+          <nav class="episode-links" aria-label="原根与模幂转圈 交付文件">
+            <a href="episodes/modpow/dist/modpow.srt">字幕</a>
+            <a href="episodes/modpow/script.md">旁白稿</a>
+            <a href="episodes/modpow/storyboard.md">分镜</a>
+            <a href="episodes/modpow/math-notes.md">数学说明</a>
+            <a href="episodes/modpow/episode.py">源码</a>
+            <a href="episodes/modpow/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="2" data-search="elliptic 椭圆曲线上的弦切法加法">
+        <video controls preload="none" poster="episodes/elliptic/dist/cover.png">
+          <source src="episodes/elliptic/dist/elliptic.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/elliptic.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 02 · 8 场</div>
+          <h2>椭圆曲线上的弦切法加法</h2>
+          <div class="episode-meta">84.000 秒 · 3.16 MiB</div>
+          <nav class="episode-links" aria-label="椭圆曲线上的弦切法加法 交付文件">
+            <a href="episodes/elliptic/dist/elliptic.srt">字幕</a>
+            <a href="episodes/elliptic/script.md">旁白稿</a>
+            <a href="episodes/elliptic/storyboard.md">分镜</a>
+            <a href="episodes/elliptic/math-notes.md">数学说明</a>
+            <a href="episodes/elliptic/episode.py">源码</a>
+            <a href="episodes/elliptic/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="2" data-search="totient 欧拉函数的散点图">
+        <video controls preload="none" poster="episodes/totient/dist/cover.png">
+          <source src="episodes/totient/dist/totient.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/totient.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 02 · 8 场</div>
+          <h2>欧拉函数的散点图</h2>
+          <div class="episode-meta">82.000 秒 · 4.59 MiB</div>
+          <nav class="episode-links" aria-label="欧拉函数的散点图 交付文件">
+            <a href="episodes/totient/dist/totient.srt">字幕</a>
+            <a href="episodes/totient/script.md">旁白稿</a>
+            <a href="episodes/totient/storyboard.md">分镜</a>
+            <a href="episodes/totient/math-notes.md">数学说明</a>
+            <a href="episodes/totient/episode.py">源码</a>
+            <a href="episodes/totient/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="2" data-search="ramsey 拉姆齐游戏">
+        <video controls preload="none" poster="episodes/ramsey/dist/cover.png">
+          <source src="episodes/ramsey/dist/ramsey.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/ramsey.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 02 · 7 场</div>
+          <h2>拉姆齐游戏</h2>
+          <div class="episode-meta">80.000 秒 · 3.08 MiB</div>
+          <nav class="episode-links" aria-label="拉姆齐游戏 交付文件">
+            <a href="episodes/ramsey/dist/ramsey.srt">字幕</a>
+            <a href="episodes/ramsey/script.md">旁白稿</a>
+            <a href="episodes/ramsey/storyboard.md">分镜</a>
+            <a href="episodes/ramsey/math-notes.md">数学说明</a>
+            <a href="episodes/ramsey/episode.py">源码</a>
+            <a href="episodes/ramsey/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="2" data-search="heilbronn 海尔布朗三角形">
+        <video controls preload="none" poster="episodes/heilbronn/dist/cover.png">
+          <source src="episodes/heilbronn/dist/heilbronn.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/heilbronn.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 02 · 7 场</div>
+          <h2>海尔布朗三角形</h2>
+          <div class="episode-meta">80.000 秒 · 3.10 MiB</div>
+          <nav class="episode-links" aria-label="海尔布朗三角形 交付文件">
+            <a href="episodes/heilbronn/dist/heilbronn.srt">字幕</a>
+            <a href="episodes/heilbronn/script.md">旁白稿</a>
+            <a href="episodes/heilbronn/storyboard.md">分镜</a>
+            <a href="episodes/heilbronn/math-notes.md">数学说明</a>
+            <a href="episodes/heilbronn/episode.py">源码</a>
+            <a href="episodes/heilbronn/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="3" data-search="maxcut 最大割游戏">
+        <video controls preload="none" poster="episodes/maxcut/dist/cover.png">
+          <source src="episodes/maxcut/dist/maxcut.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/maxcut.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 03 · 7 场</div>
+          <h2>最大割游戏</h2>
+          <div class="episode-meta">82.000 秒 · 3.99 MiB</div>
+          <nav class="episode-links" aria-label="最大割游戏 交付文件">
+            <a href="episodes/maxcut/dist/maxcut.srt">字幕</a>
+            <a href="episodes/maxcut/script.md">旁白稿</a>
+            <a href="episodes/maxcut/storyboard.md">分镜</a>
+            <a href="episodes/maxcut/math-notes.md">数学说明</a>
+            <a href="episodes/maxcut/episode.py">源码</a>
+            <a href="episodes/maxcut/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="3" data-search="ap3 没有三项等差数列的集合">
+        <video controls preload="none" poster="episodes/ap3/dist/cover.png">
+          <source src="episodes/ap3/dist/ap3.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/ap3.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 03 · 7 场</div>
+          <h2>没有三项等差数列的集合</h2>
+          <div class="episode-meta">84.000 秒 · 3.58 MiB</div>
+          <nav class="episode-links" aria-label="没有三项等差数列的集合 交付文件">
+            <a href="episodes/ap3/dist/ap3.srt">字幕</a>
+            <a href="episodes/ap3/script.md">旁白稿</a>
+            <a href="episodes/ap3/storyboard.md">分镜</a>
+            <a href="episodes/ap3/math-notes.md">数学说明</a>
+            <a href="episodes/ap3/episode.py">源码</a>
+            <a href="episodes/ap3/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="3" data-search="editdist 编辑距离计算器">
+        <video controls preload="none" poster="episodes/editdist/dist/cover.png">
+          <source src="episodes/editdist/dist/editdist.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/editdist.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 03 · 7 场</div>
+          <h2>编辑距离计算器</h2>
+          <div class="episode-meta">82.000 秒 · 3.52 MiB</div>
+          <nav class="episode-links" aria-label="编辑距离计算器 交付文件">
+            <a href="episodes/editdist/dist/editdist.srt">字幕</a>
+            <a href="episodes/editdist/script.md">旁白稿</a>
+            <a href="episodes/editdist/storyboard.md">分镜</a>
+            <a href="episodes/editdist/math-notes.md">数学说明</a>
+            <a href="episodes/editdist/episode.py">源码</a>
+            <a href="episodes/editdist/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="3" data-search="subsetsum 子集和：折半相遇">
+        <video controls preload="none" poster="episodes/subsetsum/dist/cover.png">
+          <source src="episodes/subsetsum/dist/subsetsum.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/subsetsum.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 03 · 7 场</div>
+          <h2>子集和：折半相遇</h2>
+          <div class="episode-meta">84.000 秒 · 3.67 MiB</div>
+          <nav class="episode-links" aria-label="子集和：折半相遇 交付文件">
+            <a href="episodes/subsetsum/dist/subsetsum.srt">字幕</a>
+            <a href="episodes/subsetsum/script.md">旁白稿</a>
+            <a href="episodes/subsetsum/storyboard.md">分镜</a>
+            <a href="episodes/subsetsum/math-notes.md">数学说明</a>
+            <a href="episodes/subsetsum/episode.py">源码</a>
+            <a href="episodes/subsetsum/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="3" data-search="courtade 噪声里的信息">
+        <video controls preload="none" poster="episodes/courtade/dist/cover.png">
+          <source src="episodes/courtade/dist/courtade.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/courtade.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 03 · 7 场</div>
+          <h2>噪声里的信息</h2>
+          <div class="episode-meta">84.000 秒 · 3.80 MiB</div>
+          <nav class="episode-links" aria-label="噪声里的信息 交付文件">
+            <a href="episodes/courtade/dist/courtade.srt">字幕</a>
+            <a href="episodes/courtade/script.md">旁白稿</a>
+            <a href="episodes/courtade/storyboard.md">分镜</a>
+            <a href="episodes/courtade/math-notes.md">数学说明</a>
+            <a href="episodes/courtade/episode.py">源码</a>
+            <a href="episodes/courtade/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="4" data-search="matmul 矩阵乘法：Strassen 的 7 次乘法">
+        <video controls preload="none" poster="episodes/matmul/dist/cover.png">
+          <source src="episodes/matmul/dist/matmul.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/matmul.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 04 · 7 场</div>
+          <h2>矩阵乘法：Strassen 的 7 次乘法</h2>
+          <div class="episode-meta">80.000 秒 · 3.98 MiB</div>
+          <nav class="episode-links" aria-label="矩阵乘法：Strassen 的 7 次乘法 交付文件">
+            <a href="episodes/matmul/dist/matmul.srt">字幕</a>
+            <a href="episodes/matmul/script.md">旁白稿</a>
+            <a href="episodes/matmul/storyboard.md">分镜</a>
+            <a href="episodes/matmul/math-notes.md">数学说明</a>
+            <a href="episodes/matmul/episode.py">源码</a>
+            <a href="episodes/matmul/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="4" data-search="wl 颜色细化：Weisfeiler–Leman">
+        <video controls preload="none" poster="episodes/wl/dist/cover.png">
+          <source src="episodes/wl/dist/wl.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/wl.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 04 · 7 场</div>
+          <h2>颜色细化：Weisfeiler–Leman</h2>
+          <div class="episode-meta">80.000 秒 · 4.16 MiB</div>
+          <nav class="episode-links" aria-label="颜色细化：Weisfeiler–Leman 交付文件">
+            <a href="episodes/wl/dist/wl.srt">字幕</a>
+            <a href="episodes/wl/script.md">旁白稿</a>
+            <a href="episodes/wl/storyboard.md">分镜</a>
+            <a href="episodes/wl/math-notes.md">数学说明</a>
+            <a href="episodes/wl/episode.py">源码</a>
+            <a href="episodes/wl/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="4" data-search="superstring 最短公共超串">
+        <video controls preload="none" poster="episodes/superstring/dist/cover.png">
+          <source src="episodes/superstring/dist/superstring.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/superstring.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 04 · 7 场</div>
+          <h2>最短公共超串</h2>
+          <div class="episode-meta">80.000 秒 · 3.73 MiB</div>
+          <nav class="episode-links" aria-label="最短公共超串 交付文件">
+            <a href="episodes/superstring/dist/superstring.srt">字幕</a>
+            <a href="episodes/superstring/script.md">旁白稿</a>
+            <a href="episodes/superstring/storyboard.md">分镜</a>
+            <a href="episodes/superstring/math-notes.md">数学说明</a>
+            <a href="episodes/superstring/episode.py">源码</a>
+            <a href="episodes/superstring/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="4" data-search="sat 随机 3-SAT">
+        <video controls preload="none" poster="episodes/sat/dist/cover.png">
+          <source src="episodes/sat/dist/sat.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/sat.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 04 · 7 场</div>
+          <h2>随机 3-SAT</h2>
+          <div class="episode-meta">80.000 秒 · 4.15 MiB</div>
+          <nav class="episode-links" aria-label="随机 3-SAT 交付文件">
+            <a href="episodes/sat/dist/sat.srt">字幕</a>
+            <a href="episodes/sat/script.md">旁白稿</a>
+            <a href="episodes/sat/storyboard.md">分镜</a>
+            <a href="episodes/sat/math-notes.md">数学说明</a>
+            <a href="episodes/sat/episode.py">源码</a>
+            <a href="episodes/sat/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="4" data-search="shuffle 洗牌：几次才算洗匀？">
+        <video controls preload="none" poster="episodes/shuffle/dist/cover.png">
+          <source src="episodes/shuffle/dist/shuffle.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/shuffle.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 04 · 7 场</div>
+          <h2>洗牌：几次才算洗匀？</h2>
+          <div class="episode-meta">80.000 秒 · 3.95 MiB</div>
+          <nav class="episode-links" aria-label="洗牌：几次才算洗匀？ 交付文件">
+            <a href="episodes/shuffle/dist/shuffle.srt">字幕</a>
+            <a href="episodes/shuffle/script.md">旁白稿</a>
+            <a href="episodes/shuffle/storyboard.md">分镜</a>
+            <a href="episodes/shuffle/math-notes.md">数学说明</a>
+            <a href="episodes/shuffle/episode.py">源码</a>
+            <a href="episodes/shuffle/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="5" data-search="fourier 傅里叶合成器">
+        <video controls preload="none" poster="episodes/fourier/dist/cover.png">
+          <source src="episodes/fourier/dist/fourier.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/fourier.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 05 · 8 场</div>
+          <h2>傅里叶合成器</h2>
+          <div class="episode-meta">80.000 秒 · 4.22 MiB</div>
+          <nav class="episode-links" aria-label="傅里叶合成器 交付文件">
+            <a href="episodes/fourier/dist/fourier.srt">字幕</a>
+            <a href="episodes/fourier/script.md">旁白稿</a>
+            <a href="episodes/fourier/storyboard.md">分镜</a>
+            <a href="episodes/fourier/math-notes.md">数学说明</a>
+            <a href="episodes/fourier/episode.py">源码</a>
+            <a href="episodes/fourier/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="5" data-search="littlewood ±1 序列的平坦度">
+        <video controls preload="none" poster="episodes/littlewood/dist/cover.png">
+          <source src="episodes/littlewood/dist/littlewood.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/littlewood.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 05 · 8 场</div>
+          <h2>±1 序列的平坦度</h2>
+          <div class="episode-meta">82.000 秒 · 4.67 MiB</div>
+          <nav class="episode-links" aria-label="±1 序列的平坦度 交付文件">
+            <a href="episodes/littlewood/dist/littlewood.srt">字幕</a>
+            <a href="episodes/littlewood/script.md">旁白稿</a>
+            <a href="episodes/littlewood/storyboard.md">分镜</a>
+            <a href="episodes/littlewood/math-notes.md">数学说明</a>
+            <a href="episodes/littlewood/episode.py">源码</a>
+            <a href="episodes/littlewood/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="5" data-search="mahler 正多边形与它的对偶">
+        <video controls preload="none" poster="episodes/mahler/dist/cover.png">
+          <source src="episodes/mahler/dist/mahler.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/mahler.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 05 · 8 场</div>
+          <h2>正多边形与它的对偶</h2>
+          <div class="episode-meta">80.000 秒 · 4.27 MiB</div>
+          <nav class="episode-links" aria-label="正多边形与它的对偶 交付文件">
+            <a href="episodes/mahler/dist/mahler.srt">字幕</a>
+            <a href="episodes/mahler/script.md">旁白稿</a>
+            <a href="episodes/mahler/storyboard.md">分镜</a>
+            <a href="episodes/mahler/math-notes.md">数学说明</a>
+            <a href="episodes/mahler/episode.py">源码</a>
+            <a href="episodes/mahler/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="5" data-search="latticeenergy 格点能量地图">
+        <video controls preload="none" poster="episodes/latticeenergy/dist/cover.png">
+          <source src="episodes/latticeenergy/dist/latticeenergy.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/latticeenergy.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 05 · 8 场</div>
+          <h2>格点能量地图</h2>
+          <div class="episode-meta">82.000 秒 · 3.89 MiB</div>
+          <nav class="episode-links" aria-label="格点能量地图 交付文件">
+            <a href="episodes/latticeenergy/dist/latticeenergy.srt">字幕</a>
+            <a href="episodes/latticeenergy/script.md">旁白稿</a>
+            <a href="episodes/latticeenergy/storyboard.md">分镜</a>
+            <a href="episodes/latticeenergy/math-notes.md">数学说明</a>
+            <a href="episodes/latticeenergy/episode.py">源码</a>
+            <a href="episodes/latticeenergy/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="5" data-search="propeller 螺旋桨游戏">
+        <video controls preload="none" poster="episodes/propeller/dist/cover.png">
+          <source src="episodes/propeller/dist/propeller.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/propeller.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 05 · 8 场</div>
+          <h2>螺旋桨游戏</h2>
+          <div class="episode-meta">80.000 秒 · 4.19 MiB</div>
+          <nav class="episode-links" aria-label="螺旋桨游戏 交付文件">
+            <a href="episodes/propeller/dist/propeller.srt">字幕</a>
+            <a href="episodes/propeller/script.md">旁白稿</a>
+            <a href="episodes/propeller/storyboard.md">分镜</a>
+            <a href="episodes/propeller/math-notes.md">数学说明</a>
+            <a href="episodes/propeller/episode.py">源码</a>
+            <a href="episodes/propeller/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="6" data-search="randomwalk 随机游走">
+        <video controls preload="none" poster="episodes/randomwalk/dist/cover.png">
+          <source src="episodes/randomwalk/dist/randomwalk.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/randomwalk.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 06 · 7 场</div>
+          <h2>随机游走</h2>
+          <div class="episode-meta">82.000 秒 · 3.98 MiB</div>
+          <nav class="episode-links" aria-label="随机游走 交付文件">
+            <a href="episodes/randomwalk/dist/randomwalk.srt">字幕</a>
+            <a href="episodes/randomwalk/script.md">旁白稿</a>
+            <a href="episodes/randomwalk/storyboard.md">分镜</a>
+            <a href="episodes/randomwalk/math-notes.md">数学说明</a>
+            <a href="episodes/randomwalk/episode.py">源码</a>
+            <a href="episodes/randomwalk/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="6" data-search="ising 伊辛模型：磁铁与温度">
+        <video controls preload="none" poster="episodes/ising/dist/cover.png">
+          <source src="episodes/ising/dist/ising.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/ising.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 06 · 7 场</div>
+          <h2>伊辛模型：磁铁与温度</h2>
+          <div class="episode-meta">82.000 秒 · 4.30 MiB</div>
+          <nav class="episode-links" aria-label="伊辛模型：磁铁与温度 交付文件">
+            <a href="episodes/ising/dist/ising.srt">字幕</a>
+            <a href="episodes/ising/script.md">旁白稿</a>
+            <a href="episodes/ising/storyboard.md">分镜</a>
+            <a href="episodes/ising/math-notes.md">数学说明</a>
+            <a href="episodes/ising/episode.py">源码</a>
+            <a href="episodes/ising/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="6" data-search="vdp 极限环：范德波尔振子">
+        <video controls preload="none" poster="episodes/vdp/dist/cover.png">
+          <source src="episodes/vdp/dist/vdp.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/vdp.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 06 · 7 场</div>
+          <h2>极限环：范德波尔振子</h2>
+          <div class="episode-meta">82.000 秒 · 4.21 MiB</div>
+          <nav class="episode-links" aria-label="极限环：范德波尔振子 交付文件">
+            <a href="episodes/vdp/dist/vdp.srt">字幕</a>
+            <a href="episodes/vdp/script.md">旁白稿</a>
+            <a href="episodes/vdp/storyboard.md">分镜</a>
+            <a href="episodes/vdp/math-notes.md">数学说明</a>
+            <a href="episodes/vdp/episode.py">源码</a>
+            <a href="episodes/vdp/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="6" data-search="catmap 猫映射">
+        <video controls preload="none" poster="episodes/catmap/dist/cover.png">
+          <source src="episodes/catmap/dist/catmap.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/catmap.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 06 · 7 场</div>
+          <h2>猫映射</h2>
+          <div class="episode-meta">82.000 秒 · 5.55 MiB</div>
+          <nav class="episode-links" aria-label="猫映射 交付文件">
+            <a href="episodes/catmap/dist/catmap.srt">字幕</a>
+            <a href="episodes/catmap/script.md">旁白稿</a>
+            <a href="episodes/catmap/storyboard.md">分镜</a>
+            <a href="episodes/catmap/math-notes.md">数学说明</a>
+            <a href="episodes/catmap/episode.py">源码</a>
+            <a href="episodes/catmap/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="6" data-search="standardmap 标准映射">
+        <video controls preload="none" poster="episodes/standardmap/dist/cover.png">
+          <source src="episodes/standardmap/dist/standardmap.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/standardmap.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 06 · 7 场</div>
+          <h2>标准映射</h2>
+          <div class="episode-meta">82.000 秒 · 6.34 MiB</div>
+          <nav class="episode-links" aria-label="标准映射 交付文件">
+            <a href="episodes/standardmap/dist/standardmap.srt">字幕</a>
+            <a href="episodes/standardmap/script.md">旁白稿</a>
+            <a href="episodes/standardmap/storyboard.md">分镜</a>
+            <a href="episodes/standardmap/math-notes.md">数学说明</a>
+            <a href="episodes/standardmap/episode.py">源码</a>
+            <a href="episodes/standardmap/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="7" data-search="billiard 台球桌">
+        <video controls preload="none" poster="episodes/billiard/dist/cover.png">
+          <source src="episodes/billiard/dist/billiard.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/billiard.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 07 · 8 场</div>
+          <h2>台球桌</h2>
+          <div class="episode-meta">82.000 秒 · 5.55 MiB</div>
+          <nav class="episode-links" aria-label="台球桌 交付文件">
+            <a href="episodes/billiard/dist/billiard.srt">字幕</a>
+            <a href="episodes/billiard/script.md">旁白稿</a>
+            <a href="episodes/billiard/storyboard.md">分镜</a>
+            <a href="episodes/billiard/math-notes.md">数学说明</a>
+            <a href="episodes/billiard/episode.py">源码</a>
+            <a href="episodes/billiard/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="7" data-search="bernoulli 伯努利卷积">
+        <video controls preload="none" poster="episodes/bernoulli/dist/cover.png">
+          <source src="episodes/bernoulli/dist/bernoulli.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/bernoulli.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 07 · 8 场</div>
+          <h2>伯努利卷积</h2>
+          <div class="episode-meta">84.000 秒 · 5.67 MiB</div>
+          <nav class="episode-links" aria-label="伯努利卷积 交付文件">
+            <a href="episodes/bernoulli/dist/bernoulli.srt">字幕</a>
+            <a href="episodes/bernoulli/script.md">旁白稿</a>
+            <a href="episodes/bernoulli/storyboard.md">分镜</a>
+            <a href="episodes/bernoulli/math-notes.md">数学说明</a>
+            <a href="episodes/bernoulli/episode.py">源码</a>
+            <a href="episodes/bernoulli/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="7" data-search="vdw 范德瓦尔登游戏">
+        <video controls preload="none" poster="episodes/vdw/dist/cover.png">
+          <source src="episodes/vdw/dist/vdw.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/vdw.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 07 · 8 场</div>
+          <h2>范德瓦尔登游戏</h2>
+          <div class="episode-meta">82.000 秒 · 3.74 MiB</div>
+          <nav class="episode-links" aria-label="范德瓦尔登游戏 交付文件">
+            <a href="episodes/vdw/dist/vdw.srt">字幕</a>
+            <a href="episodes/vdw/script.md">旁白稿</a>
+            <a href="episodes/vdw/storyboard.md">分镜</a>
+            <a href="episodes/vdw/math-notes.md">数学说明</a>
+            <a href="episodes/vdw/episode.py">源码</a>
+            <a href="episodes/vdw/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="7" data-search="crossing 交叉数游戏">
+        <video controls preload="none" poster="episodes/crossing/dist/cover.png">
+          <source src="episodes/crossing/dist/crossing.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/crossing.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 07 · 8 场</div>
+          <h2>交叉数游戏</h2>
+          <div class="episode-meta">84.000 秒 · 4.92 MiB</div>
+          <nav class="episode-links" aria-label="交叉数游戏 交付文件">
+            <a href="episodes/crossing/dist/crossing.srt">字幕</a>
+            <a href="episodes/crossing/script.md">旁白稿</a>
+            <a href="episodes/crossing/storyboard.md">分镜</a>
+            <a href="episodes/crossing/math-notes.md">数学说明</a>
+            <a href="episodes/crossing/episode.py">源码</a>
+            <a href="episodes/crossing/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="7" data-search="trianglerem 随机删三角形">
+        <video controls preload="none" poster="episodes/trianglerem/dist/cover.png">
+          <source src="episodes/trianglerem/dist/trianglerem.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/trianglerem.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 07 · 8 场</div>
+          <h2>随机删三角形</h2>
+          <div class="episode-meta">84.000 秒 · 4.85 MiB</div>
+          <nav class="episode-links" aria-label="随机删三角形 交付文件">
+            <a href="episodes/trianglerem/dist/trianglerem.srt">字幕</a>
+            <a href="episodes/trianglerem/script.md">旁白稿</a>
+            <a href="episodes/trianglerem/storyboard.md">分镜</a>
+            <a href="episodes/trianglerem/math-notes.md">数学说明</a>
+            <a href="episodes/trianglerem/episode.py">源码</a>
+            <a href="episodes/trianglerem/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="8" data-search="percolation 渗流">
+        <video controls preload="none" poster="episodes/percolation/dist/cover.png">
+          <source src="episodes/percolation/dist/percolation.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/percolation.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 08 · 8 场</div>
+          <h2>渗流</h2>
+          <div class="episode-meta">82.000 秒 · 6.12 MiB</div>
+          <nav class="episode-links" aria-label="渗流 交付文件">
+            <a href="episodes/percolation/dist/percolation.srt">字幕</a>
+            <a href="episodes/percolation/script.md">旁白稿</a>
+            <a href="episodes/percolation/storyboard.md">分镜</a>
+            <a href="episodes/percolation/math-notes.md">数学说明</a>
+            <a href="episodes/percolation/episode.py">源码</a>
+            <a href="episodes/percolation/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="8" data-search="fpp 首次通过渗流">
+        <video controls preload="none" poster="episodes/fpp/dist/cover.png">
+          <source src="episodes/fpp/dist/fpp.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/fpp.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 08 · 8 场</div>
+          <h2>首次通过渗流</h2>
+          <div class="episode-meta">82.000 秒 · 6.51 MiB</div>
+          <nav class="episode-links" aria-label="首次通过渗流 交付文件">
+            <a href="episodes/fpp/dist/fpp.srt">字幕</a>
+            <a href="episodes/fpp/script.md">旁白稿</a>
+            <a href="episodes/fpp/storyboard.md">分镜</a>
+            <a href="episodes/fpp/math-notes.md">数学说明</a>
+            <a href="episodes/fpp/episode.py">源码</a>
+            <a href="episodes/fpp/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="episode" data-batch="8" data-search="signmatrix ±1 矩阵什么时候奇异？">
+        <video controls preload="none" poster="episodes/signmatrix/dist/cover.png">
+          <source src="episodes/signmatrix/dist/signmatrix.mp4" type="video/mp4">
+          <source src="https://github.com/GeziP/openai-math-study/releases/download/videos-v1/signmatrix.mp4" type="video/mp4">
+        </video>
+        <div class="episode-body">
+          <div class="episode-kicker">批次 08 · 8 场</div>
+          <h2>±1 矩阵什么时候奇异？</h2>
+          <div class="episode-meta">82.000 秒 · 3.90 MiB</div>
+          <nav class="episode-links" aria-label="±1 矩阵什么时候奇异？ 交付文件">
+            <a href="episodes/signmatrix/dist/signmatrix.srt">字幕</a>
+            <a href="episodes/signmatrix/script.md">旁白稿</a>
+            <a href="episodes/signmatrix/storyboard.md">分镜</a>
+            <a href="episodes/signmatrix/math-notes.md">数学说明</a>
+            <a href="episodes/signmatrix/episode.py">源码</a>
+            <a href="episodes/signmatrix/verification.json">验收报告</a>
+          </nav>
+        </div>
+      </article>
+    </section>
+    <div class="empty" id="empty">没有匹配的视频。</div>
+  </main>
+  <footer>所有视频均为实验演示，不代替数学证明。离线打开本文件即可播放。</footer>
+  <script>
+    const search = document.getElementById('search');
+    const batch = document.getElementById('batch');
+    const cards = [...document.querySelectorAll('.episode')];
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      const selected = batch.value;
+      let visible = 0;
+      for (const card of cards) {
+        const matchesQuery = card.dataset.search.toLowerCase().includes(query);
+        const matchesBatch = selected === 'all' || card.dataset.batch === selected;
+        const show = matchesQuery && matchesBatch;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      count.textContent = `${visible} 支视频`;
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    search.addEventListener('input', applyFilters);
+    batch.addEventListener('change', applyFilters);
+  </script>
+</body>
+</html>

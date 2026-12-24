@@ -1,0 +1,270 @@
+{
+  "episode": "editdist",
+  "title": "两个词，最少改几步？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "3,687,407 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.1 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.7 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=4.50s, content_std=34.6, subtitle_pixels=3779, colors=459"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=14.00s, content_std=37.7, subtitle_pixels=4285, colors=616"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=25.50s, content_std=31.9, subtitle_pixels=1730, colors=536"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=38.00s, content_std=41.0, subtitle_pixels=2024, colors=525"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=50.50s, content_std=37.3, subtitle_pixels=1871, colors=640"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=63.50s, content_std=54.1, subtitle_pixels=5269, colors=427"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.00s, content_std=39.5, subtitle_pixels=4166, colors=578"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "3687407",
+      "bit_rate": "359747"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.1,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -16.7,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 4.5,
+      "content_std": 34.55,
+      "subtitle_pixels": 3779,
+      "sampled_colors": 459,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 14.0,
+      "content_std": 37.71,
+      "subtitle_pixels": 4285,
+      "sampled_colors": 616,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 25.5,
+      "content_std": 31.87,
+      "subtitle_pixels": 1730,
+      "sampled_colors": 536,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 38.0,
+      "content_std": 41.03,
+      "subtitle_pixels": 2024,
+      "sampled_colors": 525,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 50.5,
+      "content_std": 37.33,
+      "subtitle_pixels": 1871,
+      "sampled_colors": 640,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 63.5,
+      "content_std": 54.09,
+      "subtitle_pixels": 5269,
+      "sampled_colors": 427,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.0,
+      "content_std": 39.51,
+      "subtitle_pixels": 4166,
+      "sampled_colors": 578,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 9.0,
+      "text": "kitten → sitting，最少几步？"
+    },
+    {
+      "start": 9.0,
+      "end": 19.0,
+      "text": "保持 / 替换 / 插入 / 删除"
+    },
+    {
+      "start": 19.0,
+      "end": 32.0,
+      "text": "D(i,j)=min{…}"
+    },
+    {
+      "start": 32.0,
+      "end": 44.0,
+      "text": "k→s，e→i，插入 g"
+    },
+    {
+      "start": 44.0,
+      "end": 57.0,
+      "text": "只算 |i−j| ≤ w"
+    },
+    {
+      "start": 57.0,
+      "end": 70.0,
+      "text": "整表 56 格；带宽 1、2、4 共 98 格"
+    },
+    {
+      "start": 70.0,
+      "end": 82.0,
+      "text": "实验演示，不代替证明"
+    }
+  ]
+}

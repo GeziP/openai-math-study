@@ -1,0 +1,80 @@
+{
+  "id": "vdw",
+  "title": "范德瓦尔登游戏：颜色越多，越躲不开等差数列",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 20261223,
+  "output_bytes": 3917314,
+  "files": [
+    "audio-report.json",
+    "build.json",
+    "check-scene-01.png",
+    "check-scene-02.png",
+    "check-scene-03.png",
+    "check-scene-04.png",
+    "check-scene-05.png",
+    "check-scene-06.png",
+    "check-scene-07.png",
+    "check-scene-08.png",
+    "cover.png",
+    "mix-normalized.wav",
+    "mix.wav",
+    "silent.mp4",
+    "vdw.mp4",
+    "vdw.srt"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.114,
+      "end": 5.364
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 5.271,
+      "end": 12.521
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 9.02,
+      "end": 26.27
+    },
+    {
+      "scene": 4,
+      "start": 28.25,
+      "duration": 7.342,
+      "end": 35.592
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 7.702,
+      "end": 46.952
+    },
+    {
+      "scene": 6,
+      "start": 50.25,
+      "duration": 6.772,
+      "end": 57.022
+    },
+    {
+      "scene": 7,
+      "start": 61.25,
+      "duration": 6.457,
+      "end": 67.707
+    },
+    {
+      "scene": 8,
+      "start": 72.25,
+      "duration": 6.766,
+      "end": 79.016
+    }
+  ],
+  "audio_trim_db": -0.6
+}

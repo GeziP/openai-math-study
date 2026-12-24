@@ -1,0 +1,72 @@
+{
+  "episode": "billiard",
+  "seed": 20261223,
+  "sample_rate": 48000,
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 4.746,
+      "end": 4.996
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 5.878,
+      "end": 13.128
+    },
+    {
+      "scene": 3,
+      "start": 16.25,
+      "duration": 9.465,
+      "end": 25.715
+    },
+    {
+      "scene": 4,
+      "start": 27.25,
+      "duration": 9.41,
+      "end": 36.66
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 9.585,
+      "end": 48.835
+    },
+    {
+      "scene": 6,
+      "start": 50.25,
+      "duration": 5.86,
+      "end": 56.11
+    },
+    {
+      "scene": 7,
+      "start": 61.25,
+      "duration": 7.516,
+      "end": 68.766
+    },
+    {
+      "scene": 8,
+      "start": 72.25,
+      "duration": 7.05,
+      "end": 79.3
+    }
+  ],
+  "pre_normalize_peak": 0.72688,
+  "loudnorm": {
+    "first_pass": {
+      "input_i": "-20.83",
+      "input_tp": "-2.76",
+      "input_lra": "10.60",
+      "input_thresh": "-33.01",
+      "output_i": "-17.41",
+      "output_tp": "-2.00",
+      "output_lra": "7.90",
+      "output_thresh": "-28.85",
+      "normalization_type": "dynamic",
+      "target_offset": "1.41"
+    },
+    "second_pass_log": "[aist#0:0/pcm_s16le @ 000001d90696c780] Guessed Channel Layout: stereo\nInput #0, wav, from 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-07\\video\\lab-series\\episodes\\billiard\\dist\\mix.wav':\n  Duration: 00:01:22.00, bitrate: 1536 kb/s\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to 'E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-07\\video\\lab-series\\episodes\\billiard\\dist\\mix-normalized.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\nsize=     512KiB time=00:00:03.89 bitrate=1075.6kbits/s speed=7.16x elapsed=0:00:00.54    \nsize=    1536KiB time=00:00:09.09 bitrate=1382.8kbits/s speed=8.58x elapsed=0:00:01.06    \nsize=    2816KiB time=00:00:15.39 bitrate=1498.0kbits/s speed=9.75x elapsed=0:00:01.57    \nsize=    4864KiB time=00:00:27.29 bitrate=1459.6kbits/s speed=  13x elapsed=0:00:02.09    \nsize=    7680KiB time=00:00:42.09 bitrate=1494.4kbits/s speed=16.1x elapsed=0:00:02.61    \nsize=   10752KiB time=00:00:57.69 bitrate=1526.5kbits/s speed=18.4x elapsed=0:00:03.13    \nsize=   13312KiB time=00:01:11.99 bitrate=1514.6kbits/s speed=19.7x elapsed=0:00:03.65    \n[Parsed_loudnorm_0 @ 000001d904aaa840] \nInput Integrated:    -20.8 LUFS\nInput True Peak:      -2.8 dBTP\nInput LRA:            10.6 LU\nInput Threshold:     -33.0 LUFS\n\nOutput Integrated:   -16.6 LUFS\nOutput True Peak:     -2.0 dBTP\nOutput LRA:            8.6 LU\nOutput Threshold:    -28.0 LUFS\n\nNormalization Type:   Dynamic\nTarget Offset:        +0.6 LU\n[out#0/wav @ 000001d9049efe00] video:0KiB audio:15375KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000495%\nsize=   15375KiB time=00:01:22.00 bitrate=1536.0kbits/s speed=20.7x elapsed=0:00:03.96    \n"
+  },
+  "output": "E:\\gezi\\orca\\openai-math-study\\lab-video-preprod-07\\video\\lab-series\\episodes\\billiard\\dist\\billiard.mp4"
+}

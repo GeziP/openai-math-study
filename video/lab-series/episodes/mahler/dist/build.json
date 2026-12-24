@@ -1,0 +1,70 @@
+{
+  "id": "mahler",
+  "title": "正多边形与它的对偶：Mahler 体积",
+  "duration": 80.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 20261223,
+  "output_bytes": 4475053,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\cover.png",
+    "dist\\mahler.mp4",
+    "dist\\mahler.srt",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.02,
+      "end": 5.27
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 7.162,
+      "end": 14.412
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 8.249,
+      "end": 25.499
+    },
+    {
+      "scene": 4,
+      "start": 28.25,
+      "duration": 10.272,
+      "end": 38.522
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 8.715,
+      "end": 47.965
+    },
+    {
+      "scene": 6,
+      "start": 50.25,
+      "duration": 8.97,
+      "end": 59.22
+    },
+    {
+      "scene": 7,
+      "start": 61.25,
+      "duration": 7.683,
+      "end": 68.933
+    },
+    {
+      "scene": 8,
+      "start": 71.25,
+      "duration": 7.282,
+      "end": 78.531
+    }
+  ]
+}

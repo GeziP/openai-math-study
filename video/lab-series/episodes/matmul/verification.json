@@ -1,0 +1,270 @@
+{
+  "episode": "matmul",
+  "title": "矩阵乘法：Strassen 的 7 次乘法",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,169,827 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.4 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.8 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=5.00s, content_std=47.6, subtitle_pixels=5207, colors=626"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=15.50s, content_std=46.2, subtitle_pixels=3757, colors=634"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=27.50s, content_std=43.5, subtitle_pixels=2305, colors=655"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=40.50s, content_std=39.7, subtitle_pixels=7105, colors=959"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=54.00s, content_std=55.6, subtitle_pixels=4285, colors=1003"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=67.00s, content_std=36.4, subtitle_pixels=7743, colors=628"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.50s, content_std=47.4, subtitle_pixels=8836, colors=727"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "4169827",
+      "bit_rate": "416982"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.4,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -16.8,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 5.0,
+      "content_std": 47.62,
+      "subtitle_pixels": 5207,
+      "sampled_colors": 626,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 15.5,
+      "content_std": 46.17,
+      "subtitle_pixels": 3757,
+      "sampled_colors": 634,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 27.5,
+      "content_std": 43.54,
+      "subtitle_pixels": 2305,
+      "sampled_colors": 655,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 40.5,
+      "content_std": 39.74,
+      "subtitle_pixels": 7105,
+      "sampled_colors": 959,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 54.0,
+      "content_std": 55.57,
+      "subtitle_pixels": 4285,
+      "sampled_colors": 1003,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 67.0,
+      "content_std": 36.38,
+      "subtitle_pixels": 7743,
+      "sampled_colors": 628,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.5,
+      "content_std": 47.42,
+      "subtitle_pixels": 8836,
+      "sampled_colors": 727,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "2×2：8 次乘法，能不能变成 7 次？"
+    },
+    {
+      "start": 10.0,
+      "end": 21.0,
+      "text": "每个结果两次乘法。"
+    },
+    {
+      "start": 21.0,
+      "end": 34.0,
+      "text": "M3 + M5 = af + bh。"
+    },
+    {
+      "start": 34.0,
+      "end": 47.0,
+      "text": "7 个乘积 → 4 个结果；用加减法处理抵消。"
+    },
+    {
+      "start": 47.0,
+      "end": 61.0,
+      "text": "n = 2^k；普通 8^k，Strassen 7^k。"
+    },
+    {
+      "start": 61.0,
+      "end": 73.0,
+      "text": "乘法指数 3 → 2.807；总运算还要算加减法。"
+    },
+    {
+      "start": 73.0,
+      "end": 80.0,
+      "text": "实验演示不代替证明；打开矩阵乘法互动实验。"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "episode": "heilbronn",
+  "title": "点越多，最小的三角形越小？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "80.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 80.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "3,248,257 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.0 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-17.0 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=5.00s, content_std=25.3, subtitle_pixels=2976, colors=358"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=15.50s, content_std=27.6, subtitle_pixels=5350, colors=487"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=27.00s, content_std=27.1, subtitle_pixels=4064, colors=442"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=38.50s, content_std=24.2, subtitle_pixels=3302, colors=394"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=50.00s, content_std=25.0, subtitle_pixels=5884, colors=407"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=64.00s, content_std=27.2, subtitle_pixels=4864, colors=440"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=76.00s, content_std=24.4, subtitle_pixels=6462, colors=309"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "80.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "80.000000"
+      }
+    ],
+    "format": {
+      "duration": "80.000000",
+      "size": "3248257",
+      "bit_rate": "324825"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.0,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -17.0,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 5.0,
+      "content_std": 25.27,
+      "subtitle_pixels": 2976,
+      "sampled_colors": 358,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 15.5,
+      "content_std": 27.57,
+      "subtitle_pixels": 5350,
+      "sampled_colors": 487,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 27.0,
+      "content_std": 27.11,
+      "subtitle_pixels": 4064,
+      "sampled_colors": 442,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 38.5,
+      "content_std": 24.15,
+      "subtitle_pixels": 3302,
+      "sampled_colors": 394,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 50.0,
+      "content_std": 25.04,
+      "subtitle_pixels": 5884,
+      "sampled_colors": 407,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 64.0,
+      "content_std": 27.21,
+      "subtitle_pixels": 4864,
+      "sampled_colors": 440,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 76.0,
+      "content_std": 24.43,
+      "subtitle_pixels": 6462,
+      "sampled_colors": 309,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "六点，二十个三角形"
+    },
+    {
+      "start": 10.0,
+      "end": 21.0,
+      "text": "逐个检查 C(6,3)=20 个三角形"
+    },
+    {
+      "start": 21.0,
+      "end": 33.0,
+      "text": "max（min 三角形面积）"
+    },
+    {
+      "start": 33.0,
+      "end": 44.0,
+      "text": "Δ(6)=1/8；Δ(n)·n² ≈ 4～5"
+    },
+    {
+      "start": 44.0,
+      "end": 56.0,
+      "text": "模素数抛物线：保证不共线"
+    },
+    {
+      "start": 56.0,
+      "end": 72.0,
+      "text": "下界构造 ≠ 最优性证明"
+    },
+    {
+      "start": 72.0,
+      "end": 80.0,
+      "text": "数学小白导览 · 海尔布朗三角形"
+    }
+  ]
+}

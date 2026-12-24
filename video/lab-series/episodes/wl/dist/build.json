@@ -1,0 +1,72 @@
+{
+  "id": "wl",
+  "title": "颜色细化：Weisfeiler–Leman",
+  "duration": 80.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 133,
+  "output_bytes": 4364632,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\build.json",
+    "dist\\check-scene-01.png",
+    "dist\\check-scene-02.png",
+    "dist\\check-scene-03.png",
+    "dist\\check-scene-04.png",
+    "dist\\check-scene-05.png",
+    "dist\\check-scene-06.png",
+    "dist\\check-scene-07.png",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4",
+    "dist\\wl.mp4",
+    "dist\\wl.srt"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 7.834,
+      "end": 8.084
+    },
+    {
+      "scene": 2,
+      "start": 10.25,
+      "duration": 7.751,
+      "end": 18.001
+    },
+    {
+      "scene": 3,
+      "start": 21.25,
+      "duration": 7.907,
+      "end": 29.157
+    },
+    {
+      "scene": 4,
+      "start": 34.25,
+      "duration": 8.579,
+      "end": 42.829
+    },
+    {
+      "scene": 5,
+      "start": 47.25,
+      "duration": 8.216,
+      "end": 55.466
+    },
+    {
+      "scene": 6,
+      "start": 61.25,
+      "duration": 7.638,
+      "end": 68.888
+    },
+    {
+      "scene": 7,
+      "start": 73.25,
+      "duration": 5.498,
+      "end": 78.748
+    }
+  ]
+}

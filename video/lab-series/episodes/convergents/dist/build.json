@@ -1,0 +1,64 @@
+{
+  "id": "convergents",
+  "title": "连分数：最佳分数逼近",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 20261223,
+  "output_bytes": 3484757,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\convergents.mp4",
+    "dist\\convergents.srt",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 6.086,
+      "end": 6.336
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.902,
+      "end": 16.152
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 10.556,
+      "end": 27.806
+    },
+    {
+      "scene": 4,
+      "start": 29.25,
+      "duration": 11.126,
+      "end": 40.376
+    },
+    {
+      "scene": 5,
+      "start": 41.25,
+      "duration": 7.032,
+      "end": 48.282
+    },
+    {
+      "scene": 6,
+      "start": 53.25,
+      "duration": 11.988,
+      "end": 65.238
+    },
+    {
+      "scene": 7,
+      "start": 67.25,
+      "duration": 12.18,
+      "end": 79.43
+    }
+  ]
+}

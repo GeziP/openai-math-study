@@ -1,0 +1,72 @@
+{
+  "id": "matmul",
+  "title": "矩阵乘法：Strassen 的 7 次乘法",
+  "duration": 80.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 7,
+  "seed": 107,
+  "output_bytes": 4169827,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\build.json",
+    "dist\\check-scene-01.png",
+    "dist\\check-scene-02.png",
+    "dist\\check-scene-03.png",
+    "dist\\check-scene-04.png",
+    "dist\\check-scene-05.png",
+    "dist\\check-scene-06.png",
+    "dist\\check-scene-07.png",
+    "dist\\cover.png",
+    "dist\\matmul.mp4",
+    "dist\\matmul.srt",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 7.533,
+      "end": 7.783
+    },
+    {
+      "scene": 2,
+      "start": 10.25,
+      "duration": 8.005,
+      "end": 18.255
+    },
+    {
+      "scene": 3,
+      "start": 21.25,
+      "duration": 10.442,
+      "end": 31.692
+    },
+    {
+      "scene": 4,
+      "start": 34.25,
+      "duration": 8.408,
+      "end": 42.658
+    },
+    {
+      "scene": 5,
+      "start": 47.25,
+      "duration": 8.809,
+      "end": 56.059
+    },
+    {
+      "scene": 6,
+      "start": 61.25,
+      "duration": 9.553,
+      "end": 70.803
+    },
+    {
+      "scene": 7,
+      "start": 73.25,
+      "duration": 4.905,
+      "end": 78.155
+    }
+  ]
+}

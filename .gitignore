@@ -11,3 +11,8 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# 音视频大文件（成片托管至 GitHub Releases，本地保留用于播放与重渲染）
+video/**/dist/*.mp4
+video/**/voice/*.wav
+_release_videos/

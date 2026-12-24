@@ -1,0 +1,270 @@
+{
+  "episode": "subsetsum",
+  "title": "为什么把问题折半，就快得多？",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "84.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 84.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "3,845,863 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.9 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.8 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.9 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "7 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=4.50s, content_std=52.9, subtitle_pixels=2275, colors=472"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=14.00s, content_std=42.0, subtitle_pixels=1228, colors=690"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=25.00s, content_std=58.1, subtitle_pixels=3160, colors=569"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=37.50s, content_std=43.2, subtitle_pixels=3381, colors=500"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=50.50s, content_std=45.5, subtitle_pixels=1290, colors=436"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=64.00s, content_std=37.8, subtitle_pixels=4857, colors=608"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=77.50s, content_std=31.3, subtitle_pixels=4164, colors=413"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "7 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "84.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "84.000000"
+      }
+    ],
+    "format": {
+      "duration": "84.000000",
+      "size": "3845863",
+      "bit_rate": "366272"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.9,
+    "max_volume_dbfs": -1.9,
+    "integrated_lufs": -16.8,
+    "true_peak_dbfs": -1.9
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 4.5,
+      "content_std": 52.92,
+      "subtitle_pixels": 2275,
+      "sampled_colors": 472,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 14.0,
+      "content_std": 41.96,
+      "subtitle_pixels": 1228,
+      "sampled_colors": 690,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 25.0,
+      "content_std": 58.14,
+      "subtitle_pixels": 3160,
+      "sampled_colors": 569,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 37.5,
+      "content_std": 43.18,
+      "subtitle_pixels": 3381,
+      "sampled_colors": 500,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 50.5,
+      "content_std": 45.53,
+      "subtitle_pixels": 1290,
+      "sampled_colors": 436,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 64.0,
+      "content_std": 37.79,
+      "subtitle_pixels": 4857,
+      "sampled_colors": 608,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 77.5,
+      "content_std": 31.26,
+      "subtitle_pixels": 4164,
+      "sampled_colors": 413,
+      "file": "dist\\check-scene-07.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 9.0,
+      "text": "子集和：Σ aᵢ = T"
+    },
+    {
+      "start": 9.0,
+      "end": 19.0,
+      "text": "暴力：2ⁿ"
+    },
+    {
+      "start": 19.0,
+      "end": 31.0,
+      "text": "两半：各 2^(n/2) 个和"
+    },
+    {
+      "start": 31.0,
+      "end": 44.0,
+      "text": "x + y = T，两头往中间夹"
+    },
+    {
+      "start": 44.0,
+      "end": 57.0,
+      "text": "27 + 17 = 44"
+    },
+    {
+      "start": 57.0,
+      "end": 71.0,
+      "text": "2^(n/2) 时间 vs O(nT) 伪多项式"
+    },
+    {
+      "start": 71.0,
+      "end": 84.0,
+      "text": "实验演示，不代替证明"
+    }
+  ]
+}

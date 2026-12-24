@@ -1,0 +1,92 @@
+{
+  "id": "totient",
+  "title": "欧拉函数：哪些数会出现？",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 20261223,
+  "output_bytes": 4813636,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\build.json",
+    "dist\\check-scene-01.png",
+    "dist\\check-scene-02.png",
+    "dist\\check-scene-03.png",
+    "dist\\check-scene-04.png",
+    "dist\\check-scene-05.png",
+    "dist\\check-scene-06.png",
+    "dist\\check-scene-07.png",
+    "dist\\check-scene-08.png",
+    "dist\\cover.png",
+    "dist\\frame-039.00.png",
+    "dist\\frame-059.00.png",
+    "dist\\frame-070.50.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\preview-01.png",
+    "dist\\preview-02.png",
+    "dist\\preview-03.png",
+    "dist\\preview-04.png",
+    "dist\\preview-05.png",
+    "dist\\preview-06.png",
+    "dist\\preview-07.png",
+    "dist\\preview-08.png",
+    "dist\\preview-montage.png",
+    "dist\\silent.mp4",
+    "dist\\totient.mp4",
+    "dist\\totient.srt",
+    "dist\\verification-montage.png"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 5.796,
+      "end": 6.046
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 8.66,
+      "end": 15.91
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 11.158,
+      "end": 28.408
+    },
+    {
+      "scene": 4,
+      "start": 30.25,
+      "duration": 11.945,
+      "end": 42.195
+    },
+    {
+      "scene": 5,
+      "start": 43.25,
+      "duration": 7.803,
+      "end": 51.053
+    },
+    {
+      "scene": 6,
+      "start": 54.25,
+      "duration": 9.622,
+      "end": 63.872
+    },
+    {
+      "scene": 7,
+      "start": 65.25,
+      "duration": 9.788,
+      "end": 75.038
+    },
+    {
+      "scene": 8,
+      "start": 76.25,
+      "duration": 4.75,
+      "end": 81.0
+    }
+  ]
+}

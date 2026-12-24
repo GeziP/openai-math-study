@@ -1,0 +1,79 @@
+{
+  "id": "propeller",
+  "title": "螺旋桨游戏：分割高斯云",
+  "duration": 80.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 20261223,
+  "output_bytes": 4395868,
+  "files": [
+    "dist\\audio-report.json",
+    "dist\\build.json",
+    "dist\\check-scene-01.png",
+    "dist\\check-scene-02.png",
+    "dist\\check-scene-03.png",
+    "dist\\check-scene-04.png",
+    "dist\\check-scene-05.png",
+    "dist\\check-scene-06.png",
+    "dist\\check-scene-07.png",
+    "dist\\check-scene-08.png",
+    "dist\\cover.png",
+    "dist\\mix-normalized.wav",
+    "dist\\mix.wav",
+    "dist\\propeller.mp4",
+    "dist\\propeller.srt",
+    "dist\\silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 4.574,
+      "end": 4.824
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 9.311,
+      "end": 16.561
+    },
+    {
+      "scene": 3,
+      "start": 17.25,
+      "duration": 7.737,
+      "end": 24.987
+    },
+    {
+      "scene": 4,
+      "start": 28.25,
+      "duration": 7.4,
+      "end": 35.65
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 7.786,
+      "end": 47.036
+    },
+    {
+      "scene": 6,
+      "start": 49.25,
+      "duration": 7.43,
+      "end": 56.68
+    },
+    {
+      "scene": 7,
+      "start": 59.25,
+      "duration": 9.54,
+      "end": 68.79
+    },
+    {
+      "scene": 8,
+      "start": 70.25,
+      "duration": 7.865,
+      "end": 78.115
+    }
+  ]
+}

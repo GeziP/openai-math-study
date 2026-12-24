@@ -1,0 +1,288 @@
+{
+  "episode": "billiard",
+  "title": "台球桌：规则相同，命运不同",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "5,818,315 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-21.5 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-2.3 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-17.2 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-2.3 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=3.50s, content_std=39.2, subtitle_pixels=3716, colors=938"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=11.50s, content_std=31.2, subtitle_pixels=4013, colors=294"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=21.50s, content_std=38.8, subtitle_pixels=3524, colors=383"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=33.00s, content_std=37.1, subtitle_pixels=4192, colors=600"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=44.50s, content_std=53.0, subtitle_pixels=6437, colors=1882"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=55.50s, content_std=56.2, subtitle_pixels=6053, colors=2106"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=66.50s, content_std=30.6, subtitle_pixels=3893, colors=603"
+    },
+    {
+      "name": "scene_08_frame",
+      "passed": true,
+      "detail": "t=77.00s, content_std=39.4, subtitle_pixels=6494, colors=639"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "8 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "5818315",
+      "bit_rate": "567640"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -21.5,
+    "max_volume_dbfs": -2.3,
+    "integrated_lufs": -17.2,
+    "true_peak_dbfs": -2.3
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 3.5,
+      "content_std": 39.22,
+      "subtitle_pixels": 3716,
+      "sampled_colors": 938,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 11.5,
+      "content_std": 31.21,
+      "subtitle_pixels": 4013,
+      "sampled_colors": 294,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 21.5,
+      "content_std": 38.82,
+      "subtitle_pixels": 3524,
+      "sampled_colors": 383,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 33.0,
+      "content_std": 37.05,
+      "subtitle_pixels": 4192,
+      "sampled_colors": 600,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 44.5,
+      "content_std": 53.02,
+      "subtitle_pixels": 6437,
+      "sampled_colors": 1882,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 55.5,
+      "content_std": 56.17,
+      "subtitle_pixels": 6053,
+      "sampled_colors": 2106,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 66.5,
+      "content_std": 30.58,
+      "subtitle_pixels": 3893,
+      "sampled_colors": 603,
+      "file": "dist\\check-scene-07.png"
+    },
+    {
+      "scene": 8,
+      "timestamp": 77.0,
+      "content_std": 39.36,
+      "subtitle_pixels": 6494,
+      "sampled_colors": 639,
+      "file": "dist\\check-scene-08.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "同一颗球，三种命运？"
+    },
+    {
+      "start": 7.0,
+      "end": 16.0,
+      "text": "入射角等于反射角。"
+    },
+    {
+      "start": 16.0,
+      "end": 27.0,
+      "text": "圆：弦切同心小圆。"
+    },
+    {
+      "start": 27.0,
+      "end": 39.0,
+      "text": "椭圆：共焦焦散线。"
+    },
+    {
+      "start": 39.0,
+      "end": 50.0,
+      "text": "体育场：规则轨道与混沌并存。"
+    },
+    {
+      "start": 50.0,
+      "end": 61.0,
+      "text": "微扰圆：边界有序，内部复杂。"
+    },
+    {
+      "start": 61.0,
+      "end": 72.0,
+      "text": "展开：折线变直线。"
+    },
+    {
+      "start": 72.0,
+      "end": 82.0,
+      "text": "数学小白导览 · 互动实验：台球桌"
+    }
+  ]
+}

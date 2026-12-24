@@ -1,0 +1,81 @@
+{
+  "id": "billiard",
+  "title": "台球桌：规则相同，命运不同",
+  "duration": 82.0,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": 8,
+  "seed": 20261223,
+  "output_bytes": 5818315,
+  "files": [
+    "audio-report.json",
+    "billiard-trim.mp4",
+    "billiard.mp4",
+    "billiard.srt",
+    "build.json",
+    "check-scene-01.png",
+    "check-scene-02.png",
+    "check-scene-03.png",
+    "check-scene-04.png",
+    "check-scene-05.png",
+    "check-scene-06.png",
+    "check-scene-07.png",
+    "check-scene-08.png",
+    "cover.png",
+    "mix-normalized.wav",
+    "mix.wav",
+    "silent.mp4"
+  ],
+  "narration_clips": [
+    {
+      "scene": 1,
+      "start": 0.25,
+      "duration": 4.746,
+      "end": 4.996
+    },
+    {
+      "scene": 2,
+      "start": 7.25,
+      "duration": 5.878,
+      "end": 13.128
+    },
+    {
+      "scene": 3,
+      "start": 16.25,
+      "duration": 9.465,
+      "end": 25.715
+    },
+    {
+      "scene": 4,
+      "start": 27.25,
+      "duration": 9.41,
+      "end": 36.66
+    },
+    {
+      "scene": 5,
+      "start": 39.25,
+      "duration": 9.585,
+      "end": 48.835
+    },
+    {
+      "scene": 6,
+      "start": 50.25,
+      "duration": 5.86,
+      "end": 56.11
+    },
+    {
+      "scene": 7,
+      "start": 61.25,
+      "duration": 7.516,
+      "end": 68.766
+    },
+    {
+      "scene": 8,
+      "start": 72.25,
+      "duration": 7.05,
+      "end": 79.3
+    }
+  ],
+  "audio_trim_db": -0.6
+}

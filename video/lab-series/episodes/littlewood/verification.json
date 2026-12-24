@@ -1,0 +1,288 @@
+{
+  "episode": "littlewood",
+  "title": "±1 序列的平坦度：尖峰与旁瓣",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ffprobe",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "duration_range",
+      "passed": true,
+      "detail": "82.000s"
+    },
+    {
+      "name": "duration_match",
+      "passed": true,
+      "detail": "expected 82.000s"
+    },
+    {
+      "name": "resolution",
+      "passed": true,
+      "detail": "1920x1080"
+    },
+    {
+      "name": "frame_rate",
+      "passed": true,
+      "detail": "30/1 / 30/1"
+    },
+    {
+      "name": "video_codec",
+      "passed": true,
+      "detail": "h264 / yuv420p"
+    },
+    {
+      "name": "audio_codec",
+      "passed": true,
+      "detail": "aac / 48000Hz / 2ch"
+    },
+    {
+      "name": "file_size",
+      "passed": true,
+      "detail": "4,898,708 bytes"
+    },
+    {
+      "name": "full_decode",
+      "passed": true,
+      "detail": "no decode errors"
+    },
+    {
+      "name": "black_frames",
+      "passed": true,
+      "detail": "no black segments >= 0.25s"
+    },
+    {
+      "name": "mean_volume",
+      "passed": true,
+      "detail": "-20.7 dBFS"
+    },
+    {
+      "name": "peak_volume",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "integrated_loudness",
+      "passed": true,
+      "detail": "-16.6 LUFS"
+    },
+    {
+      "name": "true_peak",
+      "passed": true,
+      "detail": "-1.8 dBFS"
+    },
+    {
+      "name": "srt_scene_count",
+      "passed": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "srt_timing_and_text",
+      "passed": true,
+      "detail": "scene timing, ordering, text, and final duration"
+    },
+    {
+      "name": "cover",
+      "passed": true,
+      "detail": "(1920, 1080) RGB"
+    },
+    {
+      "name": "scene_01_frame",
+      "passed": true,
+      "detail": "t=3.50s, content_std=49.2, subtitle_pixels=6581, colors=1114"
+    },
+    {
+      "name": "scene_02_frame",
+      "passed": true,
+      "detail": "t=12.00s, content_std=28.8, subtitle_pixels=8649, colors=399"
+    },
+    {
+      "name": "scene_03_frame",
+      "passed": true,
+      "detail": "t=23.00s, content_std=50.6, subtitle_pixels=8161, colors=1087"
+    },
+    {
+      "name": "scene_04_frame",
+      "passed": true,
+      "detail": "t=34.50s, content_std=58.2, subtitle_pixels=8118, colors=917"
+    },
+    {
+      "name": "scene_05_frame",
+      "passed": true,
+      "detail": "t=45.50s, content_std=38.7, subtitle_pixels=8710, colors=394"
+    },
+    {
+      "name": "scene_06_frame",
+      "passed": true,
+      "detail": "t=56.50s, content_std=56.3, subtitle_pixels=9658, colors=709"
+    },
+    {
+      "name": "scene_07_frame",
+      "passed": true,
+      "detail": "t=67.50s, content_std=26.6, subtitle_pixels=7828, colors=340"
+    },
+    {
+      "name": "scene_08_frame",
+      "passed": true,
+      "detail": "t=77.50s, content_std=48.6, subtitle_pixels=8452, colors=721"
+    },
+    {
+      "name": "narration_files",
+      "passed": true,
+      "detail": "8 Chinese SAPI WAVs"
+    },
+    {
+      "name": "documentation",
+      "passed": true,
+      "detail": "script, storyboard, and math notes are nonempty"
+    }
+  ],
+  "media": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "duration": "82.000000"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "duration": "82.000000"
+      }
+    ],
+    "format": {
+      "duration": "82.000000",
+      "size": "4898708",
+      "bit_rate": "477922"
+    }
+  },
+  "audio": {
+    "mean_volume_dbfs": -20.7,
+    "max_volume_dbfs": -1.8,
+    "integrated_lufs": -16.6,
+    "true_peak_dbfs": -1.8
+  },
+  "samples": [
+    {
+      "scene": 1,
+      "timestamp": 3.5,
+      "content_std": 49.17,
+      "subtitle_pixels": 6581,
+      "sampled_colors": 1114,
+      "file": "dist\\check-scene-01.png"
+    },
+    {
+      "scene": 2,
+      "timestamp": 12.0,
+      "content_std": 28.82,
+      "subtitle_pixels": 8649,
+      "sampled_colors": 399,
+      "file": "dist\\check-scene-02.png"
+    },
+    {
+      "scene": 3,
+      "timestamp": 23.0,
+      "content_std": 50.59,
+      "subtitle_pixels": 8161,
+      "sampled_colors": 1087,
+      "file": "dist\\check-scene-03.png"
+    },
+    {
+      "scene": 4,
+      "timestamp": 34.5,
+      "content_std": 58.2,
+      "subtitle_pixels": 8118,
+      "sampled_colors": 917,
+      "file": "dist\\check-scene-04.png"
+    },
+    {
+      "scene": 5,
+      "timestamp": 45.5,
+      "content_std": 38.73,
+      "subtitle_pixels": 8710,
+      "sampled_colors": 394,
+      "file": "dist\\check-scene-05.png"
+    },
+    {
+      "scene": 6,
+      "timestamp": 56.5,
+      "content_std": 56.29,
+      "subtitle_pixels": 9658,
+      "sampled_colors": 709,
+      "file": "dist\\check-scene-06.png"
+    },
+    {
+      "scene": 7,
+      "timestamp": 67.5,
+      "content_std": 26.62,
+      "subtitle_pixels": 7828,
+      "sampled_colors": 340,
+      "file": "dist\\check-scene-07.png"
+    },
+    {
+      "scene": 8,
+      "timestamp": 77.5,
+      "content_std": 48.6,
+      "subtitle_pixels": 8452,
+      "sampled_colors": 721,
+      "file": "dist\\check-scene-08.png"
+    }
+  ],
+  "srt_entries": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "一串正负号，能画出多平的频谱？"
+    },
+    {
+      "start": 7.0,
+      "end": 17.0,
+      "text": "把 ±1 序列写成多项式，让 z 沿单位圆转一圈。"
+    },
+    {
+      "start": 17.0,
+      "end": 29.0,
+      "text": "全是 +1：能量集中在一点；随机序列也不平。"
+    },
+    {
+      "start": 29.0,
+      "end": 40.0,
+      "text": "Rudin–Shapiro 压住上限，Barker 13 压低旁瓣。"
+    },
+    {
+      "start": 40.0,
+      "end": 51.0,
+      "text": "错开序列，对应相乘再相加，就是自相关。"
+    },
+    {
+      "start": 51.0,
+      "end": 62.0,
+      "text": "长度 4 的 −+++：循环错开都正交，频谱四个等高峰。"
+    },
+    {
+      "start": 62.0,
+      "end": 73.0,
+      "text": "频谱上限与品质因数，不是同一把尺子。"
+    },
+    {
+      "start": 73.0,
+      "end": 82.0,
+      "text": "数学小白导览 · 互动实验：±1 序列的平坦度"
+    }
+  ]
+}
