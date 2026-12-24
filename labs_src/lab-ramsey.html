@@ -22,10 +22,10 @@
 (function () {
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var cv = Lab.canvas(stage, 640, 470), ctx = cv.ctx;
-  var MAXN = 17, n = 5, k = 3, col = [], i, j, cx = 320, cy = 235, R = 192;
+  var MAXN = 17, n = 5, k = 3, col = [], i, j, cx = 320, cy = 235, R = 192, rnd = Lab.rng(1);
   for (i = 0; i < MAXN; i++) col.push(new Int8Array(MAXN));
   function setC(a, b, c) { col[a][b] = col[b][a] = c; }
-  function randomize(from) { for (var a = from; a < MAXN; a++) for (var b = 0; b < a; b++) setC(a, b, Math.random() < 0.5 ? 1 : 0); }
+  function randomize(from) { for (var a = from; a < MAXN; a++) for (var b = 0; b < a; b++) setC(a, b, rnd() < 0.5 ? 1 : 0); }
   function pentagon() {                                  // 五边形（红）+ 五角星（蓝）
     for (var a = 0; a < 5; a++) for (var b = 0; b < a; b++) { var d = Math.min(a - b, 5 - (a - b)); setC(a, b, d === 1 ? 0 : 1); }
   }
@@ -88,7 +88,7 @@
           if (d < bestD) { bestD = d; bestE = [[a, b]]; } else if (d === bestD) bestE.push([a, b]);
         }
       }
-      var pick = Math.random() < 0.12 ? cand[Math.floor(Math.random() * cand.length)] : bestE[Math.floor(Math.random() * bestE.length)];
+      var pick = rnd() < 0.12 ? cand[rnd.int(cand.length)] : bestE[rnd.int(bestE.length)];
       var dd = pick.length === 3 ? pick[2] : bestD;
       setC(pick[0], pick[1], 1 - col[pick[0]][pick[1]]);
       cost += dd; steps++;

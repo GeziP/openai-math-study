@@ -26,7 +26,7 @@
   var c2 = Lab.canvas(stage, 640, 230), x2 = c2.ctx;
   var L = 121, H = 60, NN = L * L, SC = 3, X0 = 138, Y0 = 8;
   var wR = new Float32Array(NN), wD = new Float32Array(NN), dist = new Float64Array(NN), prev = new Int32Array(NN);
-  var kind = 'exp', t = 24, tMax = 40, geos = [], stat = null, circ = true, bm = Lab.bitmap(L, L), info = {};
+  var kind = 'exp', t = 24, tMax = 40, geos = [], stat = null, circ = true, bm = Lab.bitmap(L, L), info = {}, rnd = Lab.rng(1);
 
   var sK = Lab.select(panel, {
     label: '每条街的通行时间服从', value: 'exp',
@@ -53,7 +53,7 @@
   }
   function fillW(ln, ww, ddw) {
     var i, n2 = ln * ln;
-    for (i = 0; i < n2; i++) { ww[i] = wgen(Math.random); ddw[i] = wgen(Math.random); }
+    for (i = 0; i < n2; i++) { ww[i] = wgen(rnd); ddw[i] = wgen(rnd); }
   }
   /* 二叉堆 */
   function Heap(cap) {
@@ -108,7 +108,7 @@
     geos = [];
     for (k = 0; k < 30; k++) {
       for (tries = 0; tries < 200; tries++) {
-        a = Math.random() * Lab.TAU; rr = 0.97 * info.ra;
+        a = rnd() * Lab.TAU; rr = 0.97 * info.ra;
         x = Math.round(H + rr * Math.cos(a)); y = Math.round(H + rr * Math.sin(a));
         if (x >= 0 && x < L && y >= 0 && y < L && dist[y * L + x] <= t) { geos.push(pathTo(y * L + x)); break; }
       }

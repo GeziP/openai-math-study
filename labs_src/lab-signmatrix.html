@@ -27,10 +27,10 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 300), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 270), x2 = c2.ctx;
-  var n = 4, p = 0.5, M = [], exact = null, mc = {}, busy = false, geom = null;
+  var n = 4, p = 0.5, M = [], exact = null, mc = {}, busy = false, geom = null, rnd = Lab.rng(1);
 
   function newM() { var i; M = []; for (i = 0; i < n; i++) M.push(new Array(n).fill(1)); }
-  function randomM() { var i, j, s; for (i = 0; i < n; i++) for (j = i; j < n; j++) { s = Math.random() < p ? 1 : -1; M[i][j] = s; M[j][i] = s; } }
+  function randomM() { var i, j, s; for (i = 0; i < n; i++) for (j = i; j < n; j++) { s = rnd() < p ? 1 : -1; M[i][j] = s; M[j][i] = s; } }
 
   /* ---------- 行列式与秩 ---------- */
   function detExact(Mx) {                       /* 无分数的 Bareiss 消元，n ≤ 8 时全部是精确整数 */
@@ -161,7 +161,7 @@
       while (k <= 16 && performance.now() < tEnd) {
         S = k <= 12 ? 40000 : 60000; cnt = 0;
         for (t = 0; t < S; t++) {
-          for (i = 0; i < k; i++) for (j = i; j < k; j++) { s = Math.random() < pv ? 1 : -1; A[i * k + j] = s; A[j * k + i] = s; }
+          for (i = 0; i < k; i++) for (j = i; j < k; j++) { s = rnd() < pv ? 1 : -1; A[i * k + j] = s; A[j * k + i] = s; }
           if (singularFast(A, k)) cnt++;
         }
         out.push({ n: k, frac: cnt / S, hits: cnt, S: S }); k++;
@@ -204,7 +204,7 @@
     }
     while (tries < 400000 && performance.now() - tm < 800) {
       tries++;
-      for (i = 0; i < n; i++) for (j = i; j < n; j++) { s = Math.random() < p ? 1 : -1; M[i][j] = s; M[j][i] = s; }
+      for (i = 0; i < n; i++) for (j = i; j < n; j++) { s = rnd() < p ? 1 : -1; M[i][j] = s; M[j][i] = s; }
       if (detExact(M) === 0 && pairsSame(M).length === 0) { found = true; break; }
     }
     drawMat(found ? '试了 ' + tries + ' 张，找到一个：它奇异，却没有任何两行相同或相反。' : '试了 ' + tries + ' 张，没找到（也许这个大小里根本没有，或者概率太小）。');

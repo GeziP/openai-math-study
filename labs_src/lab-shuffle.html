@@ -26,17 +26,17 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 292), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 270), x2 = c2.ctx;
-  var N = 32, method = 'thorp', rows = [], view = 'tv', MAXR = 13, exactTV = null, succ = {}, busy = false;
+  var N = 32, method = 'thorp', rows = [], view = 'tv', MAXR = 13, exactTV = null, succ = {}, busy = false, rnd = Lab.rng(1);
 
   /* ---------- 两种洗牌 ---------- */
   function thorp(d) {
     var n = d.length, h = n / 2, e = new Array(n), i, b;
-    for (i = 0; i < h; i++) { b = Math.random() < 0.5; e[2 * i] = b ? d[i] : d[i + h]; e[2 * i + 1] = b ? d[i + h] : d[i]; }
+    for (i = 0; i < h; i++) { b = rnd() < 0.5; e[2 * i] = b ? d[i] : d[i + h]; e[2 * i + 1] = b ? d[i + h] : d[i]; }
     return e;
   }
   function riffle(d) {
     var n = d.length, f = [], k = 0, i, a = 0, b, e = new Array(n);
-    for (i = 0; i < n; i++) { f.push(Math.random() < 0.5); if (f[i]) k++; }
+    for (i = 0; i < n; i++) { f.push(rnd() < 0.5); if (f[i]) k++; }
     b = k;
     for (i = 0; i < n; i++) e[i] = f[i] ? d[a++] : d[b++];
     return e;

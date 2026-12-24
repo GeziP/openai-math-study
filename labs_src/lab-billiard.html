@@ -24,7 +24,7 @@
   var c1 = Lab.canvas(stage, 640, 300), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 290), x2 = c2.ctx;
   var shape = 'ellipse', par = 0.6, nb = 120, R = null, Rp = null, Rmax = 1, sc = 100, cx0 = 320, cy0 = 150, Ltot = 1, sTab = null, MM = 3000;
-  var seeds = [], seedPts = [], init = null, path = [], phaseTrk = [], preview = null, TAU = 2 * Math.PI;
+  var seeds = [], seedPts = [], init = null, path = [], phaseTrk = [], preview = null, TAU = 2 * Math.PI, rnd = Lab.rng(1);
 
   var sSh = Lab.select(panel, {
     label: '桌面形状', value: 'ellipse',
@@ -115,10 +115,10 @@
 
   /* ---------- 相图的种子 ---------- */
   function genSeeds() {
-    var r = Lab.rng(Math.floor(Math.random() * 1e9)), i;
+    var i;
     seeds = [];
-    for (i = 0; i < 28; i++) seeds.push([r(), r() * 2 - 1]);
-    for (i = 0; i < 8; i++) { seeds.push([r(), 0.9 + 0.09 * i / 7]); seeds.push([r(), -0.9 - 0.09 * i / 7]); }
+    for (i = 0; i < 28; i++) seeds.push([rnd(), rnd() * 2 - 1]);
+    for (i = 0; i < 8; i++) { seeds.push([rnd(), 0.9 + 0.09 * i / 7]); seeds.push([rnd(), -0.9 - 0.09 * i / 7]); }
   }
   function computeSeeds() {
     seedPts = seeds.map(function (sd) { var o = fromPhase(sd[0], sd[1]), res = run(o.px, o.py, o.dx, o.dy, 300); return res.ph; });
@@ -129,7 +129,7 @@
     launchRandom();
   }
   function launchRandom() {
-    var o = fromPhase(Math.random(), (Math.random() * 2 - 1) * 0.8);
+    var o = fromPhase(rnd(), (rnd() * 2 - 1) * 0.8);
     init = o; simulate(); draw();
   }
   function simulate() {
@@ -184,7 +184,7 @@
     move: function (p, st) { preview.ex = p.x; preview.ey = p.y; draw(); },
     up: function (p, st) {
       var ddx = p.x - preview.sx, ddy = -(p.y - preview.sy), L = Math.hypot(ddx, ddy);
-      if (L < 6) { var a = Math.random() * TAU; ddx = Math.cos(a); ddy = Math.sin(a); L = 1; }
+      if (L < 6) { var a = rnd() * TAU; ddx = Math.cos(a); ddy = Math.sin(a); L = 1; }
       init = { px: st.mx, py: st.my, dx: ddx / L, dy: ddy / L }; preview = null;
       simulate(); draw();
     }

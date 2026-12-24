@@ -329,21 +329,79 @@
     c.cv.addEventListener('pointercancel', end);
   };
 
-  /* ============================== 随机数 ============================== */
-  /* 可复现的随机数（mulberry32）：r() 返回 [0,1)；r.int(n)、r.normal()、r.pick(arr)、r.shuffle(arr) */
+  /* ============================== 随机数与分享 ============================== */
+  /* 生成一个新的 uint32 种子。种子只控制“通过相应 Lab.rng 生成器取得”的随机数；
+   * 不控制时间、用户输入、动画帧，或另一个独立生成器里的随机数。 */
+  Lab.randomSeed = function () {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0];
+    }
+    return Math.floor(Math.random() * 4294967296) >>> 0;
+  };
+  /* 可复现的随机数（mulberry32）：r() 返回 [0,1)；r.int(n)、r.normal()、r.pick(arr)、r.shuffle(arr)。
+   * reset() 回到当前种子起点；reset(newSeed) 换种子并回到起点；getSeed() 返回当前种子。 */
   Lab.rng = function (seed) {
-    var a = (seed == null ? (Math.random() * 4294967296) : seed) >>> 0;
+    var epoch = (seed == null ? Lab.randomSeed() : Number(seed)) >>> 0, a = epoch;
     function r() {
       a = (a + 0x6D2B79F5) | 0;
       var t = Math.imul(a ^ (a >>> 15), 1 | a);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     }
+    r.reset = function (nextSeed) { if (arguments.length) epoch = Number(nextSeed) >>> 0; a = epoch; };
+    r.getSeed = function () { return epoch; };
     r.int = function (n) { return Math.floor(r() * n); };
     r.normal = function () { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); };
     r.pick = function (arr) { return arr[Math.floor(r() * arr.length)]; };
     r.shuffle = function (arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; };
     return r;
+  };
+  Lab.resetRng = function (rng, seed) { rng.reset(seed); return rng; };
+
+  /* 离线 URL 参数：优先用标准 API，旧环境退回字符串解析。 */
+  Lab.urlParams = function () {
+    var query = String(window.location.href || '').split('#')[0].split('?')[1] || '', out = {};
+    if (window.URLSearchParams) {
+      var ps = new window.URLSearchParams(query);
+      ps.forEach(function (v, k) { out[k] = v; });
+      return out;
+    }
+    query.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var eq = pair.indexOf('='), k = eq < 0 ? pair : pair.slice(0, eq), v = eq < 0 ? '' : pair.slice(eq + 1);
+      function dec(s) { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return s; } }
+      out[dec(k)] = dec(v);
+    });
+    return out;
+  };
+  /* 把 params 写进当前页面地址，返回可直接分享的完整 URL；null 删除参数，其余值转成字符串。
+   * 只使用 URL 参数，不发起网络请求，file:// 离线页面也可用。 */
+  Lab.shareLink = function (params) {
+    var href = String(window.location.href || ''), hash = '', q = '';
+    if (window.URL) {
+      var u = new window.URL(href);
+      Object.keys(params || {}).forEach(function (k) {
+        if (params[k] == null) u.searchParams.delete(k);
+        else u.searchParams.set(k, String(params[k]));
+      });
+      return u.href;
+    }
+    var noHash = href.split('#'), base = noHash.shift(), bits = base.split('?'), pairs = [];
+    hash = noHash.length ? '#' + noHash.join('#') : '';
+    function dec(s) { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return s; } }
+    (bits[1] || '').split('&').forEach(function (pair) {
+      if (!pair) return;
+      var eq = pair.indexOf('='), k = eq < 0 ? pair : pair.slice(0, eq);
+      pairs.push([k, eq < 0 ? null : pair.slice(eq + 1)]);
+    });
+    Object.keys(params || {}).forEach(function (k) {
+      pairs = pairs.filter(function (pair) { return dec(pair[0]) !== k; });
+      if (params[k] != null) pairs.push([encodeURIComponent(k), encodeURIComponent(String(params[k]))]);
+    });
+    pairs.forEach(function (pair) { q += (q ? '&' : '') + pair[0] + (pair[1] == null ? '' : '=' + pair[1]); });
+    return bits[0] + (q ? '?' + q : '') + hash;
   };
 
   /* ============================== 数学小工具 ============================== */

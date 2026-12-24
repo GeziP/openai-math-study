@@ -23,19 +23,30 @@
 (function () {
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var cv = Lab.canvas(stage, 640, 500), ctx = cv.ctx;
-  var TAU = 2 * Math.PI, S = 440, OX = 100, OY = 14, bm = Lab.bitmap(S, S), K = 0.8, rnd = Lab.rng(5), seeds = [], mine = [], frac = 0, i;
+  var params = Lab.urlParams();
+  function numParam(name, fallback, min, max) {
+    var v = params[name] == null ? fallback : Number(params[name]);
+    return isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+  }
+  var TAU = 2 * Math.PI, S = 440, OX = 100, OY = 14, bm = Lab.bitmap(S, S);
+  var seed = numParam('seed', 5, 0, 4294967295) >>> 0, K = Math.round(numParam('K', 0.8, 0, 7) * 100) / 100;
+  var initialSeed = seed;
+  var rnd = Lab.rng(seed), seeds = [], mine = [], frac = 0, i;
   var NIT = 1200;
   function genSeeds() { seeds = []; for (var q = 0; q < 28; q++) seeds.push([Math.PI, TAU * (q + 0.5) / 28]); for (q = 0; q < 32; q++) seeds.push([rnd() * TAU, rnd() * TAU]); }
-  genSeeds();
 
-  var sK = Lab.slider(panel, { label: '踢的强度 K', min: 0, max: 7, step: 0.01, value: 0.8, fmt: function (v) { return Lab.fmt(v, 2); }, onInput: function (v) { K = v; recompute(); } });
+  var sK = Lab.slider(panel, { label: '踢的强度 K', min: 0, max: 7, step: 0.01, value: K, fmt: function (v) { return Lab.fmt(v, 2); }, onInput: function (v) { K = v; recompute(); } });
   var row = Lab.row(panel);
-  Lab.button(row, '🎲 换一批起点', function () { rnd = Lab.rng(Math.floor(Math.random() * 1e9)); genSeeds(); recompute(); }, 'pri');
+  Lab.button(row, '🎲 换一批起点', function () { seed = Lab.randomSeed(); rnd.reset(seed); recompute(); }, 'pri');
+  Lab.button(row, '重置', function () { seed = initialSeed; rnd.reset(seed); recompute(); });
+  Lab.button(row, '分享链接', function () {
+    window.prompt('复制分享链接：', Lab.shareLink({ seed: seed, K: K }));
+  });
   Lab.button(row, '清除我的轨道', function () { mine = []; draw(); });
   var row2 = Lab.row(panel);
   [0.5, 0.97, 1.5, 3, 6.5].forEach(function (k) { Lab.button(row2, 'K = ' + k, function () { K = k; sK.set(k, true); recompute(); }); });
   var out = Lab.out(panel);
-  Lab.hint(panel, '提示：点图中任意一点，放一条加粗的红色轨道（最多 6 条）。读数里的 λ 是沿这条轨道算 20000 步得到的数值估计。');
+  Lab.hint(panel, '提示：种子控制 32 个随机起点和混沌比例的随机抽样；分享链接会带上种子与 K，手动添加的轨道不包含在内。点图中任意一点可放一条加粗的红色轨道（最多 6 条），读数里的 λ 沿这条轨道算 20000 步得到。');
   Lab.onTheme(draw);
 
   function wrap(v) { return v - TAU * Math.floor(v / TAU); }
@@ -51,6 +62,7 @@
   }
   function recompute() {
     var C = Lab.colors(), bg = Lab.parseColor(C.card), d = bm.data, dark = Lab.isDark(), q, k, x, p, rgb, j, ix, iy;
+    rnd.reset(); genSeeds();
     for (j = 0; j < S * S; j++) { d[4 * j] = bg[0]; d[4 * j + 1] = bg[1]; d[4 * j + 2] = bg[2]; d[4 * j + 3] = 255; }
     for (q = 0; q < seeds.length; q++) {
       rgb = Lab.rgb((q * 47) % 360, 78, dark ? 64 : 44);
@@ -63,8 +75,8 @@
     }
     bm.flush();
     /* 混沌比例的估计 */
-    var r2 = Lab.rng(99), cnt = 0, tot = 200, lam;
-    for (q = 0; q < tot; q++) { lam = lyap(r2() * TAU, r2() * TAU, 4000); if (lam > 0.02) cnt++; }
+    var cnt = 0, tot = 200, lam;
+    for (q = 0; q < tot; q++) { lam = lyap(rnd() * TAU, rnd() * TAU, 4000); if (lam > 0.02) cnt++; }
     frac = cnt / tot;
     draw();
   }

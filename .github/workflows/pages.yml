@@ -33,6 +33,11 @@ jobs:
       - name: 文本处理单元测试
         run: python -m unittest discover -s tools -p "test_*.py" -v
 
+      - name: 实验数学测试与脚本检查
+        run: |
+          node tools/test_lab_math.js
+          python tools/check_lab_scripts.py
+
       - name: 严格构建（任何警告都算失败）
         # --site-url auto：按仓库名推出 https://<owner>.github.io/<repo>/，写入 canonical / 分享图 / sitemap
         run: python tools/build.py --strict --out _site --site-url auto

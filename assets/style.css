@@ -230,6 +230,25 @@ details.abs p { color: var(--ink2); font-size: 15px; line-height: 1.8; margin: 1
 .related a:hover { text-decoration: none; border-color: var(--accent); }
 .related .no { font-family: var(--mono); color: var(--muted); margin-right: 6px; font-size: 13px; }
 
+/* 学习关系：三类分组静态展示，离线时只依赖本页 HTML 与 localStorage 进度。 */
+.learning-graph { scroll-margin-top: 74px; }
+.learn-group { margin: 18px 0 0; }
+.learn-group > h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.5; color: var(--ink2); }
+.learn-group.prereq > h3 { color: var(--good-ink); }
+.learn-group.next > h3 { color: var(--accent-ink); }
+.learn-group.related > h3 { color: var(--lean-ink); }
+.learn-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+.learning-rel { min-width: 0; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 11px 14px; overflow-wrap: anywhere; }
+.learning-rel.prereq { border-left-color: var(--good-ink); }
+.learning-rel.next { border-left-color: var(--accent); }
+.learning-rel.related { border-left-color: var(--lean-ink); }
+.learning-rel > a { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; color: var(--ink); font-weight: 700; line-height: 1.6; }
+.learning-rel > a:hover { text-decoration: none; color: var(--accent-ink); }
+.learning-rel .learning-rel-title { min-width: 0; flex: 1 1 180px; }
+.learning-rel .no { font-family: var(--mono); color: var(--muted); margin-right: 6px; font-size: 12.5px; }
+.learning-rel .rel-state { flex: 0 0 auto; color: var(--good-ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.learning-rel > p { margin: 6px 0 0; color: var(--ink2); font-size: 14.5px; line-height: 1.75; }
+
 /* 学科页与艺术图 */
 .subj-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: center; margin: 8px 0 28px; }
 .subj-hero .art { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
@@ -289,6 +308,9 @@ footer .foot-meta { font-size: 13px; }
   .progress-row .sp { flex-basis: 100%; height: 0; }
   .prevnext { grid-template-columns: minmax(0, 1fr); }
   .filters { top: 0; position: static; }
+  .learning-graph { scroll-margin-top: 12px; }
+  .learn-list { grid-template-columns: minmax(0, 1fr); }
+  .learning-rel { padding: 10px 12px; }
   .labcard { flex-wrap: wrap; }
   .labcard .go { margin-left: 0; }
 }

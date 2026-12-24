@@ -40,6 +40,10 @@ try:
     import art  # 学科配图（程序化生成的 SVG）
 except Exception:  # 配图是锦上添花，缺失时退回 emoji
     art = None
+try:
+    import learning_graph
+except Exception:  # 校验器缺失时给出明确错误，而不是静默跳过关系数据
+    learning_graph = None
 
 STRICT = False
 WARN = []
@@ -666,6 +670,32 @@ def path_steps(path_str):
     return '<ol class="steps">%s</ol>' % "".join(lis)
 
 
+def learning_graph_sections(node_id, graph, guides):
+    if not graph:
+        return ""
+    labels = (("prereq", "读之前先看"), ("next", "接下来读"), ("related", "为什么相关"))
+    by_kind = learning_graph.relations_for(graph, node_id)
+    groups = []
+    for kind, label in labels:
+        rels = by_kind[kind]
+        if not rels:
+            continue
+        items = []
+        for rel in rels:
+            target = guides[rel["other"]]["f"]["zh"]
+            items.append('<li class="learning-rel %s"><a href="%s.html" data-learning-id="%s">'
+                         '<span class="learning-rel-title"><span class="no">%s</span>%s</span>'
+                         '<span class="rel-state" hidden>已学</span></a><p>%s</p></li>'
+                         % (kind, rel["other"], rel["other"], rel["other"], rich(target), rich(rel["reason"])))
+        groups.append('<div class="learn-group %s"><h3>%s</h3><ul class="learn-list">%s</ul></div>'
+                      % (kind, label, "".join(items)))
+    if not groups:
+        return ""
+    return ('<section class="blk learning-graph" id="learning-graph" aria-labelledby="learning-graph-title">'
+            '<h2 id="learning-graph-title"><span class="ic">🕸️</span>按学习关系继续读</h2>%s</section>'
+            % "".join(groups))
+
+
 _lab_cache = {}
 
 
@@ -679,7 +709,7 @@ def lab_exists(lab):
 # ----------------------------------------------------------------------------
 # 页面：单个问题
 # ----------------------------------------------------------------------------
-def page_problem(fam, g, subj, prev_f, next_f, gloss, same_subject, guides):
+def page_problem(fam, g, subj, prev_f, next_f, gloss, same_subject, guides, learning=None):
     f = g["f"]
     base = "../"
     hue = subj["hue"]
@@ -715,6 +745,7 @@ def page_problem(fam, g, subj, prev_f, next_f, gloss, same_subject, guides):
         parts.append('<section class="blk"><div class="labcard"><span class="ic">%s</span><div><b>互动实验：%s</b><p>%s</p></div>'
                      '<a class="go" href="%slabs/%s.html">打开实验 →</a></div></section>' % (ic, esc(t), esc(d), base, f["lab"]))
     parts.append('<section class="blk"><h2><span class="ic">🪜</span>从零开始的学习路径</h2>%s</section>' % path_steps(f["path"]))
+    parts.append(learning_graph_sections(fam["id"], learning, guides))
     parts.append('<section class="blk"><h2><span class="ic">🔎</span>继续探索：搜这些关键词</h2>%s</section>' % kw_chips(f["kw"]))
 
     rel = [x for x in same_subject if x["id"] != fam["id"]]
@@ -1380,6 +1411,12 @@ def main(argv=None):
     fams = data["families"]
     guides, gloss, prim = load_sources()
     used = validate(fams, guides, gloss)
+    if learning_graph is None:
+        sys.exit("无法导入 tools/learning_graph.py，学习关系数据未校验。")
+    try:
+        learning = learning_graph.load_graph(os.path.join(SG, "data", "learning-graph.json"), set(guides))
+    except learning_graph.LearningGraphError as exc:
+        sys.exit("学习关系数据无效：\n" + "\n".join("  - " + x for x in exc.errors))
 
     order = [s["id"] for s in data["subjects"]]  # 与 overview 相同的学科顺序
     subjects = []
@@ -1460,7 +1497,7 @@ def main(argv=None):
         same = [{"id": x["id"]} for x in items if x["s"] == subj["id"]]
         prev_f = {"id": sids[n - 1]} if n > 0 else None
         next_f = {"id": sids[n + 1]} if n + 1 < len(sids) else None
-        write("p/%s.html" % fid, page_problem(fam, guides[fid], subj, prev_f, next_f, gloss, same, guides))
+        write("p/%s.html" % fid, page_problem(fam, guides[fid], subj, prev_f, next_f, gloss, same, guides, learning))
     for s in subjects:
         its = sorted([x for x in items if x["s"] == s["id"]], key=lambda x: (x["lv"], x["id"]))
         write("s/%d.html" % s["id"], page_subject(s, its, guides, prim, gloss))

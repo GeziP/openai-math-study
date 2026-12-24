@@ -26,16 +26,16 @@
   var c1 = Lab.canvas(stage, 640, 330), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 260), x2 = c2.ctx;
   var AC = 4.267, SIZES = [20, 50, 100], SCOL = ['accent', 'good', 'warn'];
-  var n = 20, alpha = 4.0, inst = null, scan = null, scanning = false, view = 'p';
+  var n = 20, alpha = 4.0, inst = null, scan = null, scanning = false, view = 'p', rnd = Lab.rng(1);
 
   /* ---------- 随机 3-SAT ---------- */
   function randFormula(nv, m) {
     var cl = [], i, a, b, c;
     for (i = 0; i < m; i++) {
-      a = (Math.random() * nv) | 0;
-      do { b = (Math.random() * nv) | 0; } while (b === a);
-      do { c = (Math.random() * nv) | 0; } while (c === a || c === b);
-      cl.push([(Math.random() < 0.5 ? 1 : -1) * (a + 1), (Math.random() < 0.5 ? 1 : -1) * (b + 1), (Math.random() < 0.5 ? 1 : -1) * (c + 1)]);
+      a = rnd.int(nv);
+      do { b = rnd.int(nv); } while (b === a);
+      do { c = rnd.int(nv); } while (c === a || c === b);
+      cl.push([(rnd() < 0.5 ? 1 : -1) * (a + 1), (rnd() < 0.5 ? 1 : -1) * (b + 1), (rnd() < 0.5 ? 1 : -1) * (c + 1)]);
     }
     return cl;
   }
@@ -112,14 +112,14 @@
   /* ---------- 局部搜索：尽量少违约（只用来画"无解时的最好拨法"） ---------- */
   function walk(nv, cl, flips) {
     var a = new Int8Array(nv + 1), i, c, q, best = 1e9, ba = null, unsat = [], f, pos, w, vv, bc, cnt;
-    for (i = 1; i <= nv; i++) a[i] = Math.random() < 0.5 ? 1 : -1;
+    for (i = 1; i <= nv; i++) a[i] = rnd() < 0.5 ? 1 : -1;
     function holds(cc) { var r; for (r = 0; r < cc.length; r++) if ((cc[r] > 0) === (a[cc[r] > 0 ? cc[r] : -cc[r]] > 0)) return true; return false; }
     for (f = 0; f < flips; f++) {
       unsat.length = 0;
       for (c = 0; c < cl.length; c++) if (!holds(cl[c])) unsat.push(c);
       if (unsat.length < best) { best = unsat.length; ba = Int8Array.from(a); if (best === 0) break; }
-      c = unsat[(Math.random() * unsat.length) | 0];
-      if (Math.random() < 0.4) { vv = Math.abs(cl[c][(Math.random() * 3) | 0]); }
+      c = unsat[rnd.int(unsat.length)];
+      if (rnd() < 0.4) { vv = Math.abs(cl[c][rnd.int(3)]); }
       else {
         bc = 1e9; vv = 0;
         for (q = 0; q < 3; q++) {

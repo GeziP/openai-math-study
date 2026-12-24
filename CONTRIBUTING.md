@@ -17,7 +17,8 @@
 | `src/18-primers.txt` | 每个学科的“它在研究什么”导读 |
 | `src/roadmap.html` | 学习路线图（整页 HTML 片段；里面的数字写成 `{{n}}`、`{{count:13}}` 这样的占位符，构建时按数据现算，占位符列表见 `tools/build.py` 的 `roadmap_numbers`） |
 | `labs_src/lab-<id>.html` | 互动实验的中间部分（HTML + 脚本） |
-| `data/` | 上游的家族与论文清单，由 `tools/sync_upstream.py` 生成，**不要手改** |
+| `data/families.json`、`data/upstream.json` | 上游的家族与论文清单，由 `tools/sync_upstream.py` 生成，**不要手改** |
+| `data/learning-graph.json` | 问题之间的学习关系，手工维护，构建时自动校验 |
 | `docs/img/` | README 里的 4 张截图，和记录拍摄时数字的 `shots.json`，由 `tools/shots.py` 生成，**不要手改** |
 | `tools/` | 生成器与检查脚本（只用 Python 标准库；检查公式需要 Node） |
 | `assets/` | 样式、脚本、KaTeX（离线收录） |
@@ -65,10 +66,17 @@ python tools/preview.py                 # 在 http://127.0.0.1:8770/openai-math-
 python tools/check_site.py _site        # 检查链接、锚点、页面结构（含“链接/按钮里不能再套链接”）
 node tools/check_math.js _site          # 把所有公式用 KaTeX 渲染一遍
 python -m unittest discover -s tools -p "test_*.py"    # 单元测试
+python tools/learning_graph.py data/learning-graph.json    # 校验学习关系
+node tools/test_lab_math.js           # 互动实验公共数学函数测试
+python tools/check_lab_scripts.py     # 检查所有实验内联脚本语法
 python tools/shots.py                   # 重拍 README 截图（上游更新后才需要；要本机有 Chrome 或 Edge）
 ```
 
 提交 PR 前请至少跑通 `build.py --strict`。CI 会再把上面的检查全部跑一遍。
+
+## 新增学习关系
+
+编辑 `data/learning-graph.json`，为问题页添加 `prereq`（先备）、`next`（下一步）或 `related`（相关）关系，并写清学习理由。每个节点保持 1～3 条关系；先备与下一步关系不能形成循环。改完运行 `python tools/learning_graph.py data/learning-graph.json`，再重新构建检查页面展示。
 
 ## 同步上游
 

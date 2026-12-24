@@ -23,7 +23,7 @@
   var stage = Lab.$('#stage'), panel = Lab.$('#panel');
   var c1 = Lab.canvas(stage, 640, 340), x1 = c1.ctx;
   var c2 = Lab.canvas(stage, 640, 200), x2 = c2.ctx;
-  var st = { a: 0, b: 0, g: [], s: null, msg: '' }, scan = null;
+  var st = { a: 0, b: 0, g: [], s: null, msg: '' }, scan = null, rnd = Lab.rng(1);
 
   /* ---------- 算法 ---------- */
   function greedy(a, b) {                       // 贪心：每次取最大的单位分数（BigInt，不约分也不影响取值）
@@ -63,10 +63,10 @@
   var nb = Lab.number(panel, { label: '分母 b（真分数 a < b）', min: 2, max: 9999, value: 17, onInput: upd });
   var row = Lab.row(panel);
   Lab.button(row, '🎲 随机一个', function () {
-    var b = 5 + Math.floor(Math.random() * 115), a = 1 + Math.floor(Math.random() * (b - 1));
+    var b = 5 + rnd.int(115), a = 1 + rnd.int(b - 1);
     na.set(a, true); nb.set(b, true); upd();
   }, 'pri');
-  Lab.button(row, '4/n 试试', function () { na.set(4, true); nb.set(5 + Math.floor(Math.random() * 90), true); upd(); });
+  Lab.button(row, '4/n 试试', function () { na.set(4, true); nb.set(5 + rnd.int(90), true); upd(); });
   var out = Lab.out(panel);
   Lab.heading(panel, '批量扫描');
   var sB = Lab.slider(panel, { label: '分母不超过 B', min: 20, max: 300, step: 10, value: 100, onInput: function () { } });
