@@ -86,6 +86,18 @@ class RealMarkup(unittest.TestCase):
         self.assertEqual(first.count('class="card-main"'), 1)
         self.assertGreater(first.index('<p class="rel">'), first.index("</a>"))
 
+    def test_videos_cover_all_labs_and_have_no_nested_links(self):
+        videos = build.load_videos()
+        self.assertEqual(set(videos.keys()), set(build.LAB_META.keys()))
+        used_by = {lab: ["001"] for lab in build.LAB_META}
+        items_by_id = {"001": {"zh": "示例问题"}}
+        vhtml = build.page_videos(videos, used_by, items_by_id)
+        self.assertEqual(parse(vhtml).nested, [])
+        self.assertEqual(vhtml.count('class="video-card"'), len(build.LAB_META))
+        lhtml = build.page_lab("primes", "<p>lab</p>", used_by, items_by_id, video=videos["primes"])
+        self.assertIn('id="video"', lhtml)
+        self.assertEqual(parse(lhtml).nested, [])
+
 
 if __name__ == "__main__":
     unittest.main()

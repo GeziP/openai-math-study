@@ -51,6 +51,8 @@ OUT = os.path.join(SG, "_site")        # 输出目录，main() 里按 --out 覆�
 SITE_URL = ""                          # 线上根地址（以 / 结尾）；空 = 离线版
 REPO = os.environ.get("GITHUB_REPOSITORY", "GeziP/openai-math-study")
 REPO_URL = "https://github.com/" + REPO
+VIDEO_RELEASE_TAG = "videos-v1"
+VIDEO_BASE = REPO_URL + "/releases/download/" + VIDEO_RELEASE_TAG + "/"
 UPSTREAM = "openai/math"
 UP_URL = "https://github.com/" + UPSTREAM
 UP_BLOB = UP_URL + "/blob/main/"       # 上游文件的网页地址前缀
@@ -369,7 +371,7 @@ def validate(fams, guides, gloss):
 # ----------------------------------------------------------------------------
 NAV = [("index.html", "首页", "home"), ("problems.html", "全部问题", "problems"), ("roadmap.html", "学习路线", "roadmap"),
        ("subjects.html", "学科", "subjects"), ("glossary.html", "词汇表", "glossary"), ("labs/index.html", "实验室", "labs"),
-       ("about.html", "关于", "about")]
+       ("videos.html", "视频", "videos"), ("about.html", "关于", "about")]
 
 
 _GREEK_NAMES = ("alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi rho sigma tau "
@@ -706,6 +708,97 @@ def lab_exists(lab):
     return _lab_cache[lab]
 
 
+def load_videos():
+    """读取全部 39 支科普视频元数据（1 支 chaos-game 参考样片 + 38 支 lab-series），按实验 id 建立索引。"""
+    videos = {}
+    chaos_dir = os.path.join(SG, "video", "chaos-game")
+    chaos_cover = os.path.join(chaos_dir, "dist", "cover.png")
+    if os.path.isdir(chaos_dir):
+        if not os.path.exists(chaos_cover):
+            warn("缺少视频封面：%s" % os.path.relpath(chaos_cover, SG))
+        videos["chaos"] = {
+            "id": "chaos-game",
+            "lab": "chaos",
+            "batch": 0,
+            "title": LAB_META["chaos"][0],
+            "video_title": "随机丢点，为什么长出数学分形？",
+            "duration": 75.0,
+            "scenes": 7,
+            "asset": "chaos-game.mp4",
+            "cover_src": chaos_cover,
+            "cover_rel": "assets/video-covers/chaos.png",
+            "src_dir": "video/chaos-game",
+            "srt_path": "video/chaos-game/dist/chaos-game.srt",
+            "notes_path": "video/chaos-game/README.md",
+            "code_path": "video/chaos-game/render.py",
+        }
+    manifest_path = os.path.join(SG, "video", "lab-series", "manifest.json")
+    if not os.path.exists(manifest_path):
+        warn("缺少 video/lab-series/manifest.json")
+        return videos
+    with open(manifest_path, encoding="utf-8") as f:
+        manifest = json.load(f)
+    for item in manifest.get("episodes", []):
+        eid = item["id"]
+        ep_dir = os.path.join(SG, "video", "lab-series", "episodes", eid)
+        cover_src = os.path.join(ep_dir, "dist", "cover.png")
+        ver_path = os.path.join(ep_dir, "verification.json")
+        build_path = os.path.join(ep_dir, "dist", "build.json")
+        if not os.path.exists(cover_src):
+            warn("缺少视频封面：%s" % os.path.relpath(cover_src, SG))
+        duration, scenes = 0.0, 0
+        video_title = item["title"]
+        if os.path.exists(ver_path):
+            with open(ver_path, encoding="utf-8") as vf:
+                rep = json.load(vf)
+            duration = float(rep.get("media", {}).get("format", {}).get("duration", 0.0))
+            scenes = len(rep.get("srt_entries", []))
+            video_title = rep.get("title") or video_title
+        if os.path.exists(build_path):
+            with open(build_path, encoding="utf-8") as bf:
+                binfo = json.load(bf)
+            video_title = binfo.get("title") or video_title
+        videos[eid] = {
+            "id": eid,
+            "lab": eid,
+            "batch": int(item["batch"]),
+            "title": item["title"],
+            "video_title": video_title,
+            "duration": duration,
+            "scenes": scenes,
+            "asset": eid + ".mp4",
+            "cover_src": cover_src,
+            "cover_rel": "assets/video-covers/%s.png" % eid,
+            "src_dir": "video/lab-series/episodes/" + eid,
+            "srt_path": "video/lab-series/episodes/%s/dist/%s.srt" % (eid, eid),
+            "notes_path": "video/lab-series/episodes/%s/math-notes.md" % eid,
+            "code_path": "video/lab-series/episodes/%s/episode.py" % eid,
+        }
+    return videos
+
+
+def copy_video_covers(videos):
+    """把 39 张视频封面拷贝到 OUT/assets/video-covers/（增量拷贝）。"""
+    n = 0
+    for v in videos.values():
+        sp = v["cover_src"]
+        if not os.path.exists(sp):
+            continue
+        rel = v["cover_rel"]
+        dp = os.path.join(OUT, rel)
+        WRITTEN.add(rel)
+        n += 1
+        if os.path.exists(dp) and filecmp.cmp(sp, dp, shallow=True):
+            continue
+        os.makedirs(os.path.dirname(dp), exist_ok=True)
+        shutil.copy2(sp, dp)
+    return n
+
+
+def video_url(video):
+    return VIDEO_BASE + video["asset"]
+
+
 # ----------------------------------------------------------------------------
 # 页面：单个问题
 # ----------------------------------------------------------------------------
@@ -743,7 +836,9 @@ def page_problem(fam, g, subj, prev_f, next_f, gloss, same_subject, guides, lear
     if f.get("lab") and lab_exists(f["lab"]):
         t, ic, d = LAB_META[f["lab"]]
         parts.append('<section class="blk"><div class="labcard"><span class="ic">%s</span><div><b>互动实验：%s</b><p>%s</p></div>'
-                     '<a class="go" href="%slabs/%s.html">打开实验 →</a></div></section>' % (ic, esc(t), esc(d), base, f["lab"]))
+                     '<div class="labcard-actions"><a class="go" href="%slabs/%s.html">打开实验 →</a>'
+                     '<a class="go video-go" href="%slabs/%s.html#video">🎬 科普短片</a></div></div></section>'
+                     % (ic, esc(t), esc(d), base, f["lab"], base, f["lab"]))
     parts.append('<section class="blk"><h2><span class="ic">🪜</span>从零开始的学习路径</h2>%s</section>' % path_steps(f["path"]))
     parts.append(learning_graph_sections(fam["id"], learning, guides))
     parts.append('<section class="blk"><h2><span class="ic">🔎</span>继续探索：搜这些关键词</h2>%s</section>' % kw_chips(f["kw"]))
@@ -1087,7 +1182,7 @@ def page_glossary(gloss, used, guides):
                   desc="%d 个数学词条：用大白话解释，点问题页里的“先备积木”会跳到这里。" % len(gloss))
 
 
-def page_labs(used_by):
+def page_labs(used_by, videos=None):
     cards = []
     for lab, (t, ic, d) in LAB_META.items():
         ok = lab_exists(lab)
@@ -1100,18 +1195,126 @@ def page_labs(used_by):
             "a" if ok else "div", (' href="%s.html"' % lab) if ok else "", ic, esc(t), esc(d), "a" if ok else "div")
         cards.append('<div class="subj-card lab-card" style="--sc:hsl(150 55%%45%%)%s">%s<p class="rel">相关问题：%s</p></div>' % (
             "" if ok else ";opacity:.5", main, links or "—"))
-    body = '<main class="page"><div class="wrap"><h1 class="title">互动实验室</h1><p style="color:var(--ink2)">能动手的地方不要只看。每个实验都是单个网页，不用联网，直接在浏览器里玩。</p><div class="subj-grid">%s</div></div></main>' % "".join(cards)
+    vbanner = ""
+    if videos:
+        vbanner = ('<div class="video-banner"><span>🎬 全部 %d 个互动实验均配有 75～84 秒中文科普短片（配音 + 字幕 + 原创音轨）。</span>'
+                   '<a class="btn" href="../videos.html">浏览视频合集 →</a></div>' % len(videos))
+    body = '<main class="page"><div class="wrap"><h1 class="title">互动实验室</h1><p style="color:var(--ink2)">能动手的地方不要只看。每个实验都是单个网页，不用联网，直接在浏览器里玩。</p>%s<div class="subj-grid">%s</div></div></main>' % (vbanner, "".join(cards))
     return layout("互动实验室 · 数学小白导览", body, "../", "labs", path="labs/",
                   desc="%d 个能在浏览器里直接玩的数学小实验：素数、分形、渗流、伊辛模型、混沌……" % sum(1 for k in LAB_META if lab_exists(k)))
+
+
+def page_videos(videos, used_by, items_by_id):
+    ordered = sorted(videos.values(), key=lambda v: (v["batch"], v["id"]))
+    cards = []
+    for v in ordered:
+        lab = v["lab"]
+        batch = v["batch"]
+        b_label = "参考样片" if batch == 0 else "批次 %02d" % batch
+        ids = sorted(set(used_by.get(lab, [])))
+        rel_links = "".join('<a href="p/%s.html">%s</a>' % (i, i) for i in ids[:8])
+        rel_html = (' · 问题 %s' % rel_links) if rel_links else ""
+        search_text = esc("%s %s %s %s" % (v["id"], lab, v["title"], v["video_title"]))
+        cards.append(
+            '<article class="video-card" data-batch="%d" data-search="%s">'
+            '<video controls preload="none" poster="%s">'
+            '<source src="%s" type="video/mp4">'
+            '</video>'
+            '<div class="video-card-body">'
+            '<div class="video-kicker">%s · %d 场 · %.0f 秒</div>'
+            '<h2>%s</h2>'
+            '<div class="video-meta">对应实验：%s%s</div>'
+            '<div class="video-links">'
+            '<a href="labs/%s.html">🧪 打开实验</a>'
+            '<a href="%s%s" target="_blank" rel="noopener">字幕 SRT</a>'
+            '<a href="%s%s" target="_blank" rel="noopener">数学说明</a>'
+            '<a href="%s%s" target="_blank" rel="noopener">源码</a>'
+            '</div></div></article>' % (
+                batch, search_text, v["cover_rel"], esc(video_url(v)),
+                b_label, v["scenes"], v["duration"],
+                esc(v["video_title"]), esc(v["title"]), rel_html,
+                lab, UP_BLOB.replace(UPSTREAM, REPO), v["srt_path"],
+                UP_BLOB.replace(UPSTREAM, REPO), v["notes_path"],
+                UP_BLOB.replace(UPSTREAM, REPO), v["code_path"],
+            )
+        )
+    options = '<option value="all">全部批次</option><option value="0">参考样片</option>' + "".join(
+        '<option value="%d">批次 %02d</option>' % (b, b) for b in range(1, 9))
+    js = """<script>
+(function(){
+  var q = document.getElementById('vq');
+  var b = document.getElementById('vb');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.video-card'));
+  var cnt = document.getElementById('vcount');
+  var empty = document.getElementById('vempty');
+  function apply(){
+    var s = (q.value || '').trim().toLowerCase();
+    var bv = b.value;
+    var n = 0;
+    cards.forEach(function(c){
+      var ok = c.getAttribute('data-search').toLowerCase().indexOf(s) !== -1 && (bv === 'all' || c.getAttribute('data-batch') === bv);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    cnt.textContent = n + ' 支视频';
+    empty.hidden = n > 0;
+  }
+  q.addEventListener('input', apply);
+  b.addEventListener('change', apply);
+})();
+</script>"""
+    body = (
+        '<main class="page"><div class="wrap">'
+        '<div class="crumbs"><a href="index.html">首页</a> › 科普视频</div>'
+        '<h1 class="title">🎬 科普视频合集</h1>'
+        '<p style="color:var(--ink2);margin:4px 0 0">%d 支中文数学实验短片（1920×1080 · 30fps · 中文配音与字幕）。每支视频都对应一个可在浏览器里直接动手的互动实验。</p>'
+        '<div class="notice" style="margin:14px 0"><b>说明：</b>成片 MP4 托管于 GitHub Release <a href="%s/releases/tag/%s" target="_blank" rel="noopener">%s</a>，播放时需联网加载视频文件；动画只作实验演示，不代替数学证明。源码与验收报告见仓库 <a href="%s/tree/main/video/lab-series" target="_blank" rel="noopener">video/lab-series</a>。</div>'
+        '<div class="video-filters">'
+        '<label>搜索<input id="vq" type="search" placeholder="标题、实验名或编号" autocomplete="off"></label>'
+        '<label>批次<select id="vb">%s</select></label>'
+        '<span class="video-count" id="vcount">%d 支视频</span>'
+        '</div>'
+        '<section class="video-grid" aria-label="视频列表">%s</section>'
+        '<p id="vempty" style="color:var(--muted);padding:24px 0" hidden>没有匹配的视频。</p>'
+        '</div></main>%s' % (
+            len(ordered), REPO_URL, VIDEO_RELEASE_TAG, VIDEO_RELEASE_TAG, REPO_URL,
+            options, len(ordered), "".join(cards), js,
+        )
+    )
+    return layout("科普视频合集 · 数学小白导览", body, "", "videos", path="videos.html",
+                  desc="%d 支中文数学互动实验科普短片，统一 1920×1080 30fps，含配音、字幕、源码与数学说明。" % len(ordered))
 
 
 LAB_HEAD = '<link rel="stylesheet" href="../assets/lab.css">\n<script src="../assets/lab.js"></script>\n'
 
 
-def page_lab(lab, frag, used_by, items_by_id):
+def page_lab(lab, frag, used_by, items_by_id, video=None):
     """单个互动实验页：统一的面包屑、标题、一句话、免责提示、相关问题；中间的交互部分来自 labs_src/lab-<id>.html。"""
     t, ic, d = LAB_META[lab]
     ids = sorted(set(used_by.get(lab, [])))
+    video_sec = ""
+    if video:
+        repo_blob = REPO_URL + "/blob/main/"
+        video_sec = (
+            '<section class="blk video-blk" id="video">'
+            '<h2><span class="ic">🎬</span>%d 秒科普短片：%s</h2>'
+            '<details class="video-fold">'
+            '<summary>点击展开播放视频（%.0f 秒 · 中文配音与字幕 · 需联网加载）</summary>'
+            '<video controls preload="none" poster="../%s"><source src="%s" type="video/mp4"></video>'
+            '<div class="video-meta-row">'
+            '<a href="../videos.html">全部视频合集 →</a>'
+            '<a href="%s%s" target="_blank" rel="noopener">字幕 SRT</a>'
+            '<a href="%s%s" target="_blank" rel="noopener">数学说明</a>'
+            '<a href="%s%s" target="_blank" rel="noopener">源码</a>'
+            '</div>'
+            '<p class="small-note">线上视频由 GitHub Release %s 托管；动画仅作实验演示，不代替证明。</p>'
+            '</details></section>' % (
+                round(video["duration"]), esc(video["video_title"]), video["duration"],
+                video["cover_rel"], esc(video_url(video)),
+                repo_blob, video["srt_path"], repo_blob, video["notes_path"], repo_blob, video["code_path"],
+                VIDEO_RELEASE_TAG,
+            )
+        )
     rel = ""
     if ids:
         rel = ('<section class="blk"><h2><span class="ic">🔗</span>这个实验和哪些问题有关</h2><div class="related">%s</div></section>' % "".join(
@@ -1120,7 +1323,7 @@ def page_lab(lab, frag, used_by, items_by_id):
     body = ('<main class="page"><div class="wrap lab-page">'
             '<div class="crumbs"><a href="../index.html">首页</a> › <a href="index.html">互动实验室</a> › %s</div>'
             '<h1 class="title">%s %s</h1><div class="tldr"><small>🧪 你可以在这里动手</small>%s</div>'
-            '%s%s%s</div></main>') % (esc(t), ic, esc(t), rich(d), frag, rel, note)
+            '%s%s%s%s</div></main>') % (esc(t), ic, esc(t), rich(d), frag, video_sec, rel, note)
     return layout("%s · 互动实验" % t, body, "../", "labs", extra_head=LAB_HEAD, desc=d, path="labs/%s.html" % lab)
 
 
@@ -1387,7 +1590,7 @@ def write_seo():
 
 
 def main(argv=None):
-    global STRICT, OUT, SITE_URL, SITE_DESC, UP
+    global STRICT, OUT, SITE_URL, SITE_DESC, UP, VIDEO_BASE
     for st in (sys.stdout, sys.stderr):
         try:
             st.reconfigure(errors="replace")   # 控制台不是 UTF-8 时也别因为一个字符崩掉
@@ -1397,8 +1600,10 @@ def main(argv=None):
     ap.add_argument("--strict", action="store_true", help="有任何警告也以非 0 退出（CI 用）")
     ap.add_argument("--out", default=os.path.join(SG, "_site"), help="输出目录（默认 _site/）")
     ap.add_argument("--site-url", default="", help="站点根地址（以 / 结尾），写入 canonical / 分享图 / sitemap；auto = 按 GITHUB_REPOSITORY 推出；不填 = 纯相对路径的离线版")
+    ap.add_argument("--video-base", default="", help="视频文件基础地址（以 / 结尾），默认使用 GitHub Release %s" % VIDEO_RELEASE_TAG)
     args = ap.parse_args(argv)
     STRICT, OUT, SITE_URL = args.strict, os.path.abspath(args.out), site_url_from(args.site_url)
+    VIDEO_BASE = (args.video_base.rstrip("/") + "/") if args.video_base else (REPO_URL + "/releases/download/" + VIDEO_RELEASE_TAG + "/")
 
     up_path = os.path.join(SG, "data", "upstream.json")
     if os.path.exists(up_path):
@@ -1459,6 +1664,9 @@ def main(argv=None):
 
     prepare_out()
     n_assets = copy_assets()
+    videos = load_videos()
+    n_covers = copy_video_covers(videos)
+    n_assets += n_covers
     n_art = write_art(subjects, prim)
 
     # data.js：给首页/全部问题页的前端脚本用
@@ -1471,15 +1679,16 @@ def main(argv=None):
     write("glossary.html", page_glossary(gloss, used, guides))
     write("about.html", page_about(stats, built, warned))
     write("404.html", page_404())
-    write("labs/index.html", page_labs(used_by_lab))
     items_by_id = {x["id"]: x for x in items}
+    write("videos.html", page_videos(videos, used_by_lab, items_by_id))
+    write("labs/index.html", page_labs(used_by_lab, videos))
     for sp in sorted(glob.glob(os.path.join(SG, "labs_src", "lab-*.html"))):
         lab = os.path.basename(sp)[4:-5]
         if lab not in LAB_META:
             warn("labs_src/%s 对应的实验 id 不在 LAB_META 中" % os.path.basename(sp))
             continue
         with open(sp, encoding="utf-8") as f:
-            write("labs/%s.html" % lab, page_lab(lab, f.read(), used_by_lab, items_by_id))
+            write("labs/%s.html" % lab, page_lab(lab, f.read(), used_by_lab, items_by_id, video=videos.get(lab)))
     rp = os.path.join(SG, "src", "roadmap.html")
     if os.path.exists(rp):
         with open(rp, encoding="utf-8") as f:
